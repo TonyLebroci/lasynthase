@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide de l'athlète — La Synthase</title>
+  <meta name="description" content="Bien démarrer avec Antoine : compte intervals.icu, montre, entraîneur, application et séances sur la montre, étape par étape." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/espace.css" />
+  <style>
+    .guide-athlete .guide { max-width: 760px; }
+    .guide h2 { margin: .2rem 0 .8rem; }
+    .guide-sommaire ol, .guide-sommaire ul { margin: .4rem 0 1rem 1.2rem; }
+    .etape-guide { padding: 2.2rem 0; border-top: 1px solid rgba(0,0,0,.08); scroll-margin-top: 90px; }
+    .numero-etape { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 500; color: var(--terracotta); margin: 0; }
+    .gestes { padding-left: 1.3rem; }
+    .gestes > li { margin: .7rem 0; line-height: 1.6; }
+    .gestes ul { margin: .4rem 0 0 1rem; }
+    .guide figure { margin: 1rem 0 1.4rem; }
+    .guide figure img { display: block; width: 100%; height: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+    .guide figure.petite img { max-width: 200px; }
+    .guide figure.moyenne img { max-width: 380px; }
+    .guide figcaption { font-size: .85rem; opacity: .75; margin-top: .45rem; }
+    .guide .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .guide .duo img { max-width: 320px; }
+    .lien-fort { font-weight: 500; word-break: break-all; }
+    .encadre-deja { border-left: 4px solid var(--sage); }
+    .encadre-attention { border-left: 4px solid var(--terracotta); }
+    .note { font-size: .92rem; opacity: .85; }
+    .onglets-guide { padding-left: 1.1rem; }
+    .onglets-guide li { margin: .35rem 0; }
+    .faq dt { font-weight: 500; margin-top: 1rem; }
+    .faq dd { margin: .25rem 0 0; }
+    @media (max-width: 720px) { .guide .duo { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="page-membre">
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">La <span>Synthase</span></a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="immersion.html" class="btn btn-gold">Immersion Signature</a>
+        <a href="contact.html" class="btn btn-primary">Entretien privé</a>
+      </nav>
+      <a href="connexion.html" class="btn-compte" data-compte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg><span>Connexion</span></a>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="guide-athlete">
+    <section class="hero" style="padding-bottom: 30px;">
+      <div class="container">
+        <p class="eyebrow">Guide de l'athlète</p>
+        <h1>Bien démarrer, une seule fois</h1>
+        <p class="lead">Six étapes, environ 20 minutes. Fais les étapes 1 à 4 sur un ordinateur : c'est plus simple. L'étape 5 se fait sur ton cellulaire.</p>
+      </div>
+    </section>
+
+    <section style="padding-top: 10px;">
+      <div class="container guide">
+
+        <div class="encadre guide-sommaire">
+          <p class="titre-encadre">Ce qu'il te faut</p>
+          <ul>
+            <li>Ton courriel.</li>
+            <li>Ta montre (Garmin, Coros, Suunto, Wahoo…) et le compte de son application (par exemple Garmin Connect).</li>
+            <li>Ton cellulaire.</li>
+          </ul>
+          <p class="titre-encadre">Les étapes</p>
+          <ol>
+            <li><a href="#etape-1">Crée ton compte intervals.icu</a></li>
+            <li><a href="#etape-2">Branche ta montre</a></li>
+            <li><a href="#etape-3">Ajoute Antoine comme entraîneur</a></li>
+            <li><a href="#etape-4">Autorise l'outil d'Antoine</a></li>
+            <li><a href="#etape-5">Ouvre ton application</a></li>
+            <li><a href="#etape-6">Trouve tes séances sur ta montre</a></li>
+          </ol>
+        </div>
+
+        <!-- Étape 1 -->
+        <article class="etape-guide" id="etape-1">
+          <p class="numero-etape">Étape 1</p>
+          <h2>Crée ton compte intervals.icu (gratuit)</h2>
+          <p>intervals.icu reçoit les séances de ta montre. C'est là qu'Antoine les lit et qu'il prépare ton plan.</p>
+          <div class="encadre encadre-deja">
+            <p><strong>Tu as déjà un compte intervals.icu ?</strong> Connecte-toi et passe directement à l'<a href="#etape-2">étape 2</a>.</p>
+          </div>
+          <ol class="gestes">
+            <li>Ouvre le lien d'invitation d'Antoine :<br><a class="lien-fort" href="https://intervals.icu/?invite=e7s6nasgfjq0fx5" target="_blank" rel="noopener">intervals.icu/?invite=e7s6nasgfjq0fx5</a></li>
+            <li>Clique sur <strong>Sign Up Free</strong> (en haut à droite) ou sur <strong>Get Started Free</strong>.</li>
+            <li>En haut à droite du formulaire, choisis <strong>Français</strong>.</li>
+            <li>Remplis <strong>Email</strong>, <strong>Mot de passe</strong> et <strong>Nom</strong> (le nom que les autres verront).</li>
+            <li><strong>FTP</strong> : laisse 250 si tu ne le connais pas. <strong>Fréquence cardiaque max</strong> : laisse « Estimate it for me » et inscris ton année de naissance. Antoine ajustera tes vraies valeurs.</li>
+            <li>Inscris ton poids, coche <strong>Verify you are human</strong>, puis clique sur <strong>S'inscrire</strong>.</li>
+          </ol>
+          <figure><img src="images/guide-inscription.webp" alt="Formulaire d'inscription d'intervals.icu : la langue, la case Verify you are human et le bouton S'inscrire sont encadrés." width="1100" height="966" loading="lazy" decoding="async" /><figcaption>Les trois endroits à toucher sont encadrés en rouge.</figcaption></figure>
+          <p class="note">Si intervals.icu t'envoie un courriel de confirmation, clique sur le lien qu'il contient.</p>
+        </article>
+
+        <!-- Étape 2 -->
+        <article class="etape-guide" id="etape-2">
+          <p class="numero-etape">Étape 2</p>
+          <h2>Branche ta montre directement</h2>
+          <ol class="gestes">
+            <li>Ouvre le menu (☰ en haut à gauche), puis clique sur <strong>Paramètres</strong>.
+              <figure class="petite"><img src="images/guide-menu-parametres.webp" alt="Menu d'intervals.icu, Paramètres encadré." width="200" height="500" loading="lazy" decoding="async" /></figure></li>
+            <li>Clique sur l'onglet <strong>Connexions</strong>.</li>
+            <li>Trouve la carte de ta marque (Garmin Connect, Coros, Suunto, Wahoo…) et clique sur <strong>Connecter</strong>.
+              <figure class="petite"><img src="images/guide-connecter.webp" alt="Carte d'une marque pas encore branchée, bouton Connecter encadré." width="194" height="154" loading="lazy" decoding="async" /></figure></li>
+            <li>La page de ta marque s'ouvre : connecte-toi avec le compte de ta montre et accepte.</li>
+            <li>De retour dans intervals.icu, coche les trois cases de ta marque :
+              <ul>
+                <li><strong>Télécharger les activités</strong></li>
+                <li><strong>Télécharger les données de santé</strong> (sommeil, FC au repos…)</li>
+                <li><strong>Envoyer les entraînements planifiés depuis Intervals</strong> : c'est cette case qui met tes séances sur ta montre.</li>
+              </ul></li>
+          </ol>
+          <figure><img src="images/guide-connexions.webp" alt="Onglet Connexions : une montre Garmin branchée, l'onglet et la case Envoyer les entraînements planifiés depuis Intervals sont encadrés." width="965" height="1232" loading="lazy" decoding="async" /><figcaption>Une montre bien branchée : les cases sont cochées, dont « Envoyer les entraînements planifiés ».</figcaption></figure>
+          <div class="encadre encadre-attention">
+            <p><strong>Pas seulement Strava.</strong> Les activités qui arrivent par Strava ne se rendent pas jusqu'à l'outil d'Antoine : c'est une règle de Strava. Ta montre doit être branchée directement, comme ci-dessus.</p>
+            <p>Ta marque n'a pas la case « Envoyer les entraînements planifiés » ? Dis-le à Antoine : il trouvera une autre façon de te donner tes séances.</p>
+          </div>
+        </article>
+
+        <!-- Étape 3 -->
+        <article class="etape-guide" id="etape-3">
+          <p class="numero-etape">Étape 3</p>
+          <h2>Ajoute Antoine comme entraîneur</h2>
+          <ol class="gestes">
+            <li>Ouvre le menu (☰), puis clique sur <strong>Athlètes</strong>.
+              <figure class="petite"><img src="images/guide-menu-athletes.webp" alt="Menu d'intervals.icu, Athlètes encadré." width="200" height="500" loading="lazy" decoding="async" /></figure></li>
+            <li>Descends jusqu'à <strong>Vos entraîneurs</strong> et clique sur <strong>Ajouter un entraîneur</strong>.
+              <figure><img src="images/guide-vos-entraineurs.webp" alt="Section Vos entraîneurs, bouton Ajouter un entraîneur encadré." width="941" height="92" loading="lazy" decoding="async" /></figure></li>
+            <li>Dans la case de recherche, écris <strong>AntoineCorbeil01</strong>, puis choisis-le dans la liste.
+              <figure class="moyenne"><img src="images/guide-ajouter-entraineur.webp" alt="Fenêtre Ajoutez votre entraîneur, case de recherche encadrée." width="350" height="126" loading="lazy" decoding="async" /></figure></li>
+            <li>Antoine accepte de son côté. Son nom apparaît alors dans <strong>Vos entraîneurs</strong>.</li>
+          </ol>
+        </article>
+
+        <!-- Étape 4 -->
+        <article class="etape-guide" id="etape-4">
+          <p class="numero-etape">Étape 4</p>
+          <h2>Autorise l'outil d'Antoine à lire tes données</h2>
+          <ol class="gestes">
+            <li>Menu (☰) → <strong>Paramètres</strong> → onglet <strong>Applications</strong>.</li>
+            <li>Clique sur <strong>Qui peut accéder à vos données via des applications</strong>.
+              <figure class="moyenne"><img src="images/guide-applications.webp" alt="Onglet Applications, le réglage Qui peut accéder à vos données encadré." width="628" height="184" loading="lazy" decoding="async" /></figure></li>
+            <li>Choisis <strong>Vos entraîneurs</strong>, puis clique sur <strong>Sauvegarder</strong>.
+              <figure class="moyenne"><img src="images/guide-acces-entraineurs.webp" alt="Fenêtre du réglage : Vos entraîneurs choisi, bouton Sauvegarder encadré." width="352" height="339" loading="lazy" decoding="async" /></figure></li>
+          </ol>
+          <p class="note">Sans ce réglage, Antoine te voit comme athlète, mais son outil ne peut rien lire. intervals.icu précise qu'en l'activant, tu acceptes que les outils de tes entraîneurs, dont l'IA, traitent tes données. Tu peux revenir en arrière en tout temps.</p>
+        </article>
+
+        <!-- Étape 5 -->
+        <article class="etape-guide" id="etape-5">
+          <p class="numero-etape">Étape 5</p>
+          <h2>Ouvre ton application, sur ton cellulaire</h2>
+          <p>Attends le message d'Antoine qui te dit que ton accès est prêt. Ensuite :</p>
+          <ol class="gestes">
+            <li>Sur ton cellulaire, ouvre <a class="lien-fort" href="https://app.lasynthase.ca">app.lasynthase.ca</a>.</li>
+            <li>Écris ton courriel (celui que tu as donné à Antoine) et touche <strong>Send login code</strong>. Ne touche pas le bouton « Cloudflare ».</li>
+          </ol>
+          <div class="duo">
+            <figure><img src="images/guide-app-courriel.webp" alt="Page de connexion : la case Email et le bouton Send login code sont encadrés." width="780" height="940" loading="lazy" decoding="async" /><figcaption>Ton courriel, puis « Send login code ».</figcaption></figure>
+            <figure><img src="images/guide-app-code.webp" alt="Page du code : la case Code et le bouton Verify sont encadrés." width="780" height="1080" loading="lazy" decoding="async" /><figcaption>Le code reçu, puis « Verify ».</figcaption></figure>
+          </div>
+          <ol class="gestes" start="3">
+            <li>Un code de 6 chiffres arrive par courriel (regarde aussi dans les courriels indésirables). Écris-le et touche <strong>Verify</strong>. Le code expire après 10 minutes ; sinon, touche « Resend ».</li>
+            <li>Mets l'app sur ton écran d'accueil : sur iPhone, dans Safari, touche le bouton de partage, puis <strong>Sur l'écran d'accueil</strong>. Sur Android, dans Chrome, touche ⋮, puis <strong>Ajouter à l'écran d'accueil</strong>.</li>
+          </ol>
+          <div class="encadre">
+            <p class="titre-encadre">Tes six onglets, en bas de l'écran</p>
+            <ul class="onglets-guide">
+              <li><strong>Matin</strong> : ta séance du jour et tes trois réponses du matin.</li>
+              <li><strong>Plan</strong> : ton bloc et tes semaines ; aujourd'hui est en couleur.</li>
+              <li><strong>Analyse</strong> : ta dernière séance, comparée à ce qui était prévu.</li>
+              <li><strong>Parcours</strong> : le compte à rebours vers ton objectif et ta progression.</li>
+              <li><strong>Modules</strong> : comprendre le pourquoi de tes séances (zone 2, seuil, VO2max…).</li>
+              <li><strong>Questions</strong> : tes questions à Antoine, et les siennes.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Étape 6 -->
+        <article class="etape-guide" id="etape-6">
+          <p class="numero-etape">Étape 6</p>
+          <h2>Trouve tes séances sur ta montre</h2>
+          <p>Antoine place tes séances dans ton calendrier intervals.icu. Grâce à la case cochée à l'étape 2, elles partent seules vers l'application de ta montre, pour la semaine qui vient.</p>
+          <ol class="gestes">
+            <li>Synchronise ta montre avec son application (Garmin Connect, Coros, Suunto…), comme tu le fais après une sortie.</li>
+            <li>La séance du jour apparaît dans le calendrier de l'application de ta montre, puis sur ta montre, dans ses entraînements. Le nom exact du menu dépend de ta marque et de ton modèle.</li>
+            <li>Lance la séance : la montre te guide étape par étape, avec tes zones cardiaques.</li>
+          </ol>
+        </article>
+
+        <!-- Problèmes fréquents -->
+        <article class="etape-guide" id="problemes">
+          <h2>Un problème ?</h2>
+          <dl class="faq">
+            <dt>Je ne reçois pas le code de connexion.</dt>
+            <dd>Regarde dans les courriels indésirables. Vérifie que tu as écrit le courriel donné à Antoine. Touche « Resend ».</dd>
+            <dt>L'app dit « Accès refusé » ou « pas encore prête ».</dt>
+            <dd>Antoine n'a pas encore fini de préparer ton accès ou ton plan. Écris-lui.</dd>
+            <dt>Mes sorties n'arrivent pas dans intervals.icu.</dt>
+            <dd>Ta montre est sans doute branchée seulement par Strava. Refais l'étape 2.</dd>
+            <dt>Ma séance n'est pas sur ma montre.</dt>
+            <dd>Vérifie la case « Envoyer les entraînements planifiés depuis Intervals » (étape 2), puis synchronise ta montre.</dd>
+          </dl>
+          <p class="note">Tu veux arrêter ? Dis-le à Antoine : il retire ton accès et efface tes données, comme le prévoit ton entente.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">La Synthase</a>
+          <p>Maison privée de mieux-être — la table, le mouvement et le soin, réunis chez vous.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="menu.html">Menu dégustation</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="immersion.html">Immersion Signature</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Coordonnées</h5>
+          <ul>
+            <li><a href="mailto:contact@lasynthase.ca">contact@lasynthase.ca</a></li>
+            <li><a href="tel:+18195523047">819 552-3047</a></li>
+            <li>Ville de Québec et environs, ainsi que Victoriaville</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 La Synthase – Antoine Corbeil. Tous droits réservés.</span>
+        <span><a href="confidentialite.html">Politique de confidentialité</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  
+</body>
+</html>
