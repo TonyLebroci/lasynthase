@@ -221,7 +221,12 @@ structure de l'objectif, que la personne soit retenue ou non.
   case « il s'agit d'une candidature » ; textes de la v6 dans les attributs `data-apres-pilote` : après la
   date, la page revient d'elle-même à la demande de contact (bandeau masqué). Le serveur ne ferme rien :
   `version` = 7 avant la date, 6 après. Sélection : `node outils/candidatures.mjs --selection --nom`
-  (versions 5 à 7 reçues avant la date ; Tony choisit après le 5 déc.).
+  (versions 5 à 7 reçues avant la date).
+  **Tirage (même jour, Tony)** : plus de 3 candidatures → 3 places tirées au sort le **8 décembre 2026**
+  (`node outils/candidatures.mjs --tirage --nom` ; l'ordre sert de liste de rechange). Règlement
+  `public/concours.html` (`/concours`, noindex) : valeur 450 $ par place (3 × 150 $, prix visé), question
+  d'habileté pour les tirés (Code criminel, art. 206), chances et valeur annoncées (Loi sur la concurrence).
+  Le tirage abandonné le 2026-11-19 l'était parce que les gagnants payaient : le pilote est gratuit.
 - **Page épurée (2026-11-27, Tony)** : en haut, seulement « Mesurer. Analyser. Optimiser. » et la phrase
   des 15 minutes et des 2 fiches motivationnelles. Puis, avant la première question, « Le système en
   bref » (section `.systeme`, hors du formulaire) : six gros points (philosophie, structure, analyse,

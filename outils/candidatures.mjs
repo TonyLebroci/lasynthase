@@ -11,6 +11,7 @@
  *   node outils/candidatures.mjs --detail <id>   le dossier complet d'une personne
  *   … --nom                                       affiche aussi prénom, nom, région et courriel (pour Tony seulement)
  *   node outils/candidatures.mjs --selection --nom   les candidatures (versions 5 à 7) reçues jusqu'au 5 déc. 2026, 23 h 59, pour choisir les 3
+ *   node outils/candidatures.mjs --tirage --nom      tirage au sort des 3 places, le 8 déc. 2026 (s'il y a plus de 3 candidatures ; règlement : public/concours.html)
  *   node outils/candidatures.mjs --liste-attente --nom   la liste d'attente (place libérée, ouverture à tous)
  *
  * Sélection (Tony, 2026-11-19, tirage abandonné le même jour) : Tony choisit les 3 dossiers à partir de
@@ -30,6 +31,7 @@
  * Les dossiers de la version 2 se notent encore (anciens champs lus s'ils sont là).
  */
 import { execFileSync } from "node:child_process";
+import { randomInt } from "node:crypto";
 
 const args = process.argv.slice(2);
 const local = args.includes("--local");
@@ -40,6 +42,7 @@ const iDetail = args.indexOf("--detail");
 const idDetail = iDetail !== -1 ? Number(args[iDetail + 1]) : null;
 const avecNom = args.includes("--nom");
 const selection = args.includes("--selection");
+const tirage = args.includes("--tirage");
 const listeAttente = args.includes("--liste-attente");
 /** Champs qui disent qui est la personne : jamais affichés sans --nom. */
 const CHAMPS_IDENTITE = new Set(["prenom", "nom", "courriel", "region"]);
@@ -188,11 +191,30 @@ function afficherDetail(l) {
   if (n.drapeaux.length) console.log(`\nÀ regarder : ${n.drapeaux.join(" ; ")}`);
 }
 
+// Tirage (Tony, 2026-11-29) : plus de 3 candidatures admissibles → 3 au hasard (crypto.randomInt, mélange de
+// Fisher-Yates). L'ordre sorti sert de liste de rechange (règlement, art. 7) : si une personne tirée ne répond
+// pas dans 7 jours ou échoue la question d'habileté, on prend la suivante. Rien n'est écrit : Tony note l'ordre.
+function afficherTirage(lignes) {
+  const admissibles = candidaturesDuPilote(lignes);
+  if (admissibles.length <= 3) {
+    console.log(`\n${admissibles.length} candidature(s) : pas de tirage, chacune a sa place (règlement, art. 6).`);
+    return afficherSelection(lignes);
+  }
+  const ordre = admissibles.slice();
+  for (let i = ordre.length - 1; i > 0; i--) { const j = randomInt(i + 1); [ordre[i], ordre[j]] = [ordre[j], ordre[i]]; }
+  console.log(`\nTirage du ${new Date().toLocaleString("fr-CA", { timeZone: "America/Toronto" })} parmi ${ordre.length} candidatures :\n`);
+  ordre.forEach((l, i) => console.log(`${i < 3 ? "TIRÉE  " : "rechange"} ${String(i + 1).padStart(2)}. [id ${l.id}]${avecNom ? ` ${l.prenom} · ${l.courriel}` : ""}`));
+  console.log(avecNom ? "" : "\n(identité masquée ; --nom pour Tony)\n");
+}
+
+function candidaturesDuPilote(lignes) {
+  return lignes.filter((l) => l.version >= 5 && l.maj < "2026-12-06 05:00:00");
+}
+
 function afficherSelection(lignes) {
   // 2026-11-29 (Tony) : pilote gratuit de 3 mois, candidatures jusqu'au 5 déc. 2026, 23 h 59 (version 7).
   // Les envois des versions 5 et 6 reçus avant comptent aussi.
-  const fermeture = "2026-12-06 05:00:00"; // UTC, comme le serveur
-  const admissibles = lignes.filter((l) => l.version >= 5 && l.maj < fermeture);
+  const admissibles = candidaturesDuPilote(lignes); // reçues avant le 6 déc. 2026, 5 h UTC, comme le serveur
   console.log(`\n${admissibles.length} candidature(s) au pilote gratuit, reçue(s) jusqu'au 5 décembre 2026, 23 h 59 :\n`);
   admissibles.forEach((l, i) => {
     const r = JSON.parse(l.reponses);
@@ -209,7 +231,8 @@ function afficherListeAttente(lignes) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
-  if (selection) afficherSelection(requete("SELECT * FROM candidatures"));
+  if (tirage) afficherTirage(requete("SELECT * FROM candidatures"));
+  else if (selection) afficherSelection(requete("SELECT * FROM candidatures"));
   else if (listeAttente) afficherListeAttente(requete("SELECT * FROM candidatures"));
   else if (idDetail) {
     const l = requete(`SELECT * FROM candidatures WHERE id = ${Math.trunc(idDetail)}`)[0];

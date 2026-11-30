@@ -980,7 +980,7 @@
     suite.appendChild(el("h3", "La suite"));
     if (garde) {
       suite.appendChild(el("p", pilote()
-        ? "Votre objectif est bâti. Si vous voulez être accompagné pour l'atteindre, posez votre candidature au projet pilote (trois places, gratuites pendant trois mois) d'ici le 5 décembre 2026, 23 h 59 : il suffit de votre prénom, de votre courriel et de votre objectif."
+        ? "Votre objectif est bâti. Si vous voulez être accompagné pour l'atteindre, posez votre candidature au projet pilote (trois places, gratuites pendant trois mois) d'ici le 5 décembre 2026, 23 h 59 : il suffit de votre prénom, de votre courriel et de votre objectif. S'il y a plus de trois candidatures, les places sont tirées au sort le 8 décembre."
         : "Votre objectif est bâti. Si vous voulez être accompagné pour l'atteindre, envoyez votre prénom, votre courriel et votre objectif à Antoine : il vous contactera."));
       var candidater = el("button", pilote() ? "Poser ma candidature" : "Envoyer mes informations", "btn btn-ghost");
       candidater.type = "button";
@@ -997,7 +997,7 @@
       suite.appendChild(candidater);
     } else {
       suite.appendChild(el("p", pilote()
-        ? "Je choisis les trois personnes après le 5 décembre 2026 et j'écris à chacune, retenue ou non. Retenu ou non, ces deux fiches sont à vous."
+        ? "S'il y a plus de trois candidatures, les trois places sont tirées au sort le 8 décembre 2026 : votre candidature ne garantit pas une place. J'écris à chaque personne, tirée ou non. Ces deux fiches sont à vous."
         : "Antoine vous contactera par courriel. Ces deux fiches sont à vous."));
     }
     bilan.appendChild(suite);
