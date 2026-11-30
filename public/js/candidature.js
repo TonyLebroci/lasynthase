@@ -19,10 +19,21 @@
   // v3 (2026-11-11) : révision par quatre experts (jalon, soutien, actions de
   // confiance liées à l'entraînement, plus d'importance sur 10 ni de questions de plan).
   var CLE = "ls-candidature-pilote-v3";
-  var VERSION = 6; // 4 : prénom, courriel et objectif SMART seulement ; 5 : fenêtre du 21 au 28 nov. 2026 ; 6 : sans période ni prix (2026-11-27)
+  var VERSION = 7; // 4 : prénom, courriel et objectif SMART seulement ; 5 : fenêtre du 21 au 28 nov. 2026 ; 6 : sans période ni prix (2026-11-27) ; 7 : pilote gratuit jusqu'au 5 déc. 2026
 
   // 2026-11-27 (Tony) : plus de période de candidature ni de prix. L'envoi demande à Antoine
   // de contacter la personne ; il est ouvert en tout temps.
+  // 2026-11-29 (Tony) : candidatures ouvertes au public jusqu'au 5 décembre 2026, 23 h 59, heure de l'Est
+  // (UTC-5) : trois athlètes accompagnés gratuitement pendant trois mois. Après, la page revient
+  // d'elle-même à la demande de contact de la version 6 (textes data-apres-pilote).
+  var FIN_PILOTE = Date.UTC(2026, 11, 6, 5, 0, 0);
+  function pilote() { return Date.now() < FIN_PILOTE; }
+  if (!pilote()) {
+    document.querySelectorAll("[data-apres-pilote]").forEach(function (b) {
+      var t = b.getAttribute("data-apres-pilote");
+      if (t) b.textContent = t; else b.hidden = true;
+    });
+  }
   var form = document.getElementById("candidature");
   if (!form) return;
 
@@ -179,7 +190,7 @@
   }
   function texteDernierBouton() {
     var m = modeFin();
-    return m === "envoyer" ? "Envoyer et voir mes fiches" : "Voir mes fiches";
+    return m === "envoyer" ? (pilote() ? "Envoyer ma candidature et voir mes fiches" : "Envoyer et voir mes fiches") : "Voir mes fiches";
   }
   form.querySelectorAll('input[name="mode_fin"]').forEach(function (r) {
     r.addEventListener("change", function () { majModeFin(); majJauge(); messageEnvoi.textContent = ""; });
@@ -968,8 +979,10 @@
     var suite = el("div", null, "ecran");
     suite.appendChild(el("h3", "La suite"));
     if (garde) {
-      suite.appendChild(el("p", "Votre objectif est bâti. Si vous voulez être accompagné pour l'atteindre, envoyez votre prénom, votre courriel et votre objectif à Antoine : il vous contactera."));
-      var candidater = el("button", "Envoyer mes informations", "btn btn-ghost");
+      suite.appendChild(el("p", pilote()
+        ? "Votre objectif est bâti. Si vous voulez être accompagné pour l'atteindre, posez votre candidature au projet pilote (trois places, gratuites pendant trois mois) d'ici le 5 décembre 2026, 23 h 59 : il suffit de votre prénom, de votre courriel et de votre objectif."
+        : "Votre objectif est bâti. Si vous voulez être accompagné pour l'atteindre, envoyez votre prénom, votre courriel et votre objectif à Antoine : il vous contactera."));
+      var candidater = el("button", pilote() ? "Poser ma candidature" : "Envoyer mes informations", "btn btn-ghost");
       candidater.type = "button";
       candidater.addEventListener("click", function () {
         try { var etat = charger() || {}; delete etat.garde; STOCKAGE.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* rien */ }
@@ -983,7 +996,9 @@
       });
       suite.appendChild(candidater);
     } else {
-      suite.appendChild(el("p", "Antoine vous contactera par courriel. Ces deux fiches sont à vous."));
+      suite.appendChild(el("p", pilote()
+        ? "Je choisis les trois personnes après le 5 décembre 2026 et j'écris à chacune, retenue ou non. Retenu ou non, ces deux fiches sont à vous."
+        : "Antoine vous contactera par courriel. Ces deux fiches sont à vous."));
     }
     bilan.appendChild(suite);
 
@@ -1080,7 +1095,7 @@
           etat.envoye = new Date().toISOString();
           STOCKAGE.setItem(CLE, JSON.stringify(etat));
         } catch (e) { /* rien */ }
-        montrerBilan(r, { ok: true, texte: "Informations envoyées. Merci, " + r.prenom + "." });
+        montrerBilan(r, { ok: true, texte: (pilote() ? "Candidature reçue. Merci, " : "Informations envoyées. Merci, ") + r.prenom + "." });
       })
       .catch(function (err) {
         montrerBilan(r, { ok: false, texte: (err && err.message ? err.message : "L'envoi a échoué.") + " Votre bilan est quand même là ; vos réponses restent dans cet onglet. Réessayez dans un instant." });

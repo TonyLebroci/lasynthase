@@ -212,6 +212,7 @@ const MAX_CANDIDATURES_PAR_IP = 5;          // par heure
 const FENETRE_CANDIDATURES_MS = 60 * 60 * 1000;
 const TAILLE_MAX_CANDIDATURE = 4000;        // octets de JSON (prénom, courriel, objectif)
 const OBJECTIF_MAX = 1000;                   // caractères de la phrase SMART
+const FIN_PILOTE = Date.UTC(2026, 11, 6, 5, 0, 0); // après le 5 déc. 2026, 23 h 59, heure de l'Est
 
 async function recevoirCandidature(request, env) {
   const texte = await request.text();
@@ -238,6 +239,8 @@ async function recevoirCandidature(request, env) {
   }
   // Candidatures au projet pilote (Tony, 2026-11-19 ; plus de tirage : 3 places choisies) : du 21 novembre 2026, 0 h, au 28 novembre, 23 h 59, heure de l'Est.
   // 2026-11-27 (Tony) : plus de période de candidature ; l'envoi est ouvert en tout temps.
+  // 2026-11-29 (Tony) : pilote gratuit de trois mois, candidatures jusqu'au 5 déc. 2026, 23 h 59 (version 7) ;
+  // après, l'envoi reste ouvert comme simple demande de contact (version 6).
   const listeAttente = d.liste_attente === true;
 
   const ip = request.headers.get("CF-Connecting-IP") || "local";
@@ -254,7 +257,7 @@ async function recevoirCandidature(request, env) {
   ).bind(cle, maintenant, FENETRE_CANDIDATURES_MS).run();
 
   const completude = 0;
-  const version = 6;
+  const version = Date.now() < FIN_PILOTE ? 7 : 6;
   await env.DB.prepare(
     "INSERT INTO candidatures (courriel, prenom, nom, reponses, completude, version) VALUES (?1, ?2, ?3, ?4, ?5, ?6) " +
     "ON CONFLICT(courriel) DO UPDATE SET prenom = excluded.prenom, nom = excluded.nom, reponses = excluded.reponses, " +

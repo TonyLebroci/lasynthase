@@ -10,7 +10,7 @@
  *   node outils/candidatures.mjs --local         classement (base de wrangler dev)
  *   node outils/candidatures.mjs --detail <id>   le dossier complet d'une personne
  *   … --nom                                       affiche aussi prénom, nom, région et courriel (pour Tony seulement)
- *   node outils/candidatures.mjs --selection --nom   les candidatures de la version 5 reçues du 21 au 28 nov. 2026, pour choisir les 3
+ *   node outils/candidatures.mjs --selection --nom   les candidatures (versions 5 à 7) reçues jusqu'au 5 déc. 2026, 23 h 59, pour choisir les 3
  *   node outils/candidatures.mjs --liste-attente --nom   la liste d'attente (place libérée, ouverture à tous)
  *
  * Sélection (Tony, 2026-11-19, tirage abandonné le même jour) : Tony choisit les 3 dossiers à partir de
@@ -189,9 +189,11 @@ function afficherDetail(l) {
 }
 
 function afficherSelection(lignes) {
-  const ouverture = "2026-11-21 05:00:00", fermeture = "2026-11-29 05:00:00"; // UTC, comme le serveur
-  const admissibles = lignes.filter((l) => l.version >= 5 && l.maj >= ouverture && l.maj < fermeture);
-  console.log(`\n${admissibles.length} candidature(s) reçue(s) du 21 au 28 novembre 2026 :\n`);
+  // 2026-11-29 (Tony) : pilote gratuit de 3 mois, candidatures jusqu'au 5 déc. 2026, 23 h 59 (version 7).
+  // Les envois des versions 5 et 6 reçus avant comptent aussi.
+  const fermeture = "2026-12-06 05:00:00"; // UTC, comme le serveur
+  const admissibles = lignes.filter((l) => l.version >= 5 && l.maj < fermeture);
+  console.log(`\n${admissibles.length} candidature(s) au pilote gratuit, reçue(s) jusqu'au 5 décembre 2026, 23 h 59 :\n`);
   admissibles.forEach((l, i) => {
     const r = JSON.parse(l.reponses);
     console.log(`${String(i + 1).padStart(2)}. [id ${l.id}]${avecNom ? ` ${l.prenom} · ${l.courriel}` : ""}${r.liste_attente ? " (liste d'attente : oui)" : ""}\n    ${r.objectif}`);

@@ -214,6 +214,14 @@ structure de l'objectif, que la personne soit retenue ou non.
   de html2canvas (texte trop bas) ; `stylePdf()` la corrige pour son image GIF de mesure. Échec → fenêtre
   d'impression. La fiche détaillée reste par la fenêtre d'impression ; `.systeme` et `.a-imprimer` masqués à
   l'impression.
+- **Version 7 (2026-11-29, Tony : post Facebook publié) — prime sur les versions 5 et 6 jusqu'au 5 déc.** :
+  projet pilote ouvert au public, **3 athlètes accompagnés gratuitement pendant 3 mois**, candidatures
+  jusqu'au **5 décembre 2026, 23 h 59** (heure de l'Est ; `FIN_PILOTE` = 6 déc., 5 h UTC, dans
+  `js/candidature.js` et `src/worker.js`). Bandeau en haut, option « Poser ma candidature au projet pilote »,
+  case « il s'agit d'une candidature » ; textes de la v6 dans les attributs `data-apres-pilote` : après la
+  date, la page revient d'elle-même à la demande de contact (bandeau masqué). Le serveur ne ferme rien :
+  `version` = 7 avant la date, 6 après. Sélection : `node outils/candidatures.mjs --selection --nom`
+  (versions 5 à 7 reçues avant la date ; Tony choisit après le 5 déc.).
 - **Page épurée (2026-11-27, Tony)** : en haut, seulement « Mesurer. Analyser. Optimiser. » et la phrase
   des 15 minutes et des 2 fiches motivationnelles. Puis, avant la première question, « Le système en
   bref » (section `.systeme`, hors du formulaire) : six gros points (philosophie, structure, analyse,
