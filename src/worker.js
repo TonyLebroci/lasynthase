@@ -40,7 +40,7 @@ export default {
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, url, ctx);
       if (url.pathname.startsWith("/gratuit/")) return await moduleGratuit(request, env, url);
-      if (["/candidature", "/candidature/", "/candidature.html"].includes(url.pathname)) return await pageCandidature(request, env, url);
+      if (["/candidature", "/candidature/", "/candidature.html"].includes(url.pathname)) return ancienneCandidature();
       if (url.pathname.startsWith("/espace") || url.pathname.startsWith("/modules/")) {
         return await pageProtegee(request, env, url);
       }
@@ -52,31 +52,12 @@ export default {
   },
 };
 
-/* ---------- Questionnaire de candidature : sur lien seulement (2026-12-06, Tony) ----------
- * « Une page que je vais envoyer à tous ceux qui me contactent pour être entraîné. » Elle s'ouvre seulement
- * avec la clé du lien que Tony envoie (/candidature?cle=…). La clé est un secret du Worker (CLE_CANDIDATURE),
- * jamais dans le code : le dépôt est public. Sans la clé, ou sans secret posé, on renvoie vers la page de
- * contact. Changer la clé (wrangler secret put CLE_CANDIDATURE) coupe les anciens liens. */
-async function pageCandidature(request, env, url) {
-  const cle = url.searchParams.get("cle") || "";
-  if (!env.CLE_CANDIDATURE || !(await memeTexte(cle, env.CLE_CANDIDATURE))) {
-    return new Response(null, { status: 302, headers: { Location: "/contact.html", "Cache-Control": "no-store" } });
-  }
-  const brute = await env.ASSETS.fetch(new Request(new URL("/candidature", url), { method: "GET" }));
-  const r = new Response(brute.body, brute);
-  r.headers.set("Cache-Control", "private, no-store");
-  r.headers.set("X-Robots-Tag", "noindex, nofollow");
-  r.headers.set("Referrer-Policy", "same-origin");
-  return r;
-}
-
-// Comparaison en temps constant (par les empreintes SHA-256 : même longueur).
-async function memeTexte(a, b) {
-  const [x, y] = await Promise.all([a, b].map((t) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))));
-  const u = new Uint8Array(x), v = new Uint8Array(y);
-  let diff = 0;
-  for (let i = 0; i < u.length; i++) diff |= u[i] ^ v[i];
-  return diff === 0;
+/* ---------- Ancienne adresse du questionnaire (2026-12-06, Tony) ----------
+ * Le questionnaire est à /objectif (public/objectif.html), un lien que Tony envoie à ceux qui le contactent
+ * pour être entraînés ; il n'est lié nulle part sur le site. L'ancienne adresse /candidature (post Facebook
+ * du 29 nov.) mène à la page de contact. */
+function ancienneCandidature() {
+  return new Response(null, { status: 302, headers: { Location: "/contact.html", "Cache-Control": "no-store" } });
 }
 
 /* ---------- Pages réservées ---------- */

@@ -143,7 +143,7 @@ questionnaire bâtit l'objectif comme un coach (GROW, seuil/cible/rêve, objecti
 WOOP et plans si-alors, échelles d'importance et de confiance) et affiche à la fin un bilan, la
 structure de l'objectif, que la personne soit retenue ou non.
 
-- **Page** `public/candidature.html` (`/candidature`, `noindex`, hors sitemap), `css/candidature.css`,
+- **Page** `public/objectif.html` (`/objectif` depuis le 2026-12-06, avant `/candidature` ; `noindex`, hors sitemap), `css/candidature.css`,
   `js/candidature.js`. Une étape à la fois ; réponses gardées dans le navigateur (localStorage)
   jusqu'à l'envoi ; un champ vide est signalé, pas bloquant (la complétude sert à la sélection).
   Le bilan est construit dans le navigateur, **toujours par `textContent`** (texte de la personne).
@@ -227,13 +227,13 @@ structure de l'objectif, que la personne soit retenue ou non.
   `public/concours.html` (`/concours`, noindex) : valeur 450 $ par place (3 × 150 $, prix visé), question
   d'habileté pour les tirés (Code criminel, art. 206), chances et valeur annoncées (Loi sur la concurrence).
   Le tirage abandonné le 2026-11-19 l'était parce que les gagnants payaient : le pilote est gratuit.
-- **Sur lien seulement (2026-12-06, Tony)** : « une page que je vais envoyer à tous ceux qui me contactent pour
-  être entraîné ». `/candidature` ne s'ouvre qu'avec la clé du lien : `/candidature?cle=<clé>` (fonction
-  `pageCandidature` de `src/worker.js`, `/candidature*` dans `run_worker_first`). La clé est le secret du Worker
-  `CLE_CANDIDATURE`, jamais dans le code (dépôt public). Sans clé ou avec une mauvaise : 302 vers `/contact.html`.
-  Couper les anciens liens = nouvelle clé (`npx wrangler secret put CLE_CANDIDATURE`), puis donner le nouveau lien
-  à Tony. `/api/candidature` reste ouvert (limité par IP). Essai local :
-  `npx wrangler dev --port 8814 --var CLE_CANDIDATURE:essai-local-123`.
+- **Adresse `/objectif` (2026-12-06, Tony) — prime sur les mentions de `/candidature` ci-dessus** : « une page que
+  je vais envoyer à tous ceux qui me contactent pour être entraîné ». Le questionnaire est `public/objectif.html`
+  (`/objectif`), lié nulle part sur le site, `noindex`, hors sitemap : Tony envoie le lien. Ne jamais y ajouter de
+  lien depuis une page publique. L'ancienne adresse `/candidature` (et `.html`, post Facebook du 29 nov.) → 302 vers
+  `/contact.html` (`ancienneCandidature` dans `src/worker.js`, `/candidature*` dans `run_worker_first`) ; les liens
+  restés vers `candidature.html` (règlement, bas des modules) y mènent aussi. Feuilles `css/candidature.css` et
+  `js/candidature.js` inchangées. Pas de clé ni d'Access (choix de Tony) : la page est discrète, pas secrète.
 - **Page épurée (2026-11-27, Tony)** : en haut, seulement « Mesurer. Analyser. Optimiser. » et la phrase
   des 15 minutes et des 2 fiches motivationnelles. Puis, avant la première question, « Le système en
   bref » (section `.systeme`, hors du formulaire) : six gros points (philosophie, structure, analyse,
