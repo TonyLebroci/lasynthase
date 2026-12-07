@@ -53,7 +53,6 @@ avec des modules d'apprentissage, et un premier module interactif sur la zone 2.
   progression ; l'accès se retire dans Access). « Mon espace » a une section « Mon entraînement » (liens
   `a[data-app]`, réécrits par le Worker vers `URL_APP`, par défaut `https://app.lasynthase.ca`). Destinations
   Access à couvrir : `tony.lasynthase.ca/espace*`, `/modules`, `/api/moi`, `/api/progression`, `/api/compte`.
-  (`/candidature*` a sa propre application Access : voir « Page privée » plus bas.)
   Essai local : `npx wrangler dev --port 8813 --var ACCES_DEV_COURRIEL:<courriel> --var URL_APP:http://127.0.0.1:8812`
   (localhost seulement). Conséquence : une vérification en ligne d'un module demande une vraie connexion
   (code reçu par courriel) ; Claude vérifie en local, Tony confirme en ligne.
@@ -228,10 +227,13 @@ structure de l'objectif, que la personne soit retenue ou non.
   `public/concours.html` (`/concours`, noindex) : valeur 450 $ par place (3 × 150 $, prix visé), question
   d'habileté pour les tirés (Code criminel, art. 206), chances et valeur annoncées (Loi sur la concurrence).
   Le tirage abandonné le 2026-11-19 l'était parce que les gagnants payaient : le pilote est gratuit.
-- **Page privée (2026-12-06, Tony : candidatures fermées le 5 déc.)** : `/candidature*` et `/api/candidature`
-  sont derrière Cloudflare Access, **Tony seulement** : application à part « Candidature (Tony seulement) »,
-  règle « Tony seulement » (ses deux courriels : iCloud et contact@). Max et les athlètes n'y entrent pas. Aucun
-  changement de code. Rouvrir = supprimer cette application Access.
+- **Sur lien seulement (2026-12-06, Tony)** : « une page que je vais envoyer à tous ceux qui me contactent pour
+  être entraîné ». `/candidature` ne s'ouvre qu'avec la clé du lien : `/candidature?cle=<clé>` (fonction
+  `pageCandidature` de `src/worker.js`, `/candidature*` dans `run_worker_first`). La clé est le secret du Worker
+  `CLE_CANDIDATURE`, jamais dans le code (dépôt public). Sans clé ou avec une mauvaise : 302 vers `/contact.html`.
+  Couper les anciens liens = nouvelle clé (`npx wrangler secret put CLE_CANDIDATURE`), puis donner le nouveau lien
+  à Tony. `/api/candidature` reste ouvert (limité par IP). Essai local :
+  `npx wrangler dev --port 8814 --var CLE_CANDIDATURE:essai-local-123`.
 - **Page épurée (2026-11-27, Tony)** : en haut, seulement « Mesurer. Analyser. Optimiser. » et la phrase
   des 15 minutes et des 2 fiches motivationnelles. Puis, avant la première question, « Le système en
   bref » (section `.systeme`, hors du formulaire) : six gros points (philosophie, structure, analyse,
