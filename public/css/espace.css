@@ -1168,3 +1168,9 @@
 .encadre-visiteur { display: none; }
 .visiteur .encadre-visiteur { display: block; }
 .visiteur .membre-seulement { display: none !important; }
+
+/* Citation en tête des modules (Tony, 2026-12-06) */
+.citation-modules { margin: 0 0 2.2rem; padding: 4px 0 4px 28px; border-left: 2px solid var(--gold); max-width: 46rem; }
+.citation-modules blockquote { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.35; color: var(--charcoal); }
+.citation-modules figcaption { margin-top: .45rem; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dark); }
+.citation-modules p { margin: .9rem 0 0; color: var(--charcoal-soft); line-height: 1.7; }
