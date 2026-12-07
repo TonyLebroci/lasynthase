@@ -52,7 +52,8 @@ avec des modules d'apprentissage, et un premier module interactif sur la zone 2.
   « mot de passe oublié » retirés du code (historique git). Effacer son compte : écrire SUPPRIMER (efface la
   progression ; l'accès se retire dans Access). « Mon espace » a une section « Mon entraînement » (liens
   `a[data-app]`, réécrits par le Worker vers `URL_APP`, par défaut `https://app.lasynthase.ca`). Destinations
-  Access à couvrir : `tony.lasynthase.ca/espace*`, `/modules`, `/api/moi`, `/api/progression`, `/api/compte`.
+  Access à couvrir : `tony.lasynthase.ca/espace*`, `/modules`, `/api/moi`, `/api/progression`, `/api/compte`,
+  `/candidature*` et `/api/candidature` (page de candidature privée depuis le 2026-12-06, demande de Tony).
   Essai local : `npx wrangler dev --port 8813 --var ACCES_DEV_COURRIEL:<courriel> --var URL_APP:http://127.0.0.1:8812`
   (localhost seulement). Conséquence : une vérification en ligne d'un module demande une vraie connexion
   (code reçu par courriel) ; Claude vérifie en local, Tony confirme en ligne.
@@ -227,6 +228,9 @@ structure de l'objectif, que la personne soit retenue ou non.
   `public/concours.html` (`/concours`, noindex) : valeur 450 $ par place (3 × 150 $, prix visé), question
   d'habileté pour les tirés (Code criminel, art. 206), chances et valeur annoncées (Loi sur la concurrence).
   Le tirage abandonné le 2026-11-19 l'était parce que les gagnants payaient : le pilote est gratuit.
+- **Page privée (2026-12-06, Tony : candidatures fermées le 5 déc.)** : `/candidature*` et `/api/candidature`
+  sont derrière Cloudflare Access (même application, règle « Tony et Max ») ; un visiteur est renvoyé à la
+  connexion. Aucun changement de code. Rouvrir = retirer ces deux destinations de l'application Access.
 - **Page épurée (2026-11-27, Tony)** : en haut, seulement « Mesurer. Analyser. Optimiser. » et la phrase
   des 15 minutes et des 2 fiches motivationnelles. Puis, avant la première question, « Le système en
   bref » (section `.systeme`, hors du formulaire) : six gros points (philosophie, structure, analyse,
