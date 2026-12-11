@@ -50,7 +50,7 @@
     resFc.classList.add("resultat-z2");
     resFc.innerHTML = '<p class="grand-chiffre">' + bas + " à " + haut + " bpm</p>" +
       "<p>Plage type de zone 2 : 67 à 82 % de votre FC max. Un point de départ, pas votre zone exacte.</p>" +
-      '<div class="jauge-fc" aria-hidden="true"><div class="plage" style="left:' + pos(67) + "%;width:" + (pos(82) - pos(67)) + '%"></div></div>';
+      '<div class="jauge-fc" aria-hidden="true"><div class="plage" style="left:' + pos(67) + "%;width:" + (pos(82) - pos(67)) + '%"></div>' + "</div>";
   }
   if (fcMax) fcMax.addEventListener("input", calculerFc);
 
