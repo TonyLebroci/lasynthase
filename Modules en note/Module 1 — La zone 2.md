@@ -2,7 +2,7 @@
 module: zone-2
 page: public/modules/zone-2.html
 en_ligne: https://tony.lasynthase.ca/modules/zone-2
-miroir_du: 2026-11-26
+miroir_du: 2026-12-11
 tags: [module, lasynthase]
 ---
 
@@ -20,20 +20,20 @@ Ce qu'elle est vraiment, comment la reconnaître chez vous, ce qui se passe dans
 
 ## Étape 1 · Ce qu'est la zone 2
 
-La zone 2 est le travail **long et facile**, celui qui bâtit la base de toute l'endurance. On découpe souvent l'intensité en **cinq zones**, comme les zones I1 à I5 de l'échelle du centre olympique norvégien. La zone 2 s'y situe **juste sous le premier seuil**, qui en est la borne haute. Ce premier seuil se repère de deux façons : par le lactate du sang (LT1) ou par la respiration (VT1).
+Selon le modèle à cinq zones, la zone 2 est le travail **long et facile**, celui qui bâtit la base de toute l'endurance. Sa limite haute est définie par le **premier seuil**, qui se repère de deux façons : par le lactate du sang (LT1) ou par la respiration (VT1).
 
 ### Le premier seuil de lactate (LT1)
 
-Pendant l'effort, les muscles relâchent du lactate dans le sang, et le corps en reprend une partie pour s'en servir comme carburant. Quand on augmente l'effort peu à peu, le lactate du sang reste d'abord bas et monte à peine. Le **LT1** est le moment où il commence à monter nettement au-dessus de ce niveau de départ, en général vers 2 mmol/L. En dessous, l'effort se tient des heures ; au-dessus, il coûte vite plus cher. On le mesure par un test par paliers, avec une goutte de sang prélevée à la fin de chaque palier.
+Pendant l'effort, les muscles relâchent du lactate dans le sang, et le corps en reprend une partie pour s'en servir comme carburant. Quand on entame un effort de faible intensité, le lactate du sang reste d'abord bas et monte à peine. Le **LT1** est le moment où il commence à monter nettement au-dessus de ce niveau de départ, en général vers 2 mmol/L. En dessous, l'effort se tient des heures ; au-dessus, il coûte vite plus cher. On le mesure par un test par paliers, avec une goutte de sang prélevée à la fin de chaque palier.
 
 > [!example] Outil · La courbe de lactate et les cinq zones
-> Touchez une zone, sur la courbe ou sur la barre, pour voir ses repères. Schéma : les bandes suivent les plages de FC de l'échelle norvégienne ; la courbe montre la forme type du lactate, pas des valeurs exactes. La courbe de chacun est différente ; seule une mesure situe la vôtre.
+> Touchez une zone pour voir ses repères. Schéma : les bandes suivent les plages de FC de l'échelle norvégienne ; la courbe montre la forme type du lactate, pas des valeurs exactes. La courbe de chacun est différente ; seule une mesure situe la vôtre.
 >
 > *(outil interactif : il se modifie dans le code)*
 
 ### Le premier seuil ventilatoire (VT1)
 
-Le même passage se voit aussi dans la respiration. Quand le lactate commence à s'accumuler, le corps le neutralise, ce qui produit du CO2 en plus. On rejette alors plus de CO2 par rapport à l'oxygène consommé, et la respiration s'accélère pour l'évacuer. Ce point, c'est le **VT1**. Il se mesure en analysant l'air expiré pendant un test à l'effort.
+Le même phénomène peut être observé dans la respiration. Lorsque l'intensité de l'effort augmente et que la production de lactate s'élève, le tamponnement des ions H+ par les bicarbonates contribue à générer du CO2 supplémentaire. On rejette alors plus de CO2 par rapport à l'oxygène consommé, et la respiration s'accélère pour l'évacuer. Ce point, c'est le **VT1**. Il se mesure en analysant l'air expiré pendant un test à l'effort.
 
 VT1 tombe à peu près au même endroit que LT1, sans être tout à fait la même chose : ce sont deux signaux voisins d'un même passage. L'un ou l'autre sert de plafond à la zone 2.
 
@@ -55,69 +55,58 @@ La zone 1 couvre 55 à 72 % de la FC max : les deux zones se chevauchent un peu.
 > [!note] Astuce · Respirer par le nez
 > Essayez de respirer seulement par le nez. Si vous devez ouvrir la bouche, c'est un signe que l'effort monte : ralentissez.
 >
-> Mais ça donne **une idée, pas un repère absolu**. Le moment où l'on doit ouvrir la bouche varie beaucoup d'une personne à l'autre. Et dans une étude (une seule séance d'une heure), des athlètes d'endurance qui respiraient seulement par le nez n'ont pas passé moins de temps au-dessus de l'intensité facile voulue qu'en respirant librement. Gardez la FC et l'effort perçu comme repères principaux.
+> Mais ça donne **une idée, pas un repère absolu**. Le moment où l'on doit ouvrir la bouche varie beaucoup d'une personne à l'autre. Gardez la FC et l'effort perçu comme repères principaux.
 
 > [!note] Attention
-> La plage de 67 à 82 % décrit où se retrouvent **en moyenne** les athlètes entraînés par ces experts. Elle ne définit la zone 2 de personne en particulier. Selon le niveau d'entraînement, le premier seuil peut se situer bien sous cette plage comme bien au-dessus, surtout chez un athlète très entraîné. Quand le seuil a été mesuré, c'est la mesure qui compte.
+> La plage de 67 à 82 % décrit où se retrouvent **en moyenne** les athlètes entraînés par ces experts. Elle ne définit la zone 2 de personne en particulier. Selon le niveau d'entraînement, le premier seuil peut se situer bien sous cette plage comme bien au-dessus, surtout chez un athlète très entraîné.
 
 > [!example] Outil · Votre plage de départ
-> Entrez votre FC maximale. Si vous connaissez la fréquence cardiaque de votre premier seuil (mesurée par un test de lactate, par exemple), ajoutez-la : elle devient votre plafond.
+> Entrez votre FC maximale.
 >
 > *(outil interactif : il se modifie dans le code)*
 
-Sources : Sitko S. et al., 2025 (voir étape 1) ; [« Zone 2 Training For Cyclists: What Coaches & Scientists Do »](https://www.wattkg.com/zone-2-training/), W/KG, 2025 ; Olympiatoppen, [échelle d'intensité, version 2 (2024)](https://olt-skala.nif.no/olt_2024_en.pdf) ; Reed J. L., Pipe A. L., « The talk test », *Current Opinion in Cardiology*, 2014 (DOI 10.1097/HCO.0000000000000097) ; Meixner B. et al., « Zone 2 intensity », *Translational Sports Medicine*, 2025 (DOI 10.1155/tsm2/2008291) ; Rappelt L. et al., « Restricted nasal-only breathing during self-selected low intensity training does not affect training intensity distribution », *Frontiers in Physiology*, 2023 (DOI 10.3389/fphys.2023.1134778).
+Sources : Sitko S. et al., 2025 (voir étape 1) ; [« Zone 2 Training For Cyclists: What Coaches & Scientists Do »](https://www.wattkg.com/zone-2-training/), W/KG, 2025 ; Olympiatoppen, [échelle d'intensité, version 2 (2024)](https://olt-skala.nif.no/olt_2024_en.pdf) ; Reed J. L., Pipe A. L., « The talk test », *Current Opinion in Cardiology*, 2014 (DOI 10.1097/HCO.0000000000000097) ; Meixner B. et al., « Zone 2 intensity », *Translational Sports Medicine*, 2025 (DOI 10.1155/tsm2/2008291).
 
 ## Étape 3 · Ce qui se passe dans le muscle
 
-En zone 2, le travail se fait surtout dans les **fibres lentes**, dites de type I. « Lentes » parle de leur vitesse de contraction, pas de leur longueur : elles se contractent moins vite que les fibres rapides (type II), mais se fatiguent peu. Elles sont bâties pour durer : beaucoup de **mitochondries** (les centrales qui produisent l'énergie avec l'oxygène), un réseau serré de **capillaires** et beaucoup de **myoglobine**, la protéine qui garde l'oxygène dans la fibre.
-
-### Les fibres lentes travaillent en premier
-
-Quand l'effort est modéré, le système nerveux recrute d'abord les fibres lentes. Une expérience classique l'a montré en 1974 : à vélo, à toutes les intensités sous le VO2max, ce sont les fibres lentes qui ont perdu leur glycogène (leur réserve de sucre) en premier. Après 3 heures à faible intensité, le glycogène qui restait dans le muscle se trouvait presque uniquement dans les fibres rapides : elles avaient peu servi.
+En zone 2, le travail se fait surtout dans les **fibres lentes**, dites de type I. Elles sont bâties pour durer : beaucoup de **mitochondries** (les centrales qui produisent l'énergie avec l'oxygène), un réseau serré de **capillaires** et beaucoup de **myoglobine**, la protéine qui garde l'oxygène dans la fibre.
 
 ### Le carburant : une grande part de graisses
 
-Les fibres brûlent deux carburants : les graisses et les sucres. À faible intensité, les graisses fournissent une grande part de l'énergie. Elles viennent de deux endroits :
+Ces fibres musculaires brûlent entre autres les graisses, les glucides et le lactate (on y revient). En zone 2, les graisses fournissent une grande part de l'énergie. Elles viennent de deux endroits :
 
 - **le sang** : des acides gras libérés par le tissu adipeux ;
 - **la fibre elle-même** : de petites gouttelettes de gras stockées dans la cellule (les triglycérides intramusculaires).
 
-Chez des cyclistes entraînés, à jeun, deux heures à 60 % du VO2max ont fait baisser de 62 % le gras stocké dans les fibres de type I, et seulement dans celles-là.
+Le corps s'adapte à tous les stimuli auxquels il est soumis. La zone 2 sollicite en grande partie le métabolisme des graisses dans la mitochondrie : le muscle s'adapte donc en créant de nouvelles mitochondries, pour devenir plus efficace à brûler les graisses. Mais créer de nouvelles mitochondries demande beaucoup de temps d'effort. C'est là que la zone 2 devient intéressante : elle permet de faire beaucoup de volume sans trop se fatiguer.
 
-> [!example] Outil · Le trajet d'un acide gras
-> Du sang jusqu'à l'énergie de la contraction, en cinq étapes. Touchez-les dans l'ordre.
+> [!note] Fait intéressant
+> - À faible intensité, les fibres de type I brûlent des graisses.
+> - À haute intensité, elles utilisent en partie le lactate comme source d'énergie. Elles peuvent donc aider à éliminer le lactate.
 >
-> - **1. Il entre dans la fibre** : L'acide gras arrive par le sang, ou sort d'une gouttelette de gras de la fibre. Dans la cellule, il est d'abord activé pour pouvoir être brûlé.
-> - **2. Il passe la porte de la mitochondrie** : Il ne peut pas entrer seul. Une enzyme, la **CPT1**, l'accroche à la **carnitine** : c'est sous cette forme qu'il traverse la membrane. C'est la porte d'entrée des graisses ; c'est elle qui ralentit quand l'effort devient intense (étape suivante).
-> - **3. Il est découpé** : Dans la mitochondrie, la **bêta-oxydation** coupe l'acide gras, deux carbones à la fois, en morceaux d'acétyl-CoA.
-> - **4. Le cycle de Krebs** : L'acétyl-CoA entre dans le **cycle de Krebs**, qui en retire des électrons, portés par le NADH et le FADH2.
-> - **5. L'oxygène et l'ATP** : Les électrons passent dans la **chaîne respiratoire**. Au bout, l'oxygène les reçoit, et la mitochondrie fabrique l'**ATP**, l'énergie de la contraction. Les graisses ne se brûlent qu'avec de l'oxygène, dans la mitochondrie.
+> Donc, s'entraîner à faible intensité aide pour la haute intensité.
+
+> [!note] À retenir
+> La zone 2 entraîne les fibres musculaires de type I et les rend plus efficaces à brûler les graisses.
+
+[Pour aller plus loin : lire l'article « Pourquoi l'oxydation des graisses diminue-t-elle avec l'intensité? » ›](../articles/oxydation-graisses.html)
+
+Sources : Gollnick P. D., Piehl K., Saltin B., *Journal of Physiology*, 1974 (DOI 10.1113/jphysiol.1974.sp010639) ; van Loon L. J. et al., *Journal of Physiology*, 2003 (DOI 10.1113/jphysiol.2003.052431) ; van Loon L. J. et al., *Journal of Physiology*, 2001 (DOI 10.1111/j.1469-7793.2001.00295.x) ; Schiaffino S., Reggiani C., « Fiber types in mammalian skeletal muscles », *Physiological Reviews*, 2011 (DOI 10.1152/physrev.00031.2010) ; San-Millán I., Brooks G. A., *Sports Medicine*, 2018 (DOI 10.1007/s40279-017-0751-x) ; Granata C., Jamnick N. A., Bishop D. J., *Sports Medicine*, 2018 (DOI 10.1007/s40279-018-0936-y).
+
+## Étape 4 · C'est ennuyeux, la zone 2. Est-ce que j'ai les mêmes adaptations si mon intensité est plutôt en zone 3 ?
+
+La zone 2 est la zone où l'on brûle le plus de graisses. Passé cette zone, l'oxydation des graisses n'est plus suffisante pour soutenir l'effort, et le muscle doit se tourner davantage vers les glucides.
+
+Par contre, à cette intensité (zone 3), utiliser plus de glucides fait qu'on utilise moins de graisses. Le métabolisme des graisses ralentit donc, alors que c'est justement lui qu'on veut entraîner avec la zone 2.
+
+> [!example] Graphique · Le gras brûlé par minute
+> Schéma : la forme type, pas des valeurs exactes. Le sommet, **Fatmax**, est l'intensité où l'on brûle le plus de gras par minute : en moyenne vers 74 % de la FC max et 0,6 g/min chez des cyclistes modérément entraînés. Il varie beaucoup d'une personne à l'autre.
 >
 > *(outil interactif : il se modifie dans le code)*
 
-> [!note] À retenir
-> En zone 2, ce sont surtout les fibres lentes qui travaillent. Elles reçoivent assez d'oxygène pour brûler une grande part de graisses dans leurs mitochondries.
-
-Sources : Gollnick P. D., Piehl K., Saltin B., *Journal of Physiology*, 1974 (DOI 10.1113/jphysiol.1974.sp010639) ; van Loon L. J. et al., *Journal of Physiology*, 2003 (DOI 10.1113/jphysiol.2003.052431) ; van Loon L. J. et al., *Journal of Physiology*, 2001 (DOI 10.1111/j.1469-7793.2001.00295.x) ; Schiaffino S., Reggiani C., « Fiber types in mammalian skeletal muscles », *Physiological Reviews*, 2011 (DOI 10.1152/physrev.00031.2010).
-
-## Étape 4 · Fatmax : là où l'on brûle le plus de gras
-
-**Fatmax**, c'est l'intensité où l'on brûle le plus de gras par minute.
-
-- **On accélère :** on brûle plus de gras, jusqu'à Fatmax.
-- **Au-dessus de Fatmax :** le gras brûlé baisse, le muscle passe au sucre.
-- **Où il se situe :** vers 74 % de la FC max chez des cyclistes modérément entraînés, vers 62 % chez des adultes en santé.
-- **Chez vous :** ça varie beaucoup. Seul un test en laboratoire (analyse de l'air expiré) le situe.
-
 ### Pourquoi le gras baisse quand on accélère
 
-Le gras entre dans la mitochondrie par une porte, la **CPT1**, accroché à la carnitine. Quand on brûle beaucoup de sucre, sa dégradation produit beaucoup d'**acétyls**. Ils s'accrochent à la carnitine : la porte ralentit, moins de gras entre. D'autres freins s'ajoutent : le muscle devient plus acide, et le sang livre moins de gras.
-
-### Fatmax et zone 2
-
-- **Pas la même chose :** la zone 2 se définit par le premier seuil (lactate ou respiration), Fatmax par le gras brûlé.
-- **Parfois voisins :** chez des cyclistes modérément entraînés, Fatmax tombait dans la zone 2.
-- **Sens inverse :** au-delà de Fatmax, le lactate monte pendant que le gras brûlé baisse.
+Le gras entre dans la mitochondrie par une porte, la **CPT1**, accroché à la carnitine. Quand on brûle beaucoup de glucides, leur dégradation produit des **acétyls**. Ils s'accrochent à la carnitine, et la porte des graisses ralentit : moins de gras peut donc entrer dans la mitochondrie. D'autres freins s'ajoutent : le muscle devient plus acide, et le sang livre moins de gras.
 
 > [!note] À retenir
 > La zone 2 entraîne la machinerie qui brûle le gras : plus de mitochondries, plus de capillaires. Et la **quantité** d'entraînement semble être ce qui fait le plus augmenter les mitochondries.
@@ -128,52 +117,59 @@ Sources : Achten J., Gleeson M., Jeukendrup A. E., *Medicine & Science in Sports
 
 ## Étape 5 · Ce que la zone 2 développe
 
-Voici ce que les experts du consensus **s'attendent** à voir avec l'entraînement en zone 2. Ce sont des attentes de spécialistes, pas des résultats mesurés dans leur étude. Touchez chaque carte.
+Voici ce que les experts du consensus **s'attendent** à voir avec l'entraînement en zone 2. Touchez chaque carte.
 
-- **Plus de capillaires** : De plus petits vaisseaux sanguins autour des fibres musculaires : l'oxygène arrive mieux là où il est utilisé.
-- **Plus d'enzymes mitochondriales** : Surtout dans les fibres de type I, les fibres lentes et endurantes : le muscle produit mieux son énergie avec l'oxygène.
+- **Angiogenèse (plus de capillaires)** : De nouveaux vaisseaux sanguins sont créés autour des fibres musculaires. L'oxygène peut donc être mieux distribué et utilisé (le muscle peut en extraire davantage).
+- **Plus d'enzymes mitochondriales** : Surtout dans les fibres de type I : le muscle produit son énergie plus efficacement avec l'oxygène.
 - **Une meilleure efficacité métabolique** : Le même effort coûte moins cher à l'organisme.
-- **Des gains modestes au sommet** : Hausses modestes de la puissance critique et du VO2max. La zone 2 n'est pas l'outil principal pour ces deux qualités.
-- **Une zone 2 plus « rapide »** : La puissance (ou la vitesse) que vous tenez en zone 2 se rapproche de votre puissance au seuil (la FTP).
+- **Des gains à plus haute intensité** : Comme les fibres de type I peuvent utiliser le lactate pour leur métabolisme, les entraîner les rend plus efficaces à « manger » le lactate quand on s'entraîne à plus haute intensité.
+- **Une zone 2 plus « rapide »** : La puissance (ou la vitesse) que vous tenez en zone 2 (LT1) se rapproche de votre puissance au seuil (LT2).
 
 > [!note] Une nuance importante
 > Les adaptations forment un continuum : elles ne s'allument pas d'un coup à la frontière d'une zone. On attend peu de différence entre le haut de la zone 1, la zone 2 et l'intensité juste au-dessus du premier seuil. Ce qui compte surtout, c'est d'accumuler beaucoup de temps facile, régulièrement.
 
-Sources : Sitko S. et al., 2025 ; W/KG, 2025 (lecture de l'auteur, lui-même coauteur du consensus).
+Sources : Sitko S. et al., 2025 ; W/KG, 2025 (lecture de l'auteur, lui-même coauteur du consensus) ; San-Millán I., Brooks G. A., *Sports Medicine*, 2018 (DOI 10.1007/s40279-017-0751-x).
 
 ## Étape 6 · La pratiquer
 
 ### Les formats de séance
 
-- **Continu** : de préférence plus de 2 heures pour les experts du consensus, avec une fréquence cardiaque stable.
-- **Continu varié** : même intensité, mais en changeant de terrain ou de parcours pour éviter l'ennui.
-- **Autour des intervalles** : de la zone 2 avant ou après une séance d'intervalles.
+- **Continu** : de préférence plus de 2 heures pour les experts du consensus, à environ 67 à 82 % de la FC maximale.
 
-### La règle de fin de sortie
+### Lors d'une sortie en endurance
 
-Sur une longue sortie, la fatigue s'installe. Si votre FC ou votre effort perçu montent alors que vous gardez la même allure, **ralentissez** (ou baissez la puissance) pour rester en zone 2. Une bonne séance de zone 2 ne montre pas de dérive cardiaque marquée.
+Pendant une sortie en endurance (2 h et plus), il peut devenir difficile de maintenir sa puissance ou sa vitesse en zone 2. Plusieurs facteurs en sont la cause, dont l'un des principaux serait la baisse de nos réserves de glycogène (la réserve de glucides dans le muscle).
 
-> [!example] Outil · Pourquoi ma FC monte-t-elle ?
+> [!example] Graphique · À FC constante, la puissance baisse
+> Schéma, pas des valeurs mesurées (baisse exagérée pour être visible) : la FC est gardée en zone 2 tout au long de la sortie, mais la puissance qu'on y tient finit par baisser. Le moment et l'ampleur de la baisse varient d'une personne à l'autre.
+>
+> *(outil interactif : il se modifie dans le code)*
+
+Même si les graisses fournissent une grande part de l'énergie, les glucides sont quand même utilisés, et la baisse de leur réserve entraîne une baisse momentanée de la zone 2.
+
+Dans ce cas, la puissance qui correspond au seuil physiologique que représente la zone 2 se dégrade : c'est ce qu'on appelle une perte de **durabilité physiologique**.
+
+> [!example] Outil · Ce qui peut influencer la FC en zone 2
 > Vos jambes tournent à la même vitesse, mais votre FC grimpe d'une zone. Est-ce encore de la zone 2 ? Ça dépend de la cause. Touchez chacune.
 >
 > - **Je pousse plus fort avec les bras** : **Zone 2 pour les jambes, plus pour le corps entier.** Les jambes travaillent au même niveau ; les bras s'ajoutent par-dessus, et la FC, le lactate et la respiration montent. La séance coûte plus de fatigue générale : pour une vraie journée facile, relâchez les bras. (Cas typique en ski-alpinisme, avec les bâtons.)
 > - **Il fait chaud** : **Ralentissez.** La chaleur fait monter la FC et rend l'effort plus coûteux ; gardez la FC comme plafond lors d'une journée facile.
-> - **Je n'ai pas assez bu** : **Ralentissez et buvez.** La déshydratation fait monter la FC ; ce n'est plus la séance facile prévue.
-> - **Je roule depuis deux heures** : **C'est la dérive cardiaque.** La fatigue s'installe : baissez l'allure pour rester en zone 2, comme le veut la règle de fin de sortie.
+> - **Je n'ai pas assez bu** : **Ralentissez et buvez.** La déshydratation fait baisser le volume de plasma dans le sang, ce qui fait monter la FC pour un même effort.
+> - **Je roule depuis deux heures** : **C'est la dérive cardiaque.** La fatigue s'installe : baissez l'allure pour rester en zone 2.
 >
 > *(outil interactif : il se modifie dans le code)*
 
 > [!note] Le bon réflexe
 > Regardez la vitesse ou la puissance **avec** la fréquence cardiaque, pas la FC seule. Et pour connaître votre vrai premier seuil, rien ne remplace un test de lactate par paliers.
 
-Sources : Sitko S. et al., 2025 ; W/KG, 2025.
+Sources : Sitko S. et al., 2025 ; W/KG, 2025 ; Maunder E. et al., « The importance of “durability” in the physiological profiling of endurance athletes », *Sports Medicine*, 2021 (DOI 10.1007/s40279-021-01459-0).
 
 ## Étape 7 · Votre base est-elle assez solide ? Le test des 10 %
 
 Les entraîneurs d'Uphill Athlete, spécialistes de l'endurance en montagne, proposent un test simple pour savoir s'il faut encore bâtir sa base en zones 1 et 2 avant d'ajouter de l'intensité. On compare deux fréquences cardiaques :
 
-- la FC au **seuil aérobie** (le premier seuil) ;
-- la FC au **seuil anaérobie** (le second seuil), qu'on estime par exemple avec un contre-la-montre de 30 à 60 minutes.
+- la FC au **seuil aérobie** (LT1) ;
+- la FC au **seuil anaérobie** (LT2), qu'on estime par exemple avec un contre-la-montre de 30 à 60 minutes.
 
 Si l'écart dépasse **10 %**, la base aérobie est en retard : on continue le volume facile et on refait le test plus tard. Si l'écart est de 10 % ou moins, on peut commencer à ajouter de l'intensité, en petite dose.
 
@@ -226,7 +222,7 @@ Treize questions. Votre première réponse compte ; l'explication s'affiche tout
 - b) Les fibres rapides (type II)
 - c) Les deux autant
 
-> Explication : À effort modéré, les fibres lentes sont recrutées en premier. « Lentes » parle de leur vitesse de contraction, pas de leur longueur : riches en mitochondries, en capillaires et en myoglobine, elles sont faites pour durer.
+> Explication : Les fibres lentes, riches en mitochondries, en capillaires et en myoglobine, sont faites pour durer.
 
 **Question 6.** Où les graisses sont-elles brûlées dans la fibre ?
 
@@ -234,7 +230,7 @@ Treize questions. Votre première réponse compte ; l'explication s'affiche tout
 - b) Dans les mitochondries, avec de l'oxygène ✅
 - c) Hors des mitochondries, sans oxygène
 
-> Explication : L'acide gras passe la porte de la mitochondrie (carnitine et CPT1), y est découpé (bêta-oxydation), puis le cycle de Krebs et la chaîne respiratoire en tirent l'ATP. Sans oxygène, pas de graisses brûlées.
+> Explication : L'acide gras passe la porte de la mitochondrie (carnitine et CPT1) et y est brûlé avec de l'oxygène. C'est pourquoi plus de mitochondries rendent le muscle plus efficace à brûler les graisses.
 
 **Question 7.** Fatmax, c'est…
 
@@ -242,7 +238,7 @@ Treize questions. Votre première réponse compte ; l'explication s'affiche tout
 - b) la fréquence cardiaque la plus haute qu'on tient une heure
 - c) la quantité de gras qu'on a en réserve
 
-> Explication : Il se mesure dans l'air expiré pendant un test par paliers. Il varie beaucoup d'une personne à l'autre : vers 74 % de la FC max chez des cyclistes modérément entraînés, vers 62 % chez des adultes en santé.
+> Explication : C'est le sommet de la courbe de l'étape 4. Il se mesure dans l'air expiré pendant un test par paliers et varie beaucoup d'une personne à l'autre.
 
 **Question 8.** Au-dessus de Fatmax, pourquoi brûle-t-on moins de gras ?
 
@@ -258,7 +254,7 @@ Treize questions. Votre première réponse compte ; l'explication s'affiche tout
 - b) Garder la même vitesse
 - c) Accélérer pour finir plus vite
 
-> Explication : C'est la règle de fin de sortie : on ajuste l'allure pour garder l'intensité.
+> Explication : C'est la dérive cardiaque (étape 6) : baissez l'allure pour rester en zone 2.
 
 **Question 10.** Laquelle n'est *pas* une adaptation attendue de la zone 2 ?
 
@@ -267,7 +263,7 @@ Treize questions. Votre première réponse compte ; l'explication s'affiche tout
 - c) Une meilleure efficacité métabolique
 - d) Une forte hausse de la vitesse de sprint ✅
 
-> Explication : La zone 2 travaille l'endurance de base. Même pour le VO2max et la puissance critique, les experts n'attendent que des gains modestes.
+> Explication : La zone 2 travaille l'endurance de base, pas la vitesse de sprint.
 
 **Question 11.** Seuil aérobie à 140 bpm, seuil anaérobie à 161 bpm : écart de 15 %. Que conseille le test des 10 % ?
 

@@ -1174,3 +1174,11 @@
 .citation-modules blockquote { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.35; color: var(--charcoal); }
 .citation-modules figcaption { margin-top: .45rem; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dark); }
 .citation-modules p { margin: .9rem 0 0; color: var(--charcoal-soft); line-height: 1.7; }
+
+/* Résultat de la plage de FC en couleur (module zone 2, 2026-12-11) */
+.resultat.resultat-z2 {
+  background: rgba(124, 144, 112, 0.14);
+  border-top: 3px solid var(--sage);
+  padding: 20px 22px 6px;
+}
+.resultat.resultat-z2 .grand-chiffre { color: var(--sage-deep); }
