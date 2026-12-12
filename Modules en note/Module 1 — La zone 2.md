@@ -97,7 +97,7 @@ Sources : Gollnick P. D., Piehl K., Saltin B., *Journal of Physiology*, 1974 (DO
 
 La zone 2 est la zone où l'on brûle le plus de graisses. Passé cette zone, l'oxydation des graisses n'est plus suffisante pour soutenir l'effort, et le muscle doit se tourner davantage vers les glucides.
 
-Par contre, à cette intensité (zone 3), utiliser plus de glucides fait qu'on utilise moins de graisses. Le métabolisme des graisses ralentit donc, alors que c'est justement lui qu'on veut entraîner avec la zone 2.
+Par contre, à cette intensité (zone 3), utiliser plus de glucides fait qu'on brûle moins de graisses par minute. Et la séance fatigue davantage : on peut donc en faire moins. Or c'est surtout le **volume** qui fait augmenter les mitochondries. La zone 2 permet d'en accumuler beaucoup sans trop se fatiguer.
 
 > [!example] Graphique · Le gras brûlé par minute
 > Schéma : la forme type, pas des valeurs exactes. Le sommet, **Fatmax**, est l'intensité où l'on brûle le plus de gras par minute : en moyenne vers 74 % de la FC max et 0,6 g/min chez des cyclistes modérément entraînés. Il varie beaucoup d'une personne à l'autre.
