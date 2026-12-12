@@ -1,0 +1,340 @@
+/* ===== La méthode (methode.html) — page d'entraînement ===== */
+
+.page-methode main { overflow-x: clip; }
+
+.m-sur {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin: 0 0 14px;
+}
+
+.m-titre {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.05;
+  margin: 0 0 28px;
+  color: var(--charcoal);
+}
+
+.m-texte {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--charcoal-soft);
+  max-width: 34em;
+  margin: 0 0 18px;
+}
+.m-centre { margin-left: auto; margin-right: auto; text-align: center; }
+
+.m-section { padding: clamp(80px, 11vw, 150px) 0; }
+
+/* ----- Ouverture ----- */
+.m-ouverture {
+  background: radial-gradient(120% 90% at 85% 20%, #3a3428 0%, var(--charcoal) 55%);
+  color: var(--cream);
+  padding: clamp(70px, 9vw, 120px) 0 clamp(60px, 8vw, 110px);
+}
+.m-ouverture-grille {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 60px;
+  align-items: center;
+}
+.m-ouverture .m-sur { color: var(--gold); }
+.m-ouverture h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 0.98;
+  margin: 0 0 32px;
+}
+.m-ouverture h1 span { display: block; }
+.m-ouverture h1 span:nth-child(2) { color: var(--gold); font-style: italic; }
+.m-chapeau {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(247, 244, 238, 0.78);
+  max-width: 30em;
+  margin: 0 0 36px;
+}
+.m-defiler {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 6px;
+}
+.m-defiler span { display: inline-block; margin-left: 6px; }
+
+/* ----- Cadres : téléphone et fenêtre ----- */
+.m-telephone {
+  margin: 0;
+  width: 100%;
+  max-width: 300px;
+  justify-self: center;
+  border-radius: 46px;
+  padding: 10px;
+  background: #121110;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(171, 138, 75, 0.35);
+}
+.m-telephone img { width: 100%; height: auto; border-radius: 36px; display: block; }
+
+.m-fenetre { margin: 0; }
+.m-fenetre img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 30px 70px -35px rgba(32, 31, 27, 0.45), 0 0 0 1px var(--line);
+}
+.m-fenetre figcaption, .m-ecran figcaption {
+  font-size: 0.92rem;
+  color: var(--charcoal-soft);
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+/* ----- Piliers ----- */
+.m-piliers {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.m-piliers li { padding: 40px 36px 10px 0; }
+.m-piliers li + li { padding-left: 36px; border-left: 1px solid var(--line); }
+.m-num { font-family: var(--font-serif); font-size: 3.2rem; color: var(--gold); line-height: 1; }
+.m-piliers h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; margin: 18px 0 10px; }
+.m-piliers p { color: var(--charcoal-soft); line-height: 1.7; margin: 0; }
+
+/* ----- Coffre ----- */
+.m-coffre { background: var(--cream-dark); }
+.m-entete-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 50px; }
+.m-entete-duo .m-titre { margin-bottom: 0; }
+.m-fenetre-large { max-width: 980px; margin: 0 auto; }
+
+.m-chiffres {
+  list-style: none;
+  padding: 0;
+  margin: 70px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.m-chiffres strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 4.6rem);
+  line-height: 1;
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+}
+.m-chiffres span { display: block; margin-top: 10px; font-size: 0.92rem; color: var(--charcoal-soft); }
+
+.m-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.m-niveaux {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 36px;
+  margin: 50px 0 0;
+}
+.m-niveaux div { display: flex; align-items: center; gap: 10px; }
+.m-niveaux dt {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  border-radius: 50%;
+}
+.m-niveaux dd { margin: 0; font-size: 0.92rem; color: var(--charcoal-soft); }
+
+/* ----- Principes ----- */
+.m-principes-grille { display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; align-items: start; }
+.m-liste { list-style: none; counter-reset: p; padding: 0; margin: 0; }
+.m-liste li { counter-increment: p; position: relative; padding: 0 0 26px 56px; }
+.m-liste li::before {
+  content: counter(p, decimal-leading-zero);
+  position: absolute; left: 0; top: 2px;
+  font-family: var(--font-serif); font-size: 1.3rem; color: var(--gold);
+}
+.m-liste h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.45rem; margin: 0 0 6px; }
+.m-liste p { margin: 0; color: var(--charcoal-soft); line-height: 1.65; }
+.m-liste em, .m-honnete em {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-dark);
+  border: 1px solid rgba(171, 138, 75, 0.5);
+  padding: 3px 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.m-colle { position: sticky; top: 110px; }
+
+.m-honnete {
+  margin-top: 60px;
+  padding: 34px 40px;
+  border-left: 3px solid var(--terracotta);
+  background: rgba(176, 106, 79, 0.06);
+}
+.m-honnete .m-sur { color: var(--terracotta); }
+.m-honnete ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.m-honnete li { line-height: 1.7; color: var(--charcoal-soft); }
+.m-honnete strong { color: var(--charcoal); font-weight: 500; }
+
+/* ----- Bande sombre : la séance étalon ----- */
+.m-sombre {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: clamp(80px, 11vw, 150px) 0;
+}
+.m-sombre-grille { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 70px; align-items: center; }
+.m-sombre .m-titre { color: var(--cream); }
+.m-sombre .m-texte { color: rgba(247, 244, 238, 0.72); }
+.m-sombre .m-sur { color: var(--gold); }
+.m-phrase {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  line-height: 1.3;
+  margin: 0 0 30px;
+}
+.m-phrase span { color: var(--gold); font-style: italic; }
+
+/* ----- Structure ----- */
+.m-structure { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 70px; align-items: center; }
+.m-etapes { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 18px; }
+.m-etapes li { display: flex; gap: 18px; align-items: baseline; }
+.m-etapes span {
+  flex: none;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--charcoal); color: var(--cream);
+  font-size: 0.85rem;
+}
+.m-etapes p { margin: 0; line-height: 1.65; color: var(--charcoal-soft); }
+.m-etapes strong { color: var(--charcoal); font-weight: 500; }
+
+/* ----- Quotidien : rangée de téléphones ----- */
+.m-quotidien { background: var(--cream-dark); }
+.m-quotidien .container { text-align: center; }
+.m-quotidien .m-titre { margin-bottom: 16px; }
+.m-rangee {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 260px;
+  gap: 34px;
+  justify-content: center;
+  padding: 50px 32px 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.m-rangee::-webkit-scrollbar { display: none; }
+.m-ecran { margin: 0; scroll-snap-align: center; }
+.m-ecran .m-telephone { max-width: 260px; border-radius: 40px; padding: 8px; }
+.m-ecran .m-telephone img { border-radius: 32px; }
+.m-ecran:nth-child(even) { transform: translateY(40px); }
+.m-ecran figcaption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.m-note { text-align: center; font-size: 0.8rem; color: var(--charcoal-soft); opacity: 0.8; margin-top: 50px; }
+
+/* ----- Suivi ----- */
+.m-suivi-grille {
+  list-style: none; padding: 0; margin: 10px 0 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border-top: 1px solid var(--line);
+}
+.m-suivi-grille li { padding: 34px 28px 0 0; }
+.m-suivi-grille li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+.m-suivi-grille h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 10px; }
+.m-suivi-grille p { margin: 0; color: var(--charcoal-soft); line-height: 1.7; }
+.m-suivi-grille a { color: var(--gold-dark); }
+
+/* ----- Origine ----- */
+.m-origine { padding-top: 0; }
+.m-origine-grille { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 70px; align-items: center; }
+.m-photo { margin: 0; overflow: hidden; }
+.m-photo img { width: 100%; height: auto; display: block; }
+.m-signature { font-family: var(--font-serif); font-style: italic; font-size: 1.6rem; color: var(--gold-dark); margin: 10px 0 0; }
+
+/* ----- Appel ----- */
+.m-appel .m-mention { font-size: 0.78rem; opacity: 0.7; margin-top: 34px; }
+
+/* ----- Apparitions (seulement avec JavaScript et mouvement permis) ----- */
+html.anim .page-methode [data-rv] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--rv-delai, 0s);
+}
+html.anim .page-methode .m-ecran[data-rv]:nth-child(even) { transform: translateY(68px); }
+html.anim .page-methode [data-rv].m-vu { opacity: 1; transform: none; }
+html.anim .page-methode .m-ecran[data-rv].m-vu:nth-child(even) { transform: translateY(40px); }
+
+html.anim .page-methode .m-ouverture h1 span {
+  opacity: 0;
+  transform: translateY(0.4em);
+  animation: m-monte 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+html.anim .page-methode .m-ouverture h1 span:nth-child(2) { animation-delay: 0.18s; }
+html.anim .page-methode .m-ouverture h1 span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes m-monte { to { opacity: 1; transform: none; } }
+
+html.anim .page-methode .m-telephone-flotte { animation: m-flotte 7s ease-in-out infinite; }
+@keyframes m-flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.anim .page-methode [data-rv], html.anim .page-methode .m-ouverture h1 span { opacity: 1; transform: none; animation: none; }
+  html.anim .page-methode .m-telephone-flotte { animation: none; }
+}
+
+/* ----- Tablette et cellulaire ----- */
+@media (max-width: 900px) {
+  .m-ouverture-grille, .m-sombre-grille, .m-structure, .m-origine-grille,
+  .m-principes-grille, .m-entete-duo, .m-duo { grid-template-columns: 1fr; gap: 44px; }
+  .m-ouverture .m-telephone { max-width: 240px; }
+  .m-structure > .m-telephone { order: 2; }
+  .m-colle { position: static; }
+  .m-chiffres { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; }
+  .m-piliers, .m-suivi-grille { grid-template-columns: 1fr; }
+  .m-piliers li, .m-piliers li + li, .m-suivi-grille li, .m-suivi-grille li + li {
+    padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--line);
+  }
+  .m-rangee { justify-content: start; grid-auto-columns: 230px; gap: 22px; padding-left: 24px; padding-right: 24px; }
+  .m-ecran:nth-child(even),
+  html.anim .page-methode .m-ecran[data-rv].m-vu:nth-child(even),
+  html.anim .page-methode .m-ecran[data-rv]:nth-child(even) { transform: none; }
+}
+
+@media (max-width: 720px) {
+  .m-honnete { padding: 26px 22px; }
+  .m-liste li { padding-left: 44px; }
+}
+
+/* Titre de l'appel dans la police des titres de la page */
+.m-appel h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+
+/* Captures du coffre en hauteur : la deuxième colonne garde sa largeur */
+.m-duo .m-fenetre img, .m-colle img { max-height: 760px; object-fit: cover; object-position: top; }
