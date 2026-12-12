@@ -240,3 +240,6 @@ html.anim .page-methode .m-telephone-flotte { animation: m-flotte 7s ease-in-out
 
 /* Fond légèrement teinté : sépare la saison en blocs des piliers */
 .m-teinte { background: var(--cream-dark); }
+
+/* Film du matin dans le téléphone de l'ouverture */
+.m-telephone video { width: 100%; height: auto; aspect-ratio: 600 / 1298; border-radius: 36px; display: block; background: #f1ece3; }

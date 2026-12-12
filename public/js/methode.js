@@ -2,6 +2,12 @@
    Ne fait rien sans html.anim (posé par main.js seulement si le mouvement est permis) :
    sans JavaScript, tout reste visible. */
 (function () {
+  // Film du matin : immobile (affiche) si le visiteur a demandé moins de mouvement.
+  var film = document.querySelector(".m-film");
+  if (film && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    film.removeAttribute("autoplay"); film.pause();
+  }
+
   var racine = document.documentElement;
   if (!racine.classList.contains("anim") || !("IntersectionObserver" in window)) return;
 
