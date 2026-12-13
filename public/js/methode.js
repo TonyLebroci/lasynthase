@@ -1,4 +1,4 @@
-/* La méthode (methode.html).
+/* La méthode (coaching.html, adresse /coaching).
    1. Ouverture : le visiteur fait défiler la page, la page fait défiler l'app (demande de Tony, 2026-12-12 : « que le client
       fasse défiler la page, puis c'est la page qui fait défiler l'écran »). Dans le téléphone tourne une copie figée de la
       vraie page du matin de l'app (apercu/matin.html, produite par outils/methode/demo-matin.mjs, athlète fictif) : ses

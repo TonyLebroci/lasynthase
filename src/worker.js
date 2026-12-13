@@ -41,6 +41,7 @@ export default {
       if (url.pathname.startsWith("/api/")) return await api(request, env, url, ctx);
       if (url.pathname.startsWith("/gratuit/")) return await moduleGratuit(request, env, url);
       if (["/candidature", "/candidature/", "/candidature.html"].includes(url.pathname)) return ancienneCandidature();
+      if (["/methode", "/methode/", "/methode.html"].includes(url.pathname)) return ancienneMethode();
       if (url.pathname.startsWith("/espace") || url.pathname.startsWith("/modules/")) {
         return await pageProtegee(request, env, url);
       }
@@ -58,6 +59,12 @@ export default {
  * du 29 nov.) mène à la page de contact. */
 function ancienneCandidature() {
   return new Response(null, { status: 302, headers: { Location: "/contact.html", "Cache-Control": "no-store" } });
+}
+
+/* ---------- Ancienne adresse de la page « La méthode » (2026-12-13, Tony : « /coaching à la place de méthode ») ----------
+ * La page est public/coaching.html ; /methode, en ligne quelques heures, y mène pour de bon. */
+function ancienneMethode() {
+  return new Response(null, { status: 301, headers: { Location: "/coaching" } });
 }
 
 /* ---------- Pages réservées ---------- */
