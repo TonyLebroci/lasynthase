@@ -58,6 +58,20 @@
     suivre();
   }
 
+  // Le plan dans le téléphone : toucher un bloc de la frise montre sa carte, comme dans l'app (Tony, 2026-12-12).
+  var plan = document.querySelector(".m-app");
+  if (plan) {
+    var segments = plan.querySelectorAll(".m-seg");
+    var carte = plan.querySelector(".m-bloc");
+    segments.forEach(function (seg) {
+      seg.addEventListener("click", function () {
+        segments.forEach(function (s) { s.setAttribute("aria-pressed", String(s === seg)); });
+        ["etat", "nom", "periode", "but"].forEach(function (k) { carte.querySelector('[data-champ="' + k + '"]').textContent = seg.dataset[k]; });
+        carte.classList.remove("m-change"); void carte.offsetWidth; carte.classList.add("m-change");
+      });
+    });
+  }
+
   if (!mouvement || !("IntersectionObserver" in window)) return;
 
   var cibles = document.querySelectorAll(".page-methode [data-rv]");

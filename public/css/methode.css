@@ -100,12 +100,6 @@
 }
 .m-telephone img { width: 100%; height: auto; border-radius: 36px; display: block; }
 
-.m-ecran figcaption {
-  font-size: 0.92rem;
-  color: var(--charcoal-soft);
-  margin-top: 14px;
-  line-height: 1.6;
-}
 
 /* ----- Bande sombre : l'analyse ----- */
 .m-sombre {
@@ -116,36 +110,6 @@
 .m-sombre .m-sur { color: var(--gold); }
 .m-sombre .m-titre { color: var(--cream); }
 .m-sombre .m-texte { color: rgba(247, 244, 238, 0.72); }
-
-/* ----- Quotidien : rangée de téléphones ----- */
-.m-quotidien { background: var(--cream-dark); }
-.m-quotidien .container { text-align: center; }
-.m-quotidien .m-titre { margin-bottom: 16px; }
-.m-rangee {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 260px;
-  gap: 34px;
-  justify-content: center;
-  padding: 50px 32px 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.m-rangee::-webkit-scrollbar { display: none; }
-.m-ecran { margin: 0; scroll-snap-align: center; }
-.m-ecran .m-telephone { max-width: 260px; border-radius: 40px; padding: 8px; }
-.m-ecran .m-telephone img { border-radius: 32px; }
-.m-ecran:nth-child(even) { transform: translateY(40px); }
-.m-ecran figcaption strong {
-  display: block;
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.3rem;
-  color: var(--charcoal);
-  margin-bottom: 4px;
-}
-.m-note { text-align: center; font-size: 0.8rem; color: var(--charcoal-soft); opacity: 0.8; margin-top: 50px; }
 
 /* ----- Origine ----- */
 .m-origine { padding-top: 0; }
@@ -164,9 +128,7 @@ html.anim .page-methode [data-rv] {
   transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--rv-delai, 0s);
 }
-html.anim .page-methode .m-ecran[data-rv]:nth-child(even) { transform: translateY(68px); }
 html.anim .page-methode [data-rv].m-vu { opacity: 1; transform: none; }
-html.anim .page-methode .m-ecran[data-rv].m-vu:nth-child(even) { transform: translateY(40px); }
 
 html.anim .page-methode .m-ouverture h1 span {
   opacity: 0;
@@ -226,11 +188,7 @@ html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: trans
 @media (max-width: 900px) {
   .m-ouverture-grille, .m-recevez, .m-origine-grille { grid-template-columns: 1fr; gap: 44px; }
   .m-ouverture .m-telephone { max-width: 240px; }
-  .m-recevez > .m-telephone { order: 2; }
-  .m-rangee { justify-content: start; grid-auto-columns: 230px; gap: 22px; padding-left: 24px; padding-right: 24px; }
-  .m-ecran:nth-child(even),
-  html.anim .page-methode .m-ecran[data-rv].m-vu:nth-child(even),
-  html.anim .page-methode .m-ecran[data-rv]:nth-child(even) { transform: none; }
+  .m-recevez > .m-plan { order: 2; }
   .m-trio {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 240px;
     gap: 22px; padding: 0 24px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -255,3 +213,48 @@ html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: trans
   .m-ouverture.m-pilote .m-defiler { display: none; }
   .m-ouverture.m-pilote .m-telephone { width: min(240px, calc((100svh - var(--m-entete, 0px) - 250px) * 0.45)); max-width: none; }
 }
+
+/* ----- Le plan dans le téléphone : la frise se touche, comme dans l'app (Tony, 2026-12-12) -----
+   Mesures de l'app (tableau/open/planification.html) reprises à l'échelle : 1em = 16 px de l'app sur un écran de 390 px. */
+.m-plan { margin: 0; justify-self: center; width: 100%; max-width: 300px; }
+.m-plan figcaption { text-align: center; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); margin-top: 18px; }
+.m-app {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 36px;
+  background: #F4EFE6;
+  color: #111;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  text-align: left;
+}
+.m-app > * { font-size: 4.1026cqw; }
+.m-app p { margin: 0; }
+.m-app-titre { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 600; font-size: 8.2051cqw !important; line-height: 1.1; padding: 1.4em 0.55em 0; margin: 0 0 0.5em !important; }
+.m-app-sous { color: #6B6458; font-size: 3.7744cqw !important; margin: -0.65em 0 1.2em !important; padding: 0 1.2em; }
+.m-carte { margin: 0 1.1em 0.85em; border-radius: 1.15em; padding: 1.1em 1.15em; background: #111; color: #F4EFE6; box-shadow: 0 1px 2px rgba(17,17,17,.04), 0 12px 32px rgba(60,45,20,.07); }
+.m-saison { padding: 1.1em 1.1em 0.9em; }
+.m-etiq { font-size: 0.7em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #D9BE86; }
+.m-frise { position: relative; display: flex; gap: 3px; margin: 0.9em 0 0.35em; }
+.m-seg { min-width: 2.3em; display: flex; flex-direction: column; gap: 0.4em; align-items: stretch; padding: 0 0 0.1em; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 0.35em; }
+.m-barre { display: block; height: 0.7em; border-radius: 99px; background: var(--teinte); opacity: 0.9; transition: height 0.2s, opacity 0.2s, margin 0.2s; }
+.m-nom { font-size: 0.66em; color: #9C9588; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.02em; }
+.m-seg[aria-pressed="true"] .m-barre { height: 1em; margin-top: -0.15em; opacity: 1; box-shadow: 0 0 0 2px #F4EFE6; }
+.m-seg[aria-pressed="true"] .m-nom { color: #D9BE86; font-weight: 700; }
+.m-seg:hover .m-barre { opacity: 1; }
+.m-seg:focus-visible { outline: 2px solid #B08D57; outline-offset: 2px; }
+.m-ici { position: absolute; top: -0.3em; width: 0.2em; height: 1.3em; margin-left: -0.1em; background: #F4EFE6; border-radius: 2px; pointer-events: none; }
+.m-legende { display: flex; justify-content: space-between; color: #8E877B; font-size: 0.72em; }
+.m-bloc-nom { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 600; font-size: 1.45em; margin: 0.25em 0 0.15em !important; line-height: 1.2; }
+.m-bloc-dates { color: #B9B2A6; font-size: 0.88em; }
+.m-bloc-but { margin-top: 0.6em !important; }
+.m-bloc.m-change > * { animation: m-entre 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes m-entre { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; } }
+.m-app img { border-radius: 0; }
+.m-app-suite { display: block; width: 100%; height: auto; margin-top: 0.3em; }
+.m-app-onglets { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; }
+.m-recoit small { display: block; margin-top: 6px; font-size: 0.8rem; opacity: 0.75; }
+@media (prefers-reduced-motion: reduce) { .m-bloc.m-change > * { animation: none; } .m-barre { transition: none; } }
+.m-sombre .m-note { color: rgba(247, 244, 238, 0.6); }

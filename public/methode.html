@@ -57,8 +57,34 @@
     <!-- 2. Ce que vous recevez -->
     <section class="m-section m-teinte" id="recevez">
       <div class="container m-recevez">
-        <figure class="m-telephone" data-rv>
-          <img src="images/methode-app-plan.webp" alt="Application, onglet Plan : la saison en cinq blocs, de la base au jour J, le bloc en cours et son but, puis la semaine séance par séance" width="620" height="1342" loading="lazy" decoding="async" />
+        <figure class="m-plan" data-rv>
+          <div class="m-telephone">
+            <div class="m-app" role="group" aria-label="Application, onglet Plan : la saison en cinq blocs jusqu'à la course ; touchez un bloc pour le voir">
+              <p class="m-app-titre">Mon plan</p>
+              <p class="m-app-sous">5 km sur route · 15 juillet 2027</p>
+              <div class="m-carte m-saison">
+                <p class="m-etiq">Ta saison, bloc par bloc</p>
+                <div class="m-frise">
+                <button type="button" class="m-seg" style="flex: 42 1 0; --teinte: #D9BE86" aria-pressed="true" aria-label="Base · bloc 1, 30 nov. – 10 janv." data-etat="Bloc en cours" data-nom="Base · bloc 1" data-periode="30 nov. – 10 janv." data-but="Bâtir le moteur en vrai facile, sans blessure, et poser ta référence."><span class="m-barre"></span><span class="m-nom">Base</span></button>
+                <button type="button" class="m-seg" style="flex: 56 1 0; --teinte: #B08D57" aria-pressed="false" aria-label="Seuil · bloc 2, 11 janv. – 7 mars" data-etat="Prochain bloc" data-nom="Seuil · bloc 2" data-periode="11 janv. – 7 mars" data-but="Ajouter le travail au seuil en course, en gardant le volume."><span class="m-barre"></span><span class="m-nom">Seuil</span></button>
+                <button type="button" class="m-seg" style="flex: 56 1 0; --teinte: #8A6A35" aria-pressed="false" aria-label="Vitesse · bloc 3, 8 mars – 2 mai" data-etat="Bloc à venir" data-nom="Vitesse · bloc 3" data-periode="8 mars – 2 mai" data-but="Hausser ton plafond : des intervalles courts et vifs, en gardant le seuil."><span class="m-barre"></span><span class="m-nom">Vitesse</span></button>
+                <button type="button" class="m-seg" style="flex: 49 1 0; --teinte: #6E5427" aria-pressed="false" aria-label="5 km · bloc 4, 3 mai – 20 juin" data-etat="Bloc à venir" data-nom="5 km · bloc 4" data-periode="3 mai – 20 juin" data-but="Apprendre ton allure de course : des répétitions à l'allure du 5 km visé."><span class="m-barre"></span><span class="m-nom">5 km</span></button>
+                <button type="button" class="m-seg" style="flex: 25 1 0; --teinte: #C9AE78" aria-pressed="false" aria-label="Jour J · bloc 5, 21 juin – 15 juill." data-etat="Bloc à venir" data-nom="Jour J · bloc 5" data-periode="21 juin – 15 juill." data-but="Arriver frais : moins de volume, un peu d'intensité, et le jour J."><span class="m-barre"></span><span class="m-nom">Jour J</span></button>
+                  <span class="m-ici" style="left: 5.26%" aria-hidden="true"></span>
+                </div>
+                <div class="m-legende"><span>30 nov.</span><span>15 juill.</span></div>
+              </div>
+              <div class="m-carte m-bloc" aria-live="polite">
+                <p class="m-etiq" data-champ="etat">Bloc en cours</p>
+                <p class="m-bloc-nom" data-champ="nom">Base · bloc 1</p>
+                <p class="m-bloc-dates" data-champ="periode">30 nov. – 10 janv.</p>
+                <p class="m-bloc-but" data-champ="but">Bâtir le moteur en vrai facile, sans blessure, et poser ta référence.</p>
+              </div>
+              <img class="m-app-suite" src="images/methode-app-plan-semaines.webp" alt="" width="620" height="496" loading="lazy" decoding="async" />
+              <img class="m-app-onglets" src="images/methode-app-onglets.webp" alt="" width="620" height="119" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <figcaption>Touchez un bloc.</figcaption>
         </figure>
         <div>
           <p class="m-sur" data-rv>Ce que vous recevez</p>
@@ -66,7 +92,7 @@
           <ol class="m-recoit">
             <li data-rv><span>01</span><div><h3>Un plan monté sur votre objectif</h3><p>Des blocs, du premier jour au jour de la course.</p></div></li>
             <li data-rv><span>02</span><div><h3>Une application pour tout voir</h3><p>Votre saison, votre semaine, votre séance du jour.</p></div></li>
-            <li data-rv><span>03</span><div><h3>La séance sur votre montre</h3><p>Elle y arrive d'elle-même, étape par étape. Vous n'avez qu'à la suivre.</p></div></li>
+            <li data-rv><span>03</span><div><h3>La séance sur votre montre</h3><p>Elle y arrive d'elle-même, étape par étape. Vous n'avez qu'à la suivre.<small>Montre reliée à intervals.icu.</small></p></div></li>
           </ol>
         </div>
       </div>
@@ -93,36 +119,10 @@
           <p><span>3</span> Vos prochaines séances, ajustées</p>
         </li>
       </ol>
+      <p class="m-note container">Captures d'un athlète fictif.</p>
     </section>
 
-    <!-- 4. Chaque jour -->
-    <section class="m-section m-quotidien">
-      <div class="container">
-        <p class="m-sur" data-rv>Chaque jour</p>
-        <h2 class="m-titre" data-rv>Votre entraînement, dans votre poche</h2>
-      </div>
-      <div class="m-rangee" tabindex="0" aria-label="Écrans de l'application">
-        <figure class="m-ecran" data-rv>
-          <div class="m-telephone"><img src="images/methode-app-matin.webp" alt="Ce matin : trois questions, sommeil, fatigue et douleur, notées de 1 à 4" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>Le matin</strong> Trois questions. Elles donnent le feu du jour.</figcaption>
-        </figure>
-        <figure class="m-ecran" data-rv>
-          <div class="m-telephone"><img src="images/methode-app-seance.webp" alt="La séance du jour : durée, intensité, « Pourquoi cette séance » et quoi faire si ça ne va pas" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>La séance</strong> Et pourquoi elle est là.</figcaption>
-        </figure>
-        <figure class="m-ecran" data-rv>
-          <div class="m-telephone"><img src="images/methode-app-modules.webp" alt="Mes modules : le module 1, la zone 2, l'endurance de base" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>Les modules</strong> Pour comprendre votre plan.</figcaption>
-        </figure>
-        <figure class="m-ecran" data-rv>
-          <div class="m-telephone"><img src="images/methode-app-questions.webp" alt="Mes questions : poser une question à son coach et commenter l'application" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>Les questions</strong> Réponse le soir même.</figcaption>
-        </figure>
-      </div>
-      <p class="m-note container">Captures d'un athlète fictif. Séances sur la montre : montre reliée à intervals.icu.</p>
-    </section>
-
-    <!-- 5. L'équipe -->
+    <!-- 4. L'équipe -->
     <section class="m-section m-origine">
       <div class="container m-origine-grille">
         <figure class="m-photo" data-rv>
@@ -137,7 +137,7 @@
       </div>
     </section>
 
-    <!-- 6. Appel -->
+    <!-- 5. Appel -->
     <section class="cta-band m-appel">
       <div class="container">
         <h2>Vous visez une course&nbsp;?</h2>
