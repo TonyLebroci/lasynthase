@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>
+// Démo du site (outils/methode/demo-matin.mjs) : aucune demande ne quitte la page.
+(() => {
+  const AUJOURDHUI = {"date":"2026-12-13","aujourdhui":"2026-12-13","connecte":true,"reponses":{"sommeil":1,"fatigue":2,"douleur":1},"verdict":{"niveau":"vert","action":"Fais la séance prévue.","raisons":[],"quand_meme":false},"seance":{"date":"2026-12-13","type":"seuil","duree_min":47,"seance":"Seuil : 10 min facile, puis 4 × 6 min (effort « confortablement dur » : quelques mots, pas des phrases), récup. 2 min en marchant ou trottinant, puis 5 min facile.","zone":"Confortablement dur","si_ca_ne_va_pas":"Fatigué dès l'échauffement : course facile de même durée.","etapes":[{"texte":"Échauffement","duree_s":600,"zone":{"min":1,"max":2}},{"texte":"","reps":4,"etapes":[{"texte":"Répétition","duree_s":360,"zone":{"min":4,"max":4}},{"texte":"Récup","duree_s":120,"zone":null}]},{"texte":"Retour au calme","duree_s":300,"zone":{"min":1,"max":2}}],"pourquoi":"Le seuil : un effort « confortablement dur », que tu pourrais tenir environ une heure. En répétitions avec de courtes récupérations, il monte ta vitesse sans te vider."},"bloc":{"nom":"Bloc 1 — Base","but":"Bâtir le moteur en vrai facile, sans blessure, et poser ta référence.","cinq_lignes":["Tes courses faciles se font à FC 150 au plus : plus lent qu'avant, c'est voulu.","Le volume monte un peu chaque semaine ; la semaine de Noël est plus légère.","Une seule séance soutenue par semaine, à vélo (en watts), pour ménager les jambes.","Ta séance étalon, toutes les deux semaines, dit si ta forme monte.","Si une douleur change ta façon de bouger : tu arrêtes et tu le dis."],"debut":"2026-11-30","fin":"2027-01-10"},"semaine":{"semaine":"2026-12-07","objectif":"Même semaine, un peu plus longue. Le facile reste facile.","heures":6},"feu":{"niveau":"vert","action":"Fais la séance prévue.","raisons":[],"quand_meme":false},"seance_conseillee":null,"choix":null,"dates_cles":[{"date":"2026-12-18","nom":"Séance étalon","genre":"etalon"},{"date":"2027-01-10","nom":"Fin du bloc 1 : ton bilan","genre":"bloc"},{"date":"2027-03-07","nom":"Fin du bloc 2 : ton bilan","genre":"bloc"},{"date":"2027-05-02","nom":"Fin du bloc 3 : ton bilan","genre":"bloc"},{"date":"2027-06-20","nom":"Fin du bloc 4 : ton bilan","genre":"bloc"}]};
+  const rep = (corps, statut) => Promise.resolve(new Response(JSON.stringify(corps), { status: statut, headers: { "Content-Type": "application/json" } }));
+  window.fetch = (url, options) => {
+    const chemin = typeof url === "string" ? url : url.url;
+    if (options && options.method && options.method !== "GET") return Promise.reject(new Error("démo"));
+    if (chemin.startsWith("/api/aujourdhui")) return rep(AUJOURDHUI, 200);
+    return rep({}, 503);
+  };
+})();
+</script>
+<style>
+html, body { scroll-snap-type: none !important; }
+.indispo-demo { display: none !important; }
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#B9D2EA">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="Olympiatoppen"><meta name="application-name" content="Olympiatoppen"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Bon matin Bob</title>
+<!-- Page du matin des athlètes Open (Tony, 2026-12-01 : « le même format, avec leurs propres infos »). Style et mécanique
+     repris de tableau/matin.html (athlète historique) ; les données viennent de SON dossier et de SES API, jamais d'un autre. -->
+<style>
+/* Refonte (demandes de Tony, 2026-12-01) : l'aube colorée à l'accueil, puis le fond clair des autres onglets, avec le noir
+   et l'or de l'encadré noir de l'ancien onglet Parcours (plus premium que le pastel). Trois écrans qu'on fait défiler un à un :
+   1. Bon matin ; 2. les objectifs (Jeux, puis l'encadré noir tel quel) et le volume ; 3. la journée en « story »,
+   à toucher ou glisser comme sur Instagram : Ce matin (et ta journée en petit), Ta séance, le mot du coach et la citation.
+   But : le moins de charge mentale possible. Polices du système seulement : rien n'est chargé d'un autre site.
+   Les couleurs du feu (vert, jaune, rouge) gardent leur sens. */
+:root {
+  --fond: #F4EFE6;          /* le fond des autres onglets */
+  --encre: #111111;         /* l'encadré noir, inchangé */
+  --texte: #111111;
+  --carte: #FFFDF9;
+  --carte-2: #F4EFE6;
+  --ligne: #E5DCCB;
+  --creme: #F4EFE6;
+  --doux: #6B6458;
+  --doux-2: #8E877B;
+  --or: #B08D57; --or-clair: #D9BE86; --or-fonce: #8A6A35;
+  --vert: #2F6B4F; --jaune: #94660F; --rouge: #9E2A2B; --calib: #B9B2A6;
+  --jaune-pale: #F6ECD6; --rouge-pale: #F5E1DF;
+  --ombre: 0 1px 2px rgba(17,17,17,.04), 0 12px 32px rgba(60,45,20,.07);
+  --degrade-or: linear-gradient(180deg, #C9A465 0%, #8A6A35 55%, #5E4521 100%);
+  --rayon: 1.15rem;
+  --titre: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --doux-mouv: cubic-bezier(.2,.8,.2,1);
+  --marge: clamp(1.15rem, 5vw, 2rem);
+  --barre-onglets: calc(5.6rem + env(safe-area-inset-bottom, 0px));
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* Un écran à la fois : la page se pose sur chaque groupe au lieu de défiler en continu (Tony, 2026-12-01).
+   overflow-x sur html aussi : sur iPhone, celui du body seul n'empêche pas la page de glisser de côté (2026-11-25). */
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-snap-type: y mandatory; background: var(--fond); }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 1.0625rem/1.5 var(--police); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+main { max-width: 34rem; margin: 0 auto; padding: 0 var(--marge); }
+p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; border-radius: .5rem; }
+.cache { display: none !important; }
+.ajuster-seance { margin: .9rem 0 0; text-align: center; }
+.ajuster-seance a { display: inline-block; border: 1px solid var(--ligne); border-radius: .9rem; padding: .55rem 1rem; color: var(--or-fonce); font-weight: 650; text-decoration: none; background: rgba(255,253,249,.7); }
+[hidden] { display: none !important; }
+.etiquette { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--or-fonce); }
+.ecran { min-height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; position: relative; }
+
+/* Apparition des éléments à l'arrivée de leur écran, rejouée à chaque retour (classe « anime » posée par le script). */
+@media (prefers-reduced-motion: no-preference) {
+  .anime .apparait { opacity: 0; transform: translateY(1.25rem); transition: opacity .6s ease, transform .8s var(--doux-mouv); transition-delay: calc(var(--i, 0) * 120ms); }
+  .anime .ecran.vu .apparait { opacity: 1; transform: none; }
+}
+
+/* ---------- 1. Accueil : l'aube sur les montagnes ---------- */
+/* Le skieur descend avant que la page change (Tony, 2026-12-01) : l'accueil est plus haut que l'écran, son décor reste
+   fixé pendant qu'on défile, et un arrêt attend le skieur en bas de la piste ; le geste suivant mène aux objectifs. */
+#accueil { position: relative; height: 180svh; margin-inline: calc(50% - 50vw); --bord: calc((100vw - min(34rem, 100vw)) / 2 + var(--marge)); }
+.scene {
+  position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: calc(4.5rem + env(safe-area-inset-top, 0px)) var(--bord) 0;
+  /* L'aube en couleur (Tony, 2026-12-01 : « colorée comme avant ») : bleu pâle en haut, pêche et or à l'horizon. */
+  background: linear-gradient(180deg, #B9D2EA 0%, #DCE3EA 26%, #F3E3CC 50%, #F2C99A 74%, #E9A86C 100%);
+}
+.arret-ski { position: absolute; left: 0; right: 0; bottom: 0; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+#accueil video { position: relative; z-index: 1; width: 100%; max-height: 50svh; object-fit: cover; margin-bottom: 2rem; border-radius: var(--rayon); }
+.paysage { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; display: block; pointer-events: none; overflow: visible; }
+.salut { position: relative; z-index: 1; margin: 0; font-family: var(--titre); font-weight: 600; line-height: .92; font-size: clamp(3.2rem, 15.5vw, 6.8rem); letter-spacing: -.01em; }
+.salut span { display: block; }
+.salut span + span { background: linear-gradient(180deg, #B08D57 0%, #8A6A35 60%, #6E5427 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.date-jour { position: relative; z-index: 1; margin-top: 1.1rem; color: #3B342B; font-weight: 600; font-size: 1rem; letter-spacing: .02em; }
+.defile {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--barre-onglets) + .6rem);
+  margin: 0 auto; text-align: center; color: #FFF8EC; font-weight: 600; font-size: .9rem; text-shadow: 0 1px 8px rgba(17,17,17,.55);
+}
+.defile::after { content: "↓"; display: block; font-size: 1.2rem; margin-top: .1rem; color: #FFF8EC; }
+@media (prefers-reduced-motion: no-preference) {
+  .salut span { animation: reveil 1.6s var(--doux-mouv) both; }
+  .salut span + span { animation-delay: .25s; }
+  @keyframes reveil { from { opacity: 0; letter-spacing: .12em; filter: blur(6px); } to { opacity: 1; letter-spacing: -.01em; filter: none; } }
+  .paysage .astre { animation: lever 2.6s cubic-bezier(.2,.7,.1,1) .2s both; transform-box: fill-box; transform-origin: center; }
+  @keyframes lever { from { transform: translateY(40%); opacity: .2; } to { transform: none; opacity: 1; } }
+  .paysage .halo { animation: respire 5s ease-in-out 2.8s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes respire { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
+  .defile::after { animation: rebond 1.8s ease-in-out 2s infinite; }
+  @keyframes rebond { 0%, 100% { transform: none; } 50% { transform: translateY(.3rem); } }
+}
+#skieur { will-change: transform; }
+
+/* Message du coach superposé sur l'accueil (2026-11-28) : une carte au-dessus des montagnes, le « Bon matin » reste visible. */
+#message {
+  position: absolute; z-index: 3; left: var(--bord); right: var(--bord);
+  top: calc(100svh - var(--barre-onglets) - .8rem); transform: translateY(-100%);
+  margin: 0 auto; max-width: 32rem; max-height: 46svh; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(255,253,249,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--ligne); border-left: .3rem solid var(--or); border-radius: var(--rayon);
+  padding: 1.15rem 1.15rem 1rem; box-shadow: 0 18px 40px rgba(60,45,20,.25); animation: message-entre .5s var(--doux-mouv) both;
+}
+@keyframes message-entre { from { opacity: 0; transform: translateY(calc(-100% + 14px)); } to { opacity: 1; transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { #message { animation: none; } }
+#message h2 { font-family: var(--titre); font-weight: 600; font-size: 1.3rem; margin: 0 0 .7rem; color: var(--or-fonce); }
+.reponse-message + .reponse-message { border-top: 1px solid var(--ligne); margin-top: 1rem; padding-top: 1rem; }
+.rappel-question { color: var(--doux); font-size: .9375rem; margin-bottom: .4rem; white-space: pre-wrap; }
+.texte-reponse { white-space: pre-wrap; }
+.vers-demandes { margin: 1rem 0 0; }
+#liste-messages.cache ~ #rappels .vers-demandes:first-child { margin-top: 0; }
+#rappels .vers-demandes + .vers-demandes { margin-top: .6rem; }
+.vers-demandes a { color: var(--or-fonce); font-weight: 600; }
+.bouton-clair { display: block; width: 100%; margin-top: 1.1rem; min-height: 3rem; border-radius: .9rem; background: var(--encre); color: var(--creme); font-weight: 700; }
+
+/* ---------- 2. Les objectifs ---------- */
+#objectif { display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 0 calc(var(--barre-onglets) + .5rem); }
+.jo { text-align: center; }
+.jours { margin: 0; font-family: var(--titre); font-weight: 600; line-height: .85; font-size: clamp(5.2rem, 27vw, 9.5rem); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; }
+.jours-texte { color: var(--doux); font-size: 1rem; line-height: 1.35; margin-top: .55rem; }
+/* Compteur à rouleaux, effet repris de NumberFlow (voir le script). */
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.odo { display: inline-flex; }
+.odo-col {
+  display: inline-block; height: 1em; margin-block: -.1em; overflow: clip;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 .14em, #000 calc(100% - .14em), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 .14em, #000 calc(100% - .14em), transparent);
+}
+.odo-bande { display: block; transform: translateY(calc(var(--d, 0) * -1em)); }
+.odo-bande span { display: block; height: 1em; line-height: 1em; text-align: center; background: var(--degrade-or); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .odo-bande { transition: transform 1.5s cubic-bezier(.2, 1.1, .32, 1); transition-delay: calc(var(--rang, 0) * 90ms); }
+  @supports (transition-timing-function: linear(0, 1)) {
+    .odo-bande { transition-timing-function: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.8%, 1.049 22.5%, 1.051 25.5%, 1.019 33.1%, .997 41.8%, 1.002 55.2%, 1); }
+  }
+}
+/* L'encadré noir, repris tel quel de l'ancien onglet Parcours. */
+.rebours { background: var(--encre); color: var(--creme); border: 1px solid var(--encre); border-radius: var(--rayon); text-align: center; padding: 1.5rem 1.2rem 1.2rem; box-shadow: var(--ombre); }
+.rebours .grand { font-family: var(--titre); font-size: 4.2rem; font-weight: 600; line-height: 1; color: var(--or-clair); }
+.rebours .petit { color: #B9B2A6; font-size: .9rem; margin-top: .2rem; }
+.rebours .nom { font-family: var(--titre); font-size: 1.2rem; margin-top: .5rem; }
+.rebours blockquote { margin: .9rem 0 0; font-family: var(--titre); font-style: italic; color: #CFC7B8; font-size: .95rem; }
+.frise { position: relative; display: flex; height: .55rem; border-radius: 99px; overflow: hidden; margin: 1.1rem 0 .4rem; background: #2A2722; }
+.frise .seg { height: 100%; border-right: 2px solid var(--encre); }
+.frise .ici { position: absolute; top: -.25rem; width: .2rem; height: 1.05rem; background: var(--creme); border-radius: 2px; }
+.legende { display: flex; justify-content: space-between; color: #8E877B; font-size: .75rem; }
+/* Volume (et régularité) : une tuile, le détail dans un panneau. */
+.tuiles { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.tuile { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .1rem .9rem; text-align: left; background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); box-shadow: var(--ombre); padding: .85rem 1rem; transition: transform .18s var(--doux-mouv); }
+.tuile:active { transform: scale(.97); }
+.tuile .etiquette { grid-column: 1 / 3; }
+.tuile .val { grid-column: 1; font-family: var(--titre); font-size: 1.7rem; font-weight: 600; line-height: 1.05; white-space: nowrap; }
+.tuile .val small { font-family: var(--police); font-size: .78rem; color: var(--doux); font-weight: 600; margin-left: .2rem; }
+.tuile .sous { grid-column: 2; color: var(--doux); font-size: .8rem; line-height: 1.3; }
+.tuile::after { content: "›"; grid-column: 3; grid-row: 1 / 3; color: var(--or-fonce); font-size: 1.3rem; }
+.tuile .jauge { grid-column: 1 / 3; }
+.barre { height: .45rem; border-radius: 99px; background: #EFE8DB; overflow: hidden; margin: .45rem 0 .1rem; }
+.barre span { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--or-fonce), var(--or-clair)); transition: width .9s var(--doux-mouv); }
+/* Prochaines courses : celles de la fenêtre fixée dans matin.json, la plus proche en premier. */
+.echeances { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); box-shadow: var(--ombre); padding: .8rem 1rem .2rem; }
+.echeances ul { list-style: none; padding: 0; margin: .3rem 0 0; }
+.echeances li { border-top: 1px solid var(--ligne); padding: .6rem 0; display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 .8rem; align-items: baseline; }
+.echeances li:first-child { border-top: 0; }
+.echeances .dans { font-family: var(--titre); font-weight: 600; color: var(--or-fonce); }
+.echeances .nom { display: block; font-weight: 600; font-size: .95rem; }
+.echeances .quand { display: block; color: var(--doux); font-size: .85rem; }
+
+/* ---------- 3. La journée, en story verticale (Tony, 2026-12-01) : défiler vers le bas change de page, un écran chacune,
+   et la barre de progression reste en haut. Ce matin tient dans un écran : la boîte se resserre au besoin. ---------- */
+.page { height: 100svh; display: flex; flex-direction: column; padding: calc(2.7rem + env(safe-area-inset-top, 0px)) 0 calc(var(--barre-onglets) + .3rem); }
+.page.longue { height: auto; min-height: 100svh; }
+.arret-lecture { position: absolute; left: 0; right: 0; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none; }
+.progression { position: fixed; z-index: 25; top: 0; left: 0; right: 0; display: flex; gap: .3rem;
+  padding: calc(.6rem + env(safe-area-inset-top, 0px)) max(var(--marge), calc(50vw - 17rem)) .7rem;
+  background: linear-gradient(var(--fond) 65%, rgba(244,239,230,0)); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.progression.visible { opacity: 1; pointer-events: auto; }
+.progression button { flex: 1; height: 1.2rem; display: flex; align-items: center; }
+.progression span { display: block; width: 100%; height: .22rem; border-radius: 99px; background: rgba(17,17,17,.12); overflow: hidden; }
+.progression i { display: block; height: 100%; width: calc(var(--rempli, 0) * 100%); background: var(--encre); border-radius: 99px; transition: width .45s var(--doux-mouv); }
+.diapo-titre { font-family: var(--titre); font-weight: 600; font-size: 1.75rem; line-height: 1.1; margin: 0 0 .7rem; }
+.diapo-titre small { display: block; font-family: var(--police); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--or-fonce); margin-bottom: .35rem; }
+
+/* Ce matin : la boîte du questionnaire, une question à la fois (2026-11-03). */
+.boite {
+  position: relative; flex: 1 1 auto; min-height: 20.5rem; max-height: 23.5rem; display: flex; flex-direction: column;
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 1.15rem;
+}
+.etape { flex: 1; min-height: 0; overflow: hidden; }
+.compte-etape { position: absolute; top: 1.1rem; right: 1.15rem; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--or-fonce); background: var(--jaune-pale); border-radius: 1rem; padding: .12rem .55rem; }
+.montre { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin-top: 1.25rem; }
+.montre div { border-radius: .9rem; padding: .75rem .7rem .6rem; background: var(--carte-2); border: 1px solid var(--ligne); }
+.montre .val { display: block; font-family: var(--titre); font-size: 2.1rem; line-height: 1.1; font-weight: 600; color: var(--encre); font-variant-numeric: lining-nums tabular-nums; }
+.montre .lib { display: block; color: var(--doux); font-size: .85rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-family: var(--titre); font-weight: 600; font-size: 1.35rem; margin-bottom: 1.1rem; padding: 0 3.5rem 0 0; }
+.echelle { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; }
+.echelle input { position: absolute; opacity: 0; pointer-events: none; }
+.echelle label {
+  display: flex; align-items: center; justify-content: center; height: 3.2rem; background: var(--carte-2); border: 1px solid var(--ligne); border-radius: .8rem;
+  font-family: var(--titre); font-size: 1.35rem; font-weight: 600; cursor: pointer; font-variant-numeric: lining-nums; user-select: none; transition: background .15s ease, color .15s ease, transform .15s var(--doux-mouv);
+}
+.echelle label:active { transform: scale(.93); }
+.echelle input:checked + label { background: var(--encre); color: var(--or-clair); border-color: var(--encre); }
+.echelle input:focus-visible + label { outline: 2px solid var(--or); outline-offset: 3px; }
+.echelle.quatre { grid-template-columns: repeat(4, 1fr); }
+.cote { display: grid; grid-template-columns: 5rem 1fr; align-items: center; gap: .7rem; }
+.cote + .cote { margin-top: .4rem; }
+.cote-nom { font-weight: 600; font-size: .95rem; }
+.cote .echelle label { height: 2.4rem; font-size: 1.1rem; }
+.cotes-sens { color: var(--doux); font-size: .85rem; margin: 0 0 .55rem; }
+.etape-cotes legend { margin-bottom: .3rem; }
+.bornes { display: flex; justify-content: space-between; color: var(--doux); font-size: .85rem; margin-top: .45rem; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.champ label { display: block; color: var(--doux); font-size: .85rem; margin-bottom: .3rem; }
+input[type=number], input[type=text], textarea {
+  width: 100%; background: var(--carte-2); color: var(--texte); border: 1px solid var(--ligne); border-radius: .8rem;
+  font: inherit; font-size: 1.35rem; font-variant-numeric: tabular-nums; padding: .7rem .75rem; -moz-appearance: textfield; appearance: textfield;
+}
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+textarea { font-size: 1.0625rem; resize: none; }
+textarea::placeholder { color: var(--doux-2); }
+.etape textarea { height: 8.5rem; }
+input:focus, textarea:focus { border-color: var(--or); box-shadow: 0 0 0 3px rgba(176,141,87,.18); outline: none; background: #fff; }
+.solo { max-width: 10rem; }
+.statut { min-height: 1.3rem; font-size: .9rem; color: var(--doux); }
+.statut.erreur { color: var(--rouge); }
+.boite .statut { margin: 0 0 .55rem; line-height: 1.3; }
+.boite-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.boite-nav button { min-height: 3.1rem; font-weight: 700; font-size: 1.02rem; border-radius: .9rem; }
+#retour { background: transparent; color: var(--texte); border: 1px solid var(--ligne); }
+#suivant { background: var(--encre); color: var(--creme); }
+#suivant:disabled { opacity: .5; cursor: progress; }
+#retour.invisible { visibility: hidden; }
+
+/* Ta journée, en petit et minimaliste, sous la boîte. */
+#verdict { --ton: var(--calib); margin-top: 1rem; display: grid; grid-template-columns: auto 1fr; gap: .15rem .7rem; align-items: start; }
+#verdict[data-niveau=vert] { --ton: var(--vert); }
+#verdict[data-niveau=jaune] { --ton: var(--jaune); }
+#verdict[data-niveau=rouge] { --ton: var(--rouge); }
+#verdict .pastille { width: .7rem; height: .7rem; border-radius: 50%; background: var(--ton); margin-top: .42rem; box-shadow: 0 0 0 .25rem rgba(255,255,255,.8); }
+#verdict .ligne { font-size: .92rem; line-height: 1.45; color: var(--doux); }
+#verdict .niveau { color: var(--ton); font-weight: 700; margin-right: .35rem; }
+#verdict .rouges { grid-column: 2; list-style: none; margin: .2rem 0 0; padding: 0; font-size: .85rem; color: var(--doux); }
+#verdict .rouges b { color: var(--rouge); font-weight: 650; }
+#verdict .provisoire { grid-column: 2; font-size: .85rem; color: var(--jaune); }
+#verdict.eclot { animation: eclot .5s var(--doux-mouv) both; }
+/* Pourquoi ce feu (2026-12-05) : chaque raison en une ligne, chiffrée. */
+#verdict .raisons { grid-column: 2; list-style: none; margin: .35rem 0 0; padding: 0; font-size: .86rem; line-height: 1.4; color: var(--encre); }
+#verdict .raisons li { position: relative; padding-left: .9rem; margin-top: .3rem; }
+#verdict .raisons li::before { content: ""; position: absolute; left: 0; top: .5rem; width: .35rem; height: .35rem; border-radius: 50%; background: var(--ton); }
+.prevue-libelle { margin: 1.1rem 0 .3rem; }
+.choix-fait { margin-top: .8rem; font-size: .9rem; color: var(--doux); }
+.je-la-fais { display: block; width: 100%; margin-top: 1rem; min-height: 3rem; border-radius: .9rem; border: 1px solid var(--encre); background: transparent; color: var(--encre); font-weight: 700; }
+#dates-cles { margin-top: .2rem; }
+@keyframes eclot { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+
+/* Ta séance : le titre, le chiffre clé, puis des puces courtes (Tony, 2026-12-01 : « dégorger le texte »). */
+.seance-entete { margin-bottom: .35rem; }
+.seance-titre { font-family: var(--titre); font-weight: 600; font-size: 2.3rem; line-height: 1.08; margin: 0; }
+.seance-titre.barre-texte, .seance-suite.barre-texte, .seance-detail.barre-texte { text-decoration: line-through; text-decoration-color: var(--rouge); color: var(--doux); }
+.seance-titre.moyen { font-size: 1.85rem; line-height: 1.1; }
+.seance-titre.long { font-size: 1.45rem; line-height: 1.15; }
+.seance-suite { margin: .6rem 0 0; font-size: 1.0625rem; line-height: 1.45; }
+.seance-detail { font-size: 1.05rem; color: #3B342B; margin-top: .55rem; }
+.cle { color: var(--encre); font-weight: 750; white-space: nowrap; }
+.chiffres { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+.chiffres div { min-width: 5.2rem; background: var(--carte); box-shadow: var(--ombre); border: 1px solid var(--ligne); border-radius: .9rem; padding: .55rem .8rem; }
+.chiffres .val { display: block; font-family: var(--titre); font-size: 1.45rem; font-weight: 600; color: var(--or-fonce); }
+.chiffres .lib { display: block; color: var(--doux); font-size: .8rem; }
+.condition { margin-top: 1.1rem; border: 1px solid var(--or-clair); background: var(--jaune-pale); border-radius: var(--rayon); padding: .85rem 1rem; }
+.condition p + p { margin-top: .45rem; }
+.condition .si { font-weight: 650; }
+.condition .sinon b { color: var(--or-fonce); }
+.points-seance { list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.points-seance > li { position: relative; padding: .55rem 0 .55rem 1.1rem; border-top: 1px solid var(--ligne); font-size: .98rem; line-height: 1.45; }
+.points-seance > li:first-child { border-top: 0; }
+.points-seance > li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: .35rem; height: .35rem; border-radius: 50%; background: var(--or); }
+.points-seance b { font-weight: 700; }
+.points-seance ol { margin: .35rem 0 0; padding-left: 1.2rem; }
+.points-seance ol li { padding: .1rem 0; }
+.ajustement { border-radius: var(--rayon); background: var(--rouge-pale); border: 1px solid rgba(158,42,43,.25); padding: .9rem 1rem; margin-bottom: 1rem; }
+.ajustement strong { display: block; color: var(--rouge); margin-bottom: .25rem; }
+.regles { margin-top: 1.1rem; color: var(--doux); font-size: .88rem; }
+/* L'entraînement complet, tel qu'envoyé à la montre (Tony, 2026-12-01) : barres des intensités et des récupérations. */
+.seance-sous { color: var(--doux); font-size: .95rem; margin-top: .25rem; }
+.graphe { margin-top: 1rem; background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); box-shadow: var(--ombre); padding: .8rem .8rem .6rem; }
+.graphe svg { display: block; width: 100%; height: auto; }
+.legende-g { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .45rem; font-size: .75rem; color: var(--doux); }
+.legende-g i { display: inline-block; width: .7rem; height: .7rem; border-radius: .18rem; margin-right: .3rem; vertical-align: -.08rem; }
+.legende-g i.hach { background: repeating-linear-gradient(45deg, #8A6A35 0 2px, #F4EFE6 2px 4px); }
+.etapes-montre { list-style: none; margin: .9rem 0 0; padding: 0; }
+.etapes-montre > li { display: grid; grid-template-columns: .8rem 1fr auto; gap: .6rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--ligne); font-size: .95rem; }
+.etapes-montre > li:first-child { border-top: 0; }
+.etapes-montre .carre { width: .8rem; height: .8rem; border-radius: .2rem; }
+.etapes-montre .carre.hach { background: repeating-linear-gradient(45deg, #8A6A35 0 2px, #F4EFE6 2px 4px) !important; }
+.etapes-montre .quoi { font-weight: 600; }
+.etapes-montre .combien { color: var(--doux); font-size: .88rem; white-space: nowrap; text-align: right; }
+.etapes-montre .combien b { color: var(--encre); }
+.etapes-montre li.groupe { display: block; }
+.etapes-montre li.groupe > .fois { font-family: var(--titre); font-weight: 600; font-size: 1.15rem; color: var(--or-fonce); }
+.etapes-montre li.groupe ul { list-style: none; margin: .25rem 0 0; padding: 0 0 0 .8rem; border-left: 2px solid var(--or-clair); }
+.etapes-montre li.groupe ul li { display: grid; grid-template-columns: .8rem 1fr auto; gap: .6rem; align-items: center; padding: .3rem 0; }
+.regles p + p { margin-top: .25rem; }
+.en-attente { color: var(--doux); }
+
+/* Le mot du coach et la citation du jour. */
+#d-citation { justify-content: center; }
+.maxime { list-style: none; margin: 0; padding: 0 0 0 1.75rem; position: relative; font-family: var(--titre); font-size: 1.4rem; line-height: 1.35; font-weight: 600; }
+.maxime::before { content: ""; position: absolute; left: .37rem; top: 1.25rem; bottom: 1.25rem; width: 2px; background: linear-gradient(180deg, var(--or-fonce), var(--or-clair)); }
+.maxime li { position: relative; padding: .5rem 0; }
+.maxime li::before { content: ""; position: absolute; left: -1.75rem; top: calc(.5rem + .68em - .375rem); width: .75rem; height: .75rem; border-radius: 50%; background: var(--fond); border: 2px solid var(--or); }
+.maxime li:last-child::before { background: var(--or); border-color: var(--or); box-shadow: 0 0 1rem rgba(176,141,87,.7); }
+.maxime em { font-style: normal; background: linear-gradient(90deg, var(--or-fonce), var(--or-clair)) no-repeat 0 100% / 100% .12em; padding-bottom: .08em; }
+.signature { margin-top: 1.4rem; padding-left: 1.75rem; font-size: 1.05rem; line-height: 1.4; font-weight: 700; }
+.signature span { display: block; color: var(--doux); font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) {
+  #frere.anime .maxime::before { transform: scaleY(0); transform-origin: top; }
+  #frere.anime .maxime li { opacity: 0; transform: translateX(-.75rem); }
+  #frere.anime .maxime li::before { transform: scale(0); }
+  #frere.anime .maxime em { background-size: 0% .12em; }
+  #frere.anime .signature { opacity: 0; transform: translateY(.5rem); }
+  #frere.anime.vu .maxime::before { transform: scaleY(1); transition: transform 1.4s cubic-bezier(.4,0,.2,1); }
+  #frere.anime.vu .maxime li { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.1,1); transition-delay: calc(.2s + var(--i) * .45s); }
+  #frere.anime.vu .maxime li::before { transform: scale(1); transition: transform .5s cubic-bezier(.3,1.7,.5,1); transition-delay: calc(.1s + var(--i) * .45s); }
+  #frere.anime.vu .maxime em { background-size: 100% .12em; transition: background-size .55s cubic-bezier(.4,0,.2,1); transition-delay: calc(.6s + var(--i) * .45s); }
+  #frere.anime.vu .maxime em + em { transition-delay: calc(.8s + var(--i) * .45s); }
+  #frere.anime.vu .signature { opacity: 1; transform: none; transition: opacity .8s ease 1.9s, transform .8s cubic-bezier(.2,.7,.1,1) 1.9s; }
+  #frere.anime.vu .maxime li:last-child::before { animation: sommet 2.6s ease-in-out 2s infinite; }
+  @keyframes sommet { 0%, 100% { box-shadow: 0 0 .5rem rgba(217,190,134,.45); } 50% { box-shadow: 0 0 1.75rem .25rem rgba(217,190,134,.9); } }
+}
+#citation { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; }
+/* Bouton rond (2026-11-03) : un soleil d'or à faire lever. */
+button.rond {
+  width: 8rem; height: 8rem; border-radius: 50%; padding: 1rem; color: var(--encre); font-weight: 700; font-size: .95rem; line-height: 1.2;
+  background: radial-gradient(circle at 35% 30%, #F6E7BF, var(--or-clair) 45%, var(--or-fonce));
+  box-shadow: 0 0 0 .55rem rgba(217,190,134,.12), 0 0 3rem rgba(217,190,134,.35);
+}
+blockquote { margin: 0; align-self: stretch; background: var(--carte); box-shadow: var(--ombre); border: 1px solid var(--ligne); border-left: .3rem solid var(--or); border-radius: var(--rayon); padding: 1.3rem 1.2rem; }
+blockquote p { font-family: var(--titre); font-size: clamp(1.4rem, 6vw, 1.9rem); line-height: 1.22; font-style: italic; }
+blockquote footer { color: var(--doux); margin-top: 1rem; font-size: .92rem; }
+blockquote.eclot { animation: eclot .6s var(--doux-mouv) both; }
+/* La phrase de l'athlète, dans l'encadré noir : telle qu'à l'origine, sans la carte de la citation du jour. */
+.rebours blockquote { background: none; border: 0; box-shadow: none; padding: 0; align-self: auto; }
+
+/* Panneau qui glisse du bas (détail du volume). */
+.voile { position: fixed; inset: 0; background: rgba(17,17,17,.38); opacity: 0; transition: opacity .25s; z-index: 40; }
+.feuille { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: 82vh; overflow-y: auto; background: var(--carte);
+  border-radius: 1.5rem 1.5rem 0 0; border-top: 1px solid var(--ligne); padding: .7rem 1.3rem calc(1.3rem + env(safe-area-inset-bottom, 0px)); transform: translateY(100%);
+  transition: transform .32s var(--doux-mouv); box-shadow: 0 -10px 40px rgba(17,17,17,.18); max-width: 34rem; margin: 0 auto; }
+.feuille .poignee { width: 2.6rem; height: .28rem; border-radius: 99px; background: var(--ligne); margin: 0 auto 1rem; }
+.feuille h2 { font-family: var(--titre); font-weight: 600; font-size: 1.35rem; margin: 0 0 .6rem; }
+.feuille p { margin: 0 0 .8rem; line-height: 1.55; }
+.feuille .bouton-clair { margin-top: 1rem; }
+body.feuille-ouverte .voile { opacity: 1; }
+body.feuille-ouverte .feuille { transform: none; }
+body.feuille-ouverte { overflow: hidden; }
+
+/* Barre d'onglets de l'app, la même partout. */
+.onglets { position: fixed; z-index: 30; left: .8rem; right: .8rem; bottom: calc(.7rem + env(safe-area-inset-bottom, 0px)); max-width: 30rem; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: .1rem; padding: .3rem; border-radius: 1.5rem;
+  background: rgba(17,17,17,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(17,17,17,.25);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.onglets a { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .5rem 0 .45rem; border-radius: 1.15rem;
+  text-decoration: none; color: #A39C90; font-size: .62rem; font-weight: 650; letter-spacing: 0; line-height: 1.2; transition: background .2s, color .2s; }
+.onglets svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.onglets a[aria-current=page] { color: #D9BE86; background: rgba(217,190,134,.14); }
+/* La mise en garde posée par le Worker à la fin : joignable malgré le défilement écran par écran. */
+.avis-medical { scroll-snap-align: end; padding-bottom: var(--barre-onglets); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Page des athlètes Open (Tony, 2026-12-01) : ce qui leur est propre ---------- */
+.ecran-objectif-seul { justify-content: center; }
+.tuiles.deux { grid-template-columns: 1fr; }
+.crans-q .cran { display: flex; align-items: center; justify-content: center; height: 2.4rem; background: var(--carte-2); border: 1px solid var(--ligne); border-radius: .8rem;
+  font-family: var(--titre); font-size: 1.1rem; font-weight: 600; transition: background .15s ease, color .15s ease, transform .15s var(--doux-mouv); }
+.crans-q .cran:active { transform: scale(.93); }
+.crans-q .cran[aria-pressed=true] { background: var(--encre); color: var(--or-clair); border-color: var(--encre); }
+.crans-q .cran:disabled { opacity: .45; }
+.q-lib { color: var(--doux); font-size: .8rem; min-height: 1.1rem; margin: .15rem 0 .35rem 5.7rem; }
+.boite-client { flex: none; max-height: none; min-height: 0; }
+.boite-client legend { margin-bottom: .6rem; }
+.choix-jour { display: flex; gap: .3rem; justify-content: flex-end; margin: -.2rem 0 .4rem; }
+.choix-jour button { font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; background: var(--carte-2); color: var(--doux); }
+.choix-jour button[aria-pressed=true] { background: var(--encre); color: var(--creme); }
+.lien-discret { color: var(--or-fonce); font-weight: 650; font-size: .88rem; margin-top: .4rem; }
+/* « Ta phrase », modifiable par l'athlète (2026-12-12) : un lien discret sous la signature, et le formulaire du panneau. */
+.changer-phrase { display: block; margin: 1.1rem 0 0 1.75rem; }
+.feuille input[type=text] { font-size: 1.0625rem; margin-bottom: .55rem; }
+.feuille .aide-phrase { color: var(--doux); font-size: .85rem; }
+.feuille .erreur-phrase { color: #9B3B2E; font-size: .9rem; }
+#notes { width: 100%; min-height: 4rem; font-size: 1rem; margin-top: .4rem; }
+.bouton-noir { display: block; width: 100%; margin-top: .5rem; min-height: 2.8rem; border-radius: .9rem; background: var(--encre); color: var(--creme); font-weight: 700; }
+.note-seance { border-left: 3px solid var(--or); padding-left: 1rem; margin-top: 1.1rem; }
+.note-seance strong { display: block; font-weight: 700; margin-bottom: .2rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <section id="accueil" class="ecran" aria-label="Accueil">
+    <div class="scene">
+      <svg class="paysage" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="g-halo"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".95"/><stop offset=".55" stop-color="#F6CF86" stop-opacity=".35"/><stop offset="1" stop-color="#EDA862" stop-opacity="0"/></radialGradient>
+          <linearGradient id="g-astre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A1"/><stop offset="1" stop-color="#E8A54B"/></linearGradient>
+        </defs>
+        <circle class="halo" cx="268" cy="60" r="88" fill="url(#g-halo)"/>
+        <circle class="astre" cx="268" cy="60" r="34" fill="url(#g-astre)"/>
+        <path fill="#B9A48E" d="M 0 140 L 40 106 L 80 128 L 130 63 L 170 109 L 210 82 L 250 116 L 300 70 L 350 111 L 400 87 V 260 H 0Z"/>
+        <path fill="#7F6A55" d="M 0 182 L 60 124 L 95 152 L 150 83 L 200 156 L 240 134 L 290 173 L 340 110 L 400 161 V 260 H 0Z"/>
+        <path fill="#FFF8EC" d="M 150 83 L 136 101 L 143 98 L 150 106 L 157 97 L 164 101Z M 340 110 L 328 125 L 334 123 L 340 130 L 347 122 L 353 127Z"/>
+        <path fill="#3A2F25" d="M0 260 V200 L70 151 L105 192 L185 62 L245 172 L280 143 L330 182 L400 161 V260Z"/>
+        <path fill="#F4EFE6" d="M185 62 L170 86 L178 81 L186 89 L193 80 L198 85Z"/>
+        <path d="M30 258 C70 246 100 236 125 222 S160 190 168 150 S180 92 184 66" fill="none" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6" opacity=".8"/>
+        <circle cx="185" cy="58" r="4.5" fill="#F2B43C" stroke="#FFF8EC" stroke-width="1.5"/>
+        <path id="piste" d="M186 66 C192 92 198 116 206 142 S228 196 248 214 S272 236 292 249" fill="none" stroke="none"/>
+        <path id="trace" d="M186 66 C192 92 198 116 206 142 S228 196 248 214 S272 236 292 249" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+        <!-- Le bonhomme de son sport (Tony, 2026-12-01) ; les deux autres sont retirés par le script. -->
+        <g data-figure="ski">
+          <g class="skis">
+            <path d="M-11 0 H9.5 Q12.5 0 13 -2.3" fill="none" stroke="#F4EFE6" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <g class="corps">
+            <path d="M-5 -1 L-7.5 -11" fill="none" stroke="#F4EFE6" stroke-width=".8"/>
+            <path d="M-2 -1 L2.2 -6 L-1.2 -10.5" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M-1.2 -10.5 L3.4 -15.5" fill="none" stroke="#C9A465" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M2.4 -14 L6.8 -11" fill="none" stroke="#C9A465" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M6.8 -11 L-3 -1.2" fill="none" stroke="#F4EFE6" stroke-width=".8"/>
+            <circle cx="5.2" cy="-18.2" r="2.7" fill="#F2B43C"/>
+          </g>
+        </g>
+        <g data-figure="course">
+          <g class="coureur" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M.8 -15 L-.6 -8.2" stroke="#C9A465" stroke-width="3.4"/>
+            <g class="pas-a">
+              <path d="M-.6 -8.2 L2.8 -4.4 L1.8 0" stroke="#FFF8EC" stroke-width="1.8"/>
+              <path d="M-.6 -8.2 L-3.4 -4.8 L-6.4 -3.6" stroke="#FFF8EC" stroke-width="1.8"/>
+              <path d="M.4 -13.6 L3.4 -11.2 L5.2 -12.8" stroke="#FFF8EC" stroke-width="1.4"/>
+              <path d="M.4 -13.6 L-2.6 -11.6 L-3.6 -9.2" stroke="#FFF8EC" stroke-width="1.4"/>
+            </g>
+            <g class="pas-b" style="display:none">
+              <path d="M-.6 -8.2 L-2.2 -4.2 L-1 0" stroke="#FFF8EC" stroke-width="1.8"/>
+              <path d="M-.6 -8.2 L1.6 -4.8 L4.6 -5.2" stroke="#FFF8EC" stroke-width="1.8"/>
+              <path d="M.4 -13.6 L-2.4 -11.4 L-1.2 -9" stroke="#FFF8EC" stroke-width="1.4"/>
+              <path d="M.4 -13.6 L2.8 -11.2 L2.2 -8.8" stroke="#FFF8EC" stroke-width="1.4"/>
+            </g>
+            <circle cx="1.6" cy="-17.8" r="2.5" fill="#F2B43C" stroke="none"/>
+          </g>
+        </g>
+        <g data-figure="velo">
+          <g class="velo" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(-6.5 -4)"><circle r="4" stroke="#FFF8EC" stroke-width="1"/><path class="rayons" d="M-4 0 H4 M0 -4 V4" stroke="#FFF8EC" stroke-width=".5"/></g>
+            <g transform="translate(6.5 -4)"><circle r="4" stroke="#FFF8EC" stroke-width="1"/><path class="rayons" d="M-4 0 H4 M0 -4 V4" stroke="#FFF8EC" stroke-width=".5"/></g>
+            <path d="M-6.5 -4 L-1 -4 L3.2 -10 L-3 -10 Z M-1 -4 L-3.4 -11.4 M3.2 -10 L6.5 -4 M2.6 -11.6 L4.8 -11.6" stroke="#C9A465" stroke-width="1.2"/>
+            <path d="M-3.4 -11.6 L1.6 -15.6" stroke="#111111" stroke-width="3"/>
+            <path d="M1.6 -15.6 L4.4 -11.8" stroke="#FFF8EC" stroke-width="1.2"/>
+            <path d="M-3.2 -11.4 L.4 -7.6 L-1 -4" stroke="#FFF8EC" stroke-width="1.4"/>
+            <circle cx="3.2" cy="-17.6" r="2.4" fill="#F2B43C" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+      <section id="message" class="cache" aria-labelledby="titre-message">
+        <h2 id="titre-message">Un mot de ton coach</h2>
+        <div id="liste-messages"></div>
+        <button class="bouton-clair" id="lu" type="button">J'ai lu</button>
+        <div id="rappels"></div>
+      </section>
+      <h1 class="salut"><span>Bon matin</span><span id="prenom">Bob</span></h1>
+      <p class="date-jour" id="date-jour"></p>
+      <p class="defile">Défile pour commencer ta journée.</p>
+    </div>
+    <div class="arret-ski" aria-hidden="true"></div>
+  </section>
+
+  <section id="objectif" class="ecran ecran-objectif-seul" aria-label="Ton objectif">
+    <!-- Son objectif principal, seul (Tony, 2026-12-01) : l'encadré noir. -->
+    <section class="rebours apparait" style="--i: 0" aria-labelledby="nom-objectif">
+      <p class="grand" id="grand">0</p>
+      <p class="petit" id="petit"></p>
+      <p class="nom" id="nom-objectif"></p>
+      <div class="frise" id="frise" role="img"></div>
+      <div class="legende"><span id="leg-debut"></span><span id="leg-fin"></span></div>
+      <blockquote id="citation-objectif" hidden></blockquote>
+    </section>
+    <div class="tuiles deux apparait" style="--i: 1">
+      <button type="button" class="tuile" id="t-reg"><span class="etiquette">Régularité</span><span class="val" id="v-reg">—</span><span class="sous" id="s-reg"></span><span class="jauge" id="j-reg"></span></button>
+      <button type="button" class="tuile" id="t-vol"><span class="etiquette">Volume</span><span class="val" id="v-vol">—</span><span class="sous" id="s-vol"></span><span class="jauge" id="j-vol"></span></button>
+    </div>
+    <!-- Dates clés à venir (Tony, 2026-12-05), comme les échéances de la page de l'athlète historique. -->
+    <div class="echeances apparait cache" id="dates-cles" style="--i: 2">
+      <p class="etiquette">Dates clés</p>
+      <ul id="liste-dates-cles"></ul>
+    </div>
+  </section>
+
+  <section class="ecran page" id="d-matin" aria-labelledby="titre-saisie">
+    <h2 class="diapo-titre apparait" id="titre-saisie" style="--i: 0">Ce matin</h2>
+    <div class="boite boite-client apparait" style="--i: 1">
+      <div class="choix-jour" id="choix-jour" hidden><button type="button" data-jour="auj" aria-pressed="true">Aujourd'hui</button><button type="button" data-jour="hier" aria-pressed="false">Hier</button></div>
+      <fieldset>
+        <legend>Comment tu te sens ?</legend>
+        <p class="cotes-sens">1 = le mieux, 4 = le pire</p>
+        <div id="questions-matin"></div>
+      </fieldset>
+      <p class="statut" id="pas-relie" hidden>Ton compte intervals.icu n'est pas encore relié à l'app.</p>
+      <button type="button" class="lien-discret" id="ajouter-note">+ Un mot pour ton coach</button>
+      <div id="bloc-note" hidden>
+        <textarea id="notes" aria-label="Un mot pour ton coach"></textarea>
+        <button type="button" class="bouton-noir" id="envoyer-note">Envoyer</button>
+      </div>
+      <p class="statut" id="statut" role="status" aria-live="polite"></p>
+    </div>
+    <div id="verdict" class="apparait" style="--i: 2" data-niveau="gris" aria-live="polite">
+      <span class="pastille" aria-hidden="true"></span>
+      <p class="ligne"><span class="niveau" id="niveau">En attente</span><span id="action"></span></p>
+    </div>
+  </section>
+
+  <section class="ecran page longue" id="d-seance" aria-labelledby="titre-seance">
+    <h2 class="diapo-titre seance-entete apparait" id="titre-seance" style="--i: 0"><span class="lecteur">Ta séance : </span><small id="seance-quand"></small></h2>
+    <div id="seance-corps" class="apparait" style="--i: 1"><p class="en-attente">Chargement de ta séance.</p></div>
+    <p class="ajuster-seance apparait" style="--i: 2"><a href="/tableau/planification#pas-aujourdhui">Déplacer</a></p>
+  </section>
+
+  <section class="ecran page" id="d-citation" aria-label="Le mot de ton coach et la citation du jour">
+    <div id="frere">
+      <ol class="maxime">
+        <li style="--i: 0">Success comes from <em>mastery</em></li>
+        <li style="--i: 1"><em>Mastery</em> comes from <em>volume</em></li>
+        <li style="--i: 2"><em>10&nbsp;000h</em> is our minimal <em>volume</em></li>
+      </ol>
+      <p class="signature">Antoine C.<span>Ton coach</span></p>
+    </div>
+    <button type="button" class="lien-discret changer-phrase" id="changer-phrase">Changer ta phrase</button>
+    <div id="citation">
+      <button class="rond" id="voir-citation" type="button" aria-expanded="false" aria-controls="bloc-citation">Dévoiler la citation du jour</button>
+      <blockquote id="bloc-citation" class="cache"><p></p><footer></footer></blockquote>
+    </div>
+  </section>
+
+<p class="avis-medical" style="margin:2.5rem 0 1.5rem;font-size:.8125rem;line-height:1.45;text-align:center;opacity:.72">Conseils d'entraînement, pas un avis médical. En cas de douleur ou de malaise, arrête et consulte.</p>
+</main>
+<!-- Barre de progression de la story (2026-12-01) : visible sur les trois pages de la journée ; un trait se touche. -->
+<nav class="progression" id="progression" aria-label="Pages de ta journée">
+  <button type="button" aria-label="Ce matin"><span><i></i></span></button>
+  <button type="button" aria-label="Ta séance"><span><i></i></span></button>
+  <button type="button" aria-label="Le mot de ton coach"><span><i></i></span></button>
+</nav>
+<nav class="onglets" aria-label="Onglets">
+  <a href="/tableau/matin" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 4.5v3M5.2 9.2l2 2M18.8 9.2l-2 2"/></svg>Matin</a>
+  <a href="/tableau/planification"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</a>
+  <a href="/tableau/analyse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h4l2.5-6 4 12 2.5-6H21"/></svg>Analyse</a>
+  <a href="/tableau/muscu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Muscu</a>
+  <a href="/tableau/modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.8 4.5 4 4.5v13c3.8 0 6.3.5 8 2 1.7-1.5 4.2-2 8-2v-13c-3.8 0-6.3.5-8 2z"/><path d="M12 6.5v13"/></svg>Modules</a>
+  <a href="/tableau/questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-5 4v-4h-.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Questions</a>
+</nav>
+<div class="voile" id="voile" hidden></div>
+<section class="feuille" id="feuille" role="dialog" aria-modal="true" aria-labelledby="feuille-titre" hidden>
+  <div class="poignee" aria-hidden="true"></div>
+  <h2 id="feuille-titre"></h2>
+  <div id="feuille-corps"></div>
+  <button type="button" class="bouton-clair" id="feuille-fermer">Fermer</button>
+</section>
+
+<script nonce="IsM9zIISzzrvXs4hiqiz/g==">
+(() => {
+  "use strict";
+  // Page du matin des athlètes Open (Tony, 2026-12-01) : le même format que celle de l'athlète historique, avec SES infos et SES
+  // contraintes (ses trois questions, son seul objectif, sa séance), et un petit bonhomme selon son sport.
+  // Affichage seulement : le verdict, la séance et le volume viennent du Worker.
+  const { dossier: D, aujourdhui: AUJ } = {"dossier":{"modele":"open-1","prenom":"Bob","fuseau":"America/Toronto","objectif":{"nom":"5 km sur route","date":"2027-07-15","phrase":"D'ici le 15 juillet 2027, courir un 5 km sur route en moins de 22 min (seuil : 23 min ; rêve : 21 min 30), en m'entraînant 6 à 8 h par semaine."},"sport":"course","citation":{"texte":"Only the disciplined ones in life are free.","auteur":"Eliud Kipchoge"},"matin":{"jours_en_arriere":1,"notes_max_caracteres":500,"libelles":{"sommeil":["Excellent","Bon","Moyen","Mauvais"],"fatigue":["Reposé","Normal","Fatigué","Épuisé"],"douleur":["Aucune","Petite gêne","Douleur qui change ma façon de bouger","Je ne peux pas m'entraîner"]},"rouge":{"douleur":3,"fatigue":4},"jaune":{"douleur":2,"fatigue":3,"sommeil":4},"actions":{"vert":"Fais la séance prévue.","jaune":"Garde la séance, mais tout en facile : pas d'intervalles ni de seuil aujourd'hui. Si une gêne augmente en bougeant, arrête. Réévalue demain matin.","rouge":"Pas d'entraînement aujourd'hui : repos. Écris à ton coach dans « Tes questions ». Une douleur qui dure plus de 3 jours ou qui empire : consulte.","gris":"Réponds aux trois questions pour avoir ton feu du jour."}},"blocs":[{"nom":"Bloc 1 — Base","debut":"2026-11-30","fin":"2027-01-10","but":"Bâtir le moteur en vrai facile, sans blessure, et poser ta référence.","cinq_lignes":[]},{"nom":"Bloc 2 — Seuil","debut":"2027-01-11","fin":"2027-03-07","but":"Ajouter le travail au seuil en course, en gardant le volume.","cinq_lignes":[]},{"nom":"Bloc 3 — Vitesse","debut":"2027-03-08","fin":"2027-05-02","but":"Hausser ton plafond : des intervalles courts et vifs, en gardant le seuil.","cinq_lignes":[]},{"nom":"Bloc 4 — 5 km","debut":"2027-05-03","fin":"2027-06-20","but":"Apprendre ton allure de course : des répétitions à l'allure du 5 km visé.","cinq_lignes":[]},{"nom":"Bloc 5 — Jour J","debut":"2027-06-21","fin":"2027-07-15","but":"Arriver frais : moins de volume, un peu d'intensité, et le jour J.","cinq_lignes":[]}],"semaines":[{"semaine":"2026-12-07","bloc":"Bloc 1 — Base","heures":6,"objectif":"Même semaine, un peu plus longue. Le facile reste facile.","jours":[{"date":"2026-12-08","seance":"Vélo facile 60 min","type":"zone2","duree_min":60,"zone":"130 à 170 W","si_ca_ne_va_pas":"30 min très facile, ou repos."},{"date":"2026-12-09","seance":"Course facile 35 min, puis 6 accélérations de 20 s, relâchées, à l'allure du 5 km visé (pas un sprint), récup. 1 min en marchant","type":"zone2","duree_min":35,"zone":"FC ≤ 150, pas de minimum","si_ca_ne_va_pas":"Course facile 25 min, sans accélérations."},{"date":"2026-12-10","seance":"Vélo 70 min avec 3 × 8 min soutenus (récup. 4 min)","type":"tempo","duree_min":70,"zone":"Soutenu : 185 à 205 W","si_ca_ne_va_pas":"Tout en facile, même durée."},{"date":"2026-12-11","seance":"Course facile 30 min","type":"zone2","duree_min":30,"zone":"FC ≤ 150, pas de minimum","si_ca_ne_va_pas":"Repos."},{"date":"2026-12-12","seance":"Course longue 65 min, facile","type":"longue","duree_min":65,"zone":"FC ≤ 150, pas de minimum","si_ca_ne_va_pas":"Raccourcir à 40 min."},{"date":"2026-12-13","type":"seuil","duree_min":47,"seance":"Seuil : 10 min facile, puis 4 × 6 min (effort « confortablement dur » : quelques mots, pas des phrases), récup. 2 min en marchant ou trottinant, puis 5 min facile.","zone":"Confortablement dur","si_ca_ne_va_pas":"Fatigué dès l'échauffement : course facile de même durée.","etapes":[{"texte":"Échauffement","duree_s":600,"zone":{"min":1,"max":2}},{"texte":"","reps":4,"etapes":[{"texte":"Répétition","duree_s":360,"zone":{"min":4,"max":4}},{"texte":"Récup","duree_s":120,"zone":null}]},{"texte":"Retour au calme","duree_s":300,"zone":{"min":1,"max":2}}]}]}],"pourquoi":{"seuil":"Le seuil : un effort « confortablement dur », que tu pourrais tenir environ une heure. En répétitions avec de courtes récupérations, il monte ta vitesse sans te vider."},"etalon":null,"maj":"2026-11-28"},"aujourdhui":"2026-12-13"};
+  const CITATIONS = [{"texte":"Patience et longueur de temps font plus que force ni que rage.","auteur":"Jean de La Fontaine","source":"Le Lion et le Rat"},{"texte":"Only the disciplined ones in life are free.","auteur":"Eliud Kipchoge"},{"texte":"Train, don't strain.","auteur":"Arthur Lydiard"},{"texte":"There is only one thing in life you can control: your own effort.","auteur":"Mark Cuban"},{"texte":"Rien ne sert de courir ; il faut partir à point.","auteur":"Jean de La Fontaine","source":"Le Lièvre et la Tortue"},{"texte":"Ce qui sauve, c'est de faire un pas. Encore un pas.","auteur":"Antoine de Saint-Exupéry","source":"Terre des hommes"},{"texte":"We are what we repeatedly do. Excellence, then, is not an act, but a habit.","auteur":"Will Durant"},{"texte":"The bamboo spends its first five years growing under the earth, then within five weeks it shoots up yards into the sky. Your training is the same: every session builds roots you can't see yet. The results come all at once.","auteur":"Parabole du bambou chinois"},{"texte":"Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.","auteur":"Sénèque","source":"Lettres à Lucilius"},{"texte":"Le hasard ne favorise que les esprits préparés.","auteur":"Louis Pasteur"},{"texte":"La peur qu'on laisse s'installer est toujours pire que la réalité des choses.","auteur":"Anonyme"},{"texte":"Hard work beats talent when talent doesn't work hard.","auteur":"Tim Notke"},{"texte":"Il faut imaginer Sisyphe heureux.","auteur":"Albert Camus","source":"Le Mythe de Sisyphe"},{"texte":"Rest is not idleness.","auteur":"John Lubbock","source":"The Use of Life"},{"texte":"There is nothing noble in being superior to your fellow men. True nobility is being superior to your former self.","auteur":"Attribuée à Ernest Hemingway"},{"texte":"L'obstacle à l'action fait avancer l'action. Ce qui fait obstacle devient le chemin.","auteur":"Marc Aurèle","source":"Pensées"},{"texte":"No human is limited.","auteur":"Eliud Kipchoge"},{"texte":"The easiest thing in life is to give up. The hardest thing is to keep going.","auteur":"Anonyme"},{"texte":"Aucune grande chose n'est créée soudainement.","auteur":"Épictète","source":"Entretiens"},{"texte":"Festina lente. Hâte-toi lentement.","auteur":"Adage latin"},{"texte":"Ceux qui vivent, ce sont ceux qui luttent.","auteur":"Victor Hugo","source":"Les Châtiments"},{"texte":"Il n'est pas nécessaire d'être compétent pour débuter, mais il est nécessaire de débuter pour être compétent.","auteur":"Anonyme"},{"texte":"The miracle isn't that I finished. The miracle is that I had the courage to start.","auteur":"John Bingham"},{"texte":"Un voyage de mille lieues commence par un premier pas.","auteur":"Lao-tseu","source":"Tao-tö-king"},{"texte":"You will suffer either way, so suffer for something worthwhile.","auteur":"Anonyme"},{"texte":"I've failed over and over and over again in my life. And that is why I succeed.","auteur":"Michael Jordan"},{"texte":"L'important dans la vie, ce n'est point le triomphe, mais le combat.","auteur":"Pierre de Coubertin"},{"texte":"If you can't fly, then run. If you can't run, then walk. If you can't walk, then crawl. But whatever you do, you have to keep moving forward.","auteur":"Martin Luther King Jr."},{"texte":"Whether you think you can, or you think you can't, you're right.","auteur":"Attribuée à Henry Ford"},{"texte":"Petit à petit, l'oiseau fait son nid.","auteur":"Proverbe"},{"texte":"Gold medals aren't really made of gold. They're made of sweat, determination, and a hard-to-find alloy called guts.","auteur":"Dan Gable"},{"texte":"The view from a mountaintop is beautiful only because you took the effort to climb it.","auteur":"Anonyme"},{"texte":"Le génie n'est qu'une plus grande aptitude à la patience.","auteur":"Buffon"},{"texte":"The best way out is always through.","auteur":"Robert Frost","source":"A Servant to Servants, 1914"},{"texte":"Tombe sept fois, relève-toi huit.","auteur":"Proverbe japonais"},{"texte":"La préparation n'empêche pas l'erreur. Elle diminue seulement les chances qu'elle arrive.","auteur":"Anonyme"},{"texte":"Champions keep playing until they get it right.","auteur":"Billie Jean King"},{"texte":"Ce qui ne me tue pas me rend plus fort.","auteur":"Friedrich Nietzsche","source":"Crépuscule des idoles"},{"texte":"The easier you are on yourself when no one else is watching, the harder life will be on you.","auteur":"Jim Rohn"},{"texte":"We all have dreams. But in order to make dreams come into reality, it takes an awful lot of determination, dedication, self-discipline, and effort.","auteur":"Jesse Owens"},{"texte":"It's not whether you get knocked down, it's whether you get up.","auteur":"Vince Lombardi"},{"texte":"Le travail éloigne de nous trois grands maux : l'ennui, le vice et le besoin.","auteur":"Voltaire","source":"Candide"},{"texte":"Comparison is the thief of joy.","auteur":"Attribuée à Theodore Roosevelt"},{"texte":"Seul on va plus vite, ensemble on va plus loin.","auteur":"Proverbe"},{"texte":"The credit belongs to the man who is actually in the arena.","auteur":"Theodore Roosevelt","source":"Discours de la Sorbonne, 1910"},{"texte":"The magic you are looking for is in the work you are avoiding.","auteur":"Anonyme"},{"texte":"Per aspera ad astra. Par des chemins ardus jusqu'aux étoiles.","auteur":"Locution latine"},{"texte":"La victoire attend celui qui a tout en ordre. Les gens appellent ça la chance.","auteur":"D'après Roald Amundsen","source":"Le Pôle Sud"},{"texte":"I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.","auteur":"Attribuée à Bruce Lee"},{"texte":"At one point you're gonna get punched in the face. You need grit.","auteur":"Anonyme"},{"texte":"Mens sana in corpore sano.","auteur":"Juvénal","source":"Satires"},{"texte":"There are no shortcuts to any place worth going.","auteur":"Attribuée à Beverly Sills"},{"texte":"Doing your best is more important than being the best.","auteur":"Anonyme"},{"texte":"Le difficile, c'est ce qui prend un peu de temps. L'impossible, ce qui prend un peu plus longtemps.","auteur":"Attribuée à Fridtjof Nansen"},{"texte":"Citius, Altius, Fortius, Communiter. Plus vite, plus haut, plus fort, ensemble.","auteur":"Devise olympique"}];
+  const $ = (id) => document.getElementById(id);
+  const el = (balise, classe, texte) => { const e = document.createElement(balise); if (classe) e.className = classe; if (texte != null) e.textContent = texte; return e; };
+  // Sa phrase (Tony, 2026-12-07) : une phrase qui marque CET athlète, venue de lui (« mot_coach » : 1 à 3
+  // lignes, *mot* = souligné or, et son auteur) remplace la maxime commune ; absente : la maxime et la signature de Tony.
+  // L'athlète peut la changer lui-même (2026-12-12) : « Changer ta phrase », sous la signature.
+  function motDuCoach(m) {
+    if (!m || !Array.isArray(m.lignes) || !m.lignes.length) return;
+    document.querySelector("#frere .maxime").replaceChildren(...m.lignes.map((l, i) => {
+      const li = el("li"); li.style.setProperty("--i", String(i));
+      String(l).split("*").forEach((x, k) => { if (x) li.append(k % 2 ? el("em", null, x) : document.createTextNode(x)); });
+      return li;
+    }));
+    document.querySelector("#frere .signature").replaceChildren(String(m.auteur || ""), el("span", null, "Ta phrase"));
+  }
+  motDuCoach(D.mot_coach);
+  const fmtNombre = new Intl.NumberFormat("fr-CA");
+  const nb = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 1 });
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const observe = "IntersectionObserver" in window;
+  const decaler = (j, n) => new Date(Date.parse(j + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+  const joursEntre = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+  function dateLongue(iso) {
+    const t = new Intl.DateTimeFormat("fr-CA", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  const court = (j) => new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(j + "T12:00:00Z"));
+  /** « mar. 8 déc. » */
+  const jourAbrege = (j) => new Intl.DateTimeFormat("fr-CA", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(j + "T12:00:00Z"));
+
+  // ---------- Panneau du bas ----------
+  let retourFocus = null;
+  function ouvrir(titre, ...noeuds) {
+    retourFocus = document.activeElement;
+    $("feuille-titre").textContent = titre;
+    $("feuille-corps").replaceChildren(...noeuds);
+    $("voile").hidden = false; $("feuille").hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("feuille-ouverte")));
+    $("feuille-fermer").focus({ preventScroll: true });
+  }
+  function fermer() {
+    document.body.classList.remove("feuille-ouverte");
+    setTimeout(() => { $("voile").hidden = true; $("feuille").hidden = true; }, calme ? 0 : 320);
+    if (retourFocus) retourFocus.focus({ preventScroll: true });
+  }
+  $("feuille-fermer").addEventListener("click", fermer);
+  $("voile").addEventListener("click", fermer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("feuille").hidden) fermer(); });
+
+  // ---------- « Ta phrase » : il la change lui-même (2026-12-12) ----------
+  let phrase = D.mot_coach && Array.isArray(D.mot_coach.lignes) ? D.mot_coach : null;
+  $("changer-phrase").addEventListener("click", () => {
+    const champ = (id, etiquette, valeur, max) => {
+      const lab = el("label", null, etiquette); lab.htmlFor = id;
+      const i = el("input"); i.type = "text"; i.id = id; i.maxLength = max; i.value = valeur || ""; i.autocomplete = "off";
+      return [lab, i];
+    };
+    const lignes = [0, 1, 2].map((k) => champ(`phrase-l${k}`, k ? `Ligne ${k + 1} (facultatif)` : "Ligne 1", phrase?.lignes[k], 90));
+    const auteur = champ("phrase-auteur", "De qui ? (facultatif)", phrase?.auteur, 80);
+    const aide = el("p", "aide-phrase", "Une phrase qui te pousse, en 1 à 3 lignes. Entoure un mot d'astérisques pour le souligner en or : *volume*.");
+    const msg = el("p", "erreur-phrase"); msg.setAttribute("role", "status");
+    const ok = el("button", "bouton-noir", "Enregistrer"); ok.type = "button";
+    ok.addEventListener("click", async () => {
+      const corps = { lignes: lignes.map(([, i]) => i.value), auteur: auteur[1].value };
+      if (!corps.lignes.some((l) => l.trim())) { msg.textContent = "Écris au moins une ligne."; return; }
+      ok.disabled = true; msg.textContent = "";
+      try {
+        const r = await fetch("/api/phrase", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.erreur || `Erreur ${r.status}.`);
+        phrase = j.phrase; motDuCoach(phrase); fermer();
+      } catch (e) { ok.disabled = false; msg.textContent = `Ta phrase n'a pas pu être enregistrée. ${e.message}`; }
+    });
+    ouvrir("Ta phrase", aide, ...lignes.flat(), ...auteur, msg, ok);
+  });
+  const para = (t) => el("p", null, t);
+  function compter(noeud, cible, apres = null) {
+    const ecrire = (v) => { noeud.replaceChildren(document.createTextNode(nb.format(v))); if (apres) noeud.append(el("small", null, apres)); };
+    if (calme) return ecrire(cible);
+    const t0 = performance.now(), duree = 900;
+    const pas = (t) => { const k = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - k, 3); ecrire(Number.isInteger(cible) ? Math.round(cible * e) : Math.round(cible * e * 10) / 10); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }
+  const barre = (fraction) => { const b = el("div", "barre"), s = el("span"); b.append(s); b.dataset.fraction = String(Math.min(1, Math.max(0, fraction))); return b; };
+  const remplirBarres = (racine, plein) => { for (const b of racine.querySelectorAll(".barre")) b.firstChild.style.width = plein ? `${Math.round(Number(b.dataset.fraction) * 100)}%` : "0"; };
+
+  // ---------- Compteur à rouleaux (Tony, 2026-12-05 : le même effet que le compte à rebours de l'athlète historique) ----------
+  // Copie du compteur de la page de l'athlète historique (tableau/matin.html, « rouleaux ») : le partager demanderait de toucher
+  // sa page, qui ne doit pas changer. Effet de référence : NumberFlow. Chaque chiffre est une bande qui défile jusqu'à sa valeur ;
+  // le nombre est lu d'un bloc par les lecteurs d'écran ; rien ne bouge si l'appareil réduit les animations ; il rejoue
+  // chaque fois qu'il revient à l'écran, dans le sens du défilement.
+  const rouleaux = (() => {
+    const HAUT = 0, BAS = 10;
+    const reduit = () => calme || !observe;
+    let noeud = null, arme = true, depart = HAUT;
+    function placer(index, sansTransition) {
+      for (const b of noeud.querySelectorAll(".odo-bande")) {
+        if (sansTransition) b.style.transition = "none";
+        b.style.setProperty("--d", String(index === null ? b.dataset.cible : index));
+      }
+      if (sansTransition) {
+        noeud.offsetHeight;
+        for (const b of noeud.querySelectorAll(".odo-bande")) b.style.transition = "";
+      }
+    }
+    function tourner(d) { placer(d, true); requestAnimationFrame(() => requestAnimationFrame(() => placer(null, false))); }
+    function construire(texte, d) {
+      noeud.textContent = "";
+      const lu = el("span", "lecteur", texte);
+      const vis = el("span", "odo"); vis.setAttribute("aria-hidden", "true");
+      let rang = 0;
+      for (const c of texte) {
+        if (c < "0" || c > "9") { vis.append(el("span", null, c)); continue; }
+        const col = el("span", "odo-col"), bande = el("span", "odo-bande");
+        for (let i = 0; i < 20; i++) bande.append(el("span", null, String(i % 10)));
+        bande.dataset.cible = c;
+        bande.style.setProperty("--d", String(d === null ? c : d));
+        bande.style.setProperty("--rang", String(rang++));
+        col.append(bande); vis.append(col);
+      }
+      noeud.append(lu, vis);
+    }
+    function afficher(cible, texte) {
+      noeud = cible;
+      if (noeud.dataset.valeur === texte) return;
+      noeud.dataset.valeur = texte;
+      construire(texte, !reduit() && arme ? HAUT : null);
+    }
+    function observer(cible) {
+      noeud = cible;
+      if (reduit()) return;
+      new IntersectionObserver((entrees) => {
+        for (const e of entrees) {
+          if (!e.isIntersecting) {
+            arme = true;
+            depart = e.boundingClientRect.top < 0 ? BAS : HAUT;
+            placer(depart, true);
+          } else if (arme && e.intersectionRatio >= 0.6) {
+            arme = false;
+            tourner(depart);
+          }
+        }
+      }, { threshold: [0, 0.6] }).observe(noeud);
+    }
+    return { afficher, observer };
+  })();
+
+  // ---------- Écran 2 : son objectif (l'encadré noir) ----------
+  const joursObjectif = Math.max(0, joursEntre(AUJ, D.objectif.date));
+  (() => {
+    const n = joursEntre(AUJ, D.objectif.date);
+    rouleaux.afficher($("grand"), fmtNombre.format(joursObjectif));
+    $("petit").textContent = n > 1 ? "jours avant" : n === 1 ? "jour avant" : "C'est le jour";
+    $("nom-objectif").textContent = D.objectif.nom;
+    if (D.citation) { $("citation-objectif").textContent = `« ${D.citation.texte} »`; $("citation-objectif").hidden = false; }
+    const debut = D.blocs[0].debut, derniere = D.blocs[D.blocs.length - 1].fin;
+    const fin = D.objectif.date > derniere ? D.objectif.date : derniere;
+    const total = Math.max(1, joursEntre(debut, fin) + 1);
+    const TEINTES = ["#D9BE86", "#B08D57", "#8A6A35", "#6E5427", "#C9AE78", "#A07A3C"];
+    $("frise").replaceChildren(...D.blocs.map((b, i) => {
+      const seg = el("div", "seg");
+      seg.style.width = `${((joursEntre(b.debut, b.fin) + 1) / total) * 100}%`;
+      seg.style.background = TEINTES[i % TEINTES.length];
+      return seg;
+    }));
+    if (AUJ >= debut && AUJ <= fin) { const ici = el("div", "ici"); ici.style.left = `${(joursEntre(debut, AUJ) / total) * 100}%`; $("frise").append(ici); }
+    $("frise").setAttribute("aria-label", D.blocs.map((b) => `${b.nom}, du ${court(b.debut)} au ${court(b.fin)}`).join(" ; "));
+    $("leg-debut").textContent = court(debut);
+    $("leg-fin").textContent = court(fin);
+  })();
+  const blocDu = (j) => D.blocs.find((b) => j >= b.debut && j <= b.fin) ?? null;
+
+  // Régularité et volume (calculés par le Worker, dans SON compte intervals.icu).
+  const chiffresObjectif = [];
+  let detailVol = () => ouvrir("Ton volume", para("Chargement…")), detailReg = () => ouvrir("Ta régularité", para("Chargement…"));
+  $("t-vol").addEventListener("click", () => detailVol());
+  $("t-reg").addEventListener("click", () => detailReg());
+  async function chargerProgression() {
+    try {
+      const r = await fetch("/api/progression", { credentials: "same-origin", cache: "no-store" });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        const t = r.status === 404 ? "Ton compte intervals.icu n'est pas encore relié à l'app." : (j.erreur || "Indisponible pour l'instant.");
+        const sous = r.status === 404 ? "Compte pas encore relié" : "Indisponible";
+        $("s-vol").textContent = sous; $("s-reg").textContent = sous;
+        detailVol = () => ouvrir("Ton volume", para(t)); detailReg = () => ouvrir("Ta régularité", para(t));
+        return;
+      }
+      const reg = j.regularite;
+      if (!("regularite" in j)) $("t-reg").hidden = true;
+      else if (reg && reg.prevues) {
+        chiffresObjectif.push(() => compter($("v-reg"), reg.faites, `/${reg.prevues}`));
+        $("s-reg").textContent = "séances du bloc";
+        $("j-reg").replaceChildren(barre(reg.faites / reg.prevues));
+        detailReg = () => { ouvrir("Ta régularité", el("p", "etiquette", `${reg.faites} sur ${reg.prevues}`), barre(reg.faites / reg.prevues), para(`Jours où une séance était prévue dans ${reg.bloc}, du ${court(reg.depuis)} au ${court(reg.jusqu_au)}, et ceux où tu as bougé.`)); requestAnimationFrame(() => requestAnimationFrame(() => remplirBarres($("feuille-corps"), true))); };
+      } else {
+        // Avant le premier jour du plan : la vraie date (Tony, 2026-12-05 : « pourquoi régularité dit pas encore »). Le compte va
+        // jusqu'à hier : il commence le lendemain du premier jour de son bloc.
+        const debutBloc = (blocDu(AUJ) ?? D.blocs.find((b) => b.debut > AUJ))?.debut;
+        const des = debutBloc ? decaler(debutBloc, 1) : decaler(AUJ, 1);
+        $("s-reg").textContent = des === decaler(AUJ, 1) ? "Dès demain" : `Dès le ${jourAbrege(des)}`;
+        detailReg = () => ouvrir("Ta régularité", para(debutBloc && debutBloc > AUJ ? `Ton plan commence le ${dateLongue(debutBloc).toLowerCase()}. Le compte de tes séances faites commence le lendemain : chaque matin, il compte les jours d'avant.` : "Le compte commence au deuxième jour de ton bloc : chaque matin, il compte les jours d'avant."));
+      }
+      const prevues = (v) => v.prevues_min_h != null ? `${nb.format(v.prevues_min_h)}–${nb.format(v.prevues_h)} h` : `${nb.format(v.prevues_h)} h`;
+      const cour = j.volume.find((v) => v.en_cours) ?? j.volume[j.volume.length - 1];
+      if (cour) {
+        chiffresObjectif.push(() => compter($("v-vol"), cour.faites_h, `/${prevues(cour)}`));
+        $("s-vol").textContent = cour.en_cours ? "cette semaine" : "semaine passée";
+        $("j-vol").replaceChildren(barre(cour.prevues_h > 0 ? cour.faites_h / cour.prevues_h : 0));
+        detailVol = () => { ouvrir("Ton volume", ...j.volume.flatMap((v) => [el("p", "etiquette", `${v.en_cours ? "Cette semaine, à ce jour" : "Semaine passée"} : ${nb.format(v.faites_h)} h sur ${prevues(v)}`), barre(v.prevues_h > 0 ? v.faites_h / v.prevues_h : 0)])); requestAnimationFrame(() => requestAnimationFrame(() => remplirBarres($("feuille-corps"), true))); };
+      } else {
+        const premiere = D.semaines.map((x) => x.semaine).filter((l) => l > AUJ).sort()[0];
+        $("s-vol").textContent = premiere ? `Dès ${new Intl.DateTimeFormat("fr-CA", { weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(premiere + "T12:00:00Z"))}` : "Pas encore";
+        detailVol = () => ouvrir("Ton volume", para(premiere ? `Ta première semaine de plan commence le ${dateLongue(premiere).toLowerCase()} : tes heures faites s'y comparent à tes heures prévues.` : "Pas encore de semaine dans ton plan."));
+      }
+      if (calme || !observe || $("objectif").classList.contains("vu")) { for (const f of chiffresObjectif) f(); remplirBarres($("objectif"), true); }
+    } catch { $("s-vol").textContent = "Indisponible"; $("s-reg").textContent = "Indisponible"; }
+  }
+
+  // ---------- Écran 3 : Ce matin (ses trois questions) et sa journée en petit ----------
+  const QUESTIONS = [["sommeil", "Sommeil"], ["fatigue", "Fatigue"], ["douleur", "Douleur"]];
+  const NIVEAUX = { vert: "Vert", jaune: "Jaune", rouge: "Rouge", gris: "En attente" };
+  const PERMISES = Array.from({ length: D.matin.jours_en_arriere + 1 }, (_, k) => decaler(AUJ, -k));
+  let jour = AUJ, connecte = true, reponses = {};
+  const lignes = {};
+  for (const [q, nom] of QUESTIONS) {
+    const bloc = el("div", "cote"), crans = el("div", "echelle quatre crans-q"), lib = el("p", "q-lib");
+    bloc.setAttribute("role", "group"); bloc.setAttribute("aria-label", nom);
+    D.matin.libelles[q].forEach((libelle, i) => {
+      const b = el("button", "cran", String(i + 1)); b.type = "button";
+      b.setAttribute("aria-label", `${nom} : ${i + 1}, ${libelle}`);
+      b.addEventListener("click", () => { reponses[q] = i + 1; peindre(); if (QUESTIONS.every(([k]) => reponses[k])) envoyer(); });
+      crans.append(b);
+    });
+    bloc.append(el("p", "cote-nom", nom), crans);
+    lignes[q] = { crans, lib };
+    $("questions-matin").append(bloc, lib);
+  }
+  $("notes").maxLength = D.matin.notes_max_caracteres;
+  if (PERMISES.length > 1) {
+    $("choix-jour").hidden = false;
+    for (const b of $("choix-jour").querySelectorAll("button")) b.addEventListener("click", () => { jour = b.dataset.jour === "hier" ? PERMISES[1] : AUJ; for (const x of $("choix-jour").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b)); charger(); });
+  }
+  function peindre() {
+    for (const [q] of QUESTIONS) {
+      [...lignes[q].crans.children].forEach((b, i) => { b.setAttribute("aria-pressed", String(reponses[q] === i + 1)); b.disabled = !connecte; });
+      lignes[q].lib.textContent = reponses[q] ? D.matin.libelles[q][reponses[q] - 1] : "";
+    }
+    $("pas-relie").hidden = connecte;
+    $("ajouter-note").hidden = !connecte || !$("bloc-note").hidden;
+  }
+  function statut(t, erreur = false) { $("statut").textContent = t; $("statut").classList.toggle("erreur", erreur); }
+  function rendreVerdict(v, anime) {
+    $("verdict").dataset.niveau = v.niveau;
+    $("niveau").textContent = NIVEAUX[v.niveau] || v.niveau;
+    $("action").textContent = v.action;
+    // Pourquoi ce feu (Tony, 2026-12-05) : chaque raison en une ligne, avec sa valeur et son repère.
+    $("verdict").querySelector(".raisons")?.remove();
+    if (v.raisons && v.raisons.length && typeof v.raisons[0] === "string") {
+      const ul = el("ul", "raisons"); ul.setAttribute("aria-label", "Pourquoi");
+      for (const t of v.raisons) ul.append(el("li", null, t));
+      $("verdict").append(ul);
+    }
+    if (anime) { $("verdict").classList.remove("eclot"); void $("verdict").offsetWidth; $("verdict").classList.add("eclot"); }
+  }
+  async function envoyer() {
+    statut("Envoi…");
+    try {
+      const corps = { date: jour, sommeil: reponses.sommeil, fatigue: reponses.fatigue, douleur: reponses.douleur, notes: $("notes").value };
+      const r = await fetch("/api/saisie", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.erreur || `Erreur ${r.status}.`);
+      const h = new Intl.DateTimeFormat("fr-CA", { hour: "numeric", minute: "2-digit" }).format(new Date());
+      statut(j.avertissement || `Envoyé à ${h}.`, Boolean(j.avertissement));
+      $("bloc-note").hidden = true; peindre();
+      rendreVerdict(j.feu || j.verdict, true);
+      if (jour === AUJ) rendreSeance(j);
+    } catch (e) { statut(`Rien n'a été enregistré. ${e.message}`, true); }
+  }
+  $("ajouter-note").addEventListener("click", () => { $("bloc-note").hidden = false; $("ajouter-note").hidden = true; $("notes").focus(); });
+  $("envoyer-note").addEventListener("click", () => { if (QUESTIONS.every(([q]) => reponses[q])) envoyer(); else statut("Réponds d'abord aux trois questions.", true); });
+
+  // ---------- Ta séance ----------
+  // La phrase du plan, découpée en morceaux lisibles SANS changer un mot (Tony, 2026-12-01 : « dégorger le texte ») :
+  // le titre (avant la première virgule), le reste de la première phrase, la condition (« seulement si… ») et son « sinon »,
+  // puis une puce par phrase ; « Le matin : 20 min, 4 × 6 min, 10 min » devient une liste d'étapes.
+  function horsParentheses(t, sep) {
+    const parts = []; let prof = 0, debut = 0;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (ch === "(") prof++; else if (ch === ")") prof = Math.max(0, prof - 1);
+      else if (prof === 0 && t.startsWith(sep, i)) { parts.push(t.slice(debut, i)); debut = i + sep.length; i += sep.length - 1; }
+    }
+    parts.push(t.slice(debut));
+    return parts.map((x) => x.trim()).filter(Boolean);
+  }
+  const maj = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const sansPoint = (t) => t.replace(/[.\s]+$/, "");
+  function structurer(texte) {
+    const phrases = texte.trim().replace(/([.!?])\s+(?=[A-ZÀ-ÖØ-Ý«(0-9])/g, "$1\u0000").split("\u0000").map((p) => p.trim()).filter(Boolean);
+    const out = { titre: "", detail: null, si: [], sinon: [], points: [] };
+    phrases.forEach((p, i) => {
+      if (/^sinon\b/i.test(p)) { out.sinon.push(p.replace(/^sinon\s*:?\s*/i, "")); return; }
+      if (i === 0 && /^seulement si\b/i.test(p)) { out.si.push(p); return; }
+      if (i === 0) {
+        let corps = p;
+        const k = corps.search(/,\s+seulement si\b/i);
+        if (k >= 0) { out.si.push(maj(sansPoint(corps.slice(k).replace(/^,\s+/, ""))) + "."); corps = corps.slice(0, k); }
+        const morceaux = horsParentheses(sansPoint(corps), ", ");
+        let titre = morceaux[0];
+        const reste = morceaux.slice(1);
+        // Titre trop long avec une parenthèse à la fin : la parenthèse passe dessous.
+        const par = titre.match(/^(.{8,}?)\s*\(([^()]+)\)$/);
+        if (par && titre.length > 40) { titre = par[1]; reste.unshift(par[2]); }
+        out.titre = maj(titre);
+        if (reste.length) out.detail = maj(reste.join(", ")) + ".";
+        return;
+      }
+      if (/^seulement si\b/i.test(p)) { out.si.push(p); return; }
+      const m = p.match(/^([^:]{2,80}?) : (.+)$/);
+      if (m) {
+        const etapes = horsParentheses(sansPoint(m[2]), ", ");
+        out.points.push(etapes.length > 1 && etapes.every((e) => /^\d/.test(e)) ? { label: m[1], etapes } : { label: m[1], texte: m[2] });
+        return;
+      }
+      out.points.push({ texte: p });
+    });
+    return out;
+  }
+  // Les chiffres qui comptent (durées, répétitions, FC, lactate, zones) ressortent en or.
+  const CLES = /(\d+(?:,\d+)?\s?×\s?\d+(?:,\d+)?(?:\s?à\s?\d+)?\s?(?:min|s)\b|\d+(?:,\d+)?(?:-\d+(?:,\d+)?)?\s?(?:mmol\/L|bpm)|\d+\s?h(?:\s\d{2})?(?![\w])|\d+(?:\s?à\s?\d+)?\s?min\b|\bZ\d(?:-Z\d)?\b)/g;
+  function surligner(texte) {
+    const f = document.createDocumentFragment();
+    let i = 0;
+    for (const m of texte.matchAll(CLES)) {
+      if (m.index > i) f.append(document.createTextNode(texte.slice(i, m.index)));
+      f.append(el("span", "cle", m[0]));
+      i = m.index + m[0].length;
+    }
+    if (i < texte.length) f.append(document.createTextNode(texte.slice(i)));
+    return f;
+  }
+  const avec = (noeud, texte) => { noeud.append(surligner(texte)); return noeud; };
+  // Titre de séance (Tony, 2026-12-07 : « le titre est beaucoup trop gros ») : le nom de la séance en titre (ce qui vient
+  // avant « : », ou la première phrase), la consigne dessous en texte courant ; un titre qui reste long rapetisse.
+  function couperTitre(texte) {
+    const t = String(texte ?? "").trim();
+    if (t.length <= 45) return [t, ""];
+    // Premier séparateur hors parenthèses, à une position raisonnable pour un titre.
+    const chercher = (re, min) => {
+      let prof = 0;
+      for (let i = 0; i < t.length && i <= 60; i++) {
+        const ch = t[i];
+        if (ch === "(") prof++;
+        else if (ch === ")") prof = Math.max(0, prof - 1);
+        else if (prof === 0 && i >= min) { const m = re.exec(t.slice(i)); if (m && m.index === 0) return [i, m[0].length]; }
+      }
+      return null;
+    };
+    const coupe = chercher(/^ : /, 3) ?? chercher(/^[.!?]\s+/, 8) ?? chercher(/^, /, 3) ?? chercher(/^ \(/, 8);
+    if (!coupe) return [t, ""];
+    const [i, n] = coupe;
+    let suite = t.slice(i + n).trim();
+    if (t.slice(i, i + n) === " (") {
+      // Coupé avant une parenthèse : son contenu passe dessous, sans la parenthèse fermante qui lui répond.
+      let prof = 1, j = 0;
+      for (; j < suite.length; j++) { if (suite[j] === "(") prof++; else if (suite[j] === ")" && --prof === 0) break; }
+      if (j < suite.length) suite = (suite.slice(0, j) + suite.slice(j + 1)).trim();
+    }
+    return [t.slice(0, i), maj(suite)];
+  }
+  function titreSeance(texte) {
+    const [titre, suite] = couperTitre(texte);
+    const p = avec(el("p", "seance-titre"), titre);
+    if (titre.length > 60) p.classList.add("long"); else if (titre.length > 30) p.classList.add("moyen");
+    return suite ? [p, avec(el("p", "seance-suite"), suite)] : [p];
+  }
+  function dessinerTexte(c, texte) {
+    const s = structurer(texte);
+    if (s.titre) c.append(...titreSeance(s.titre));
+    if (s.detail) c.append(avec(el("p", "seance-detail"), s.detail));
+    if (s.si.length || s.sinon.length) {
+      const box = el("div", "condition");
+      for (const t of s.si) box.append(avec(el("p", "si"), t));
+      for (const t of s.sinon) { const p = el("p", "sinon"); p.append(el("b", null, "Sinon : ")); box.append(avec(p, t)); }
+      c.append(box);
+    }
+    if (s.points.length) {
+      const ul = el("ul", "points-seance");
+      for (const x of s.points) {
+        const li = el("li");
+        if (x.label) li.append(el("b", null, `${x.label} : `));
+        if (x.etapes) { const ol = el("ol"); for (const e of x.etapes) ol.append(avec(el("li"), e)); li.append(ol); }
+        else avec(li, x.texte);
+        ul.append(li);
+      }
+      c.append(ul);
+    }
+  }
+  function chiffre(val, lib) {
+    const d = el("div");
+    d.append(el("span", "val", val), el("span", "lib", lib));
+    return d;
+  }
+  const texteUtile = (t) => t && t !== "—";
+
+  // ---------- L'entraînement complet, tel qu'envoyé à la montre (Tony, 2026-12-01) ----------
+  // Les étapes viennent d'intervals.icu (core/seance-planifiee.ts) : durées, répétitions et zones cardiaques, sans rien changer.
+  // Hauteur d'une barre = sa zone. Une récupération (« Facile », « Redescente »…) sans zone : barre basse et claire.
+  // Un effort sans zone (« à l'effort », « Côte ») : barre hachurée, à la hauteur de la zone de ses voisines, sinon de la zone 4.
+  const SPORTS = { Run: "Course", TrailRun: "Course en sentier", NordicSki: "Ski de fond", RollerSki: "Ski à roulettes", BackcountrySki: "Ski-alpinisme", Hike: "Rando", Walk: "Marche" };
+  const COULEURS = ["#E5DCCB", "#E9DCC3", "#D9BE86", "#B08D57", "#8A6A35", "#3B2E1A"];
+  const REPOS = /facile|r[ée]cup|repos|redescente|retour|calme|trot|marche/i;
+  function duree(s) {
+    if (s >= 3600) { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`; }
+    if (s >= 60) { const m = Math.floor(s / 60), x = s % 60; return x ? `${m} min ${String(x).padStart(2, "0")}` : `${m} min`; }
+    return `${s} s`;
+  }
+  const zoneTexte = (z) => z ? (z.min === z.max ? `Z${z.max}` : `Z${z.min}–Z${z.max}`) : null;
+  // Musculation (étapes du plan, 2026-12-08) : couleur et légende à elle, ni « facile » ni course (réviseur).
+  const MUSCU = /^musculation/i, COULEUR_MUSCU = "#8C9AA3";
+  function niveauDe(e, voisines) {
+    if (MUSCU.test(e.texte || "")) return { niveau: 1, effort: false, muscu: true };
+    if (e.zone) return { niveau: e.zone.max, effort: false };
+    if (REPOS.test(e.texte)) return { niveau: 0, effort: false };
+    const z = Math.max(0, ...voisines.filter((x) => !("reps" in x) && x.zone).map((x) => x.zone.max));
+    return { niveau: z || 4, effort: true };
+  }
+  function barres(etapes) {
+    const out = [];
+    for (const e of etapes) {
+      if ("reps" in e) { for (let k = 0; k < e.reps; k++) for (const x of e.etapes) if (!("reps" in x)) out.push({ ...x, ...niveauDe(x, e.etapes) }); }
+      else out.push({ ...e, ...niveauDe(e, etapes) });
+    }
+    return out;
+  }
+  // sansZones (séance lue dans le plan, 2026-12-08) : les hauteurs disent l'intensité, sans étiquette Z1 à Z5 (l'athlète Open
+  // a ses repères en FC ou en allure dans le texte de la séance, pas des zones).
+  function graphique(b, total, sansZones = false, finAxe = total) {
+    const ns = "http://www.w3.org/2000/svg", L = 340, H = 128, G = 20, B = H - 16, haut = (n) => n === 0 ? 10 : 14 + n * ((B - 18) / 5);
+    const svg = document.createElementNS(ns, "svg"), mk = (t, a) => { const x = document.createElementNS(ns, t); for (const [k, v] of Object.entries(a)) x.setAttribute(k, String(v)); return x; };
+    svg.setAttribute("viewBox", `0 0 ${L} ${H}`); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", b.map((x) => `${x.texte || "Étape"} ${duree(x.duree_s)}${x.zone ? ` ${zoneTexte(x.zone)}` : ""}`).join(", "));
+    const defs = mk("defs", {}), pat = mk("pattern", { id: "hachures", patternUnits: "userSpaceOnUse", width: 4, height: 4, patternTransform: "rotate(45)" });
+    pat.append(mk("rect", { width: 4, height: 4, fill: "#8A6A35" }), mk("rect", { width: 1.6, height: 4, fill: "#F4EFE6" }));
+    defs.append(pat); svg.append(defs);
+    for (let z = 1; z <= 5; z++) {
+      const y = B - haut(z);
+      svg.append(mk("line", { x1: G, x2: L, y1: y, y2: y, stroke: "#EFE8DB", "stroke-width": 1 }));
+      if (!sansZones) { const t = mk("text", { x: 0, y: y + 3, "font-size": 8, fill: "#8E877B" }); t.textContent = `Z${z}`; svg.append(t); }
+    }
+    let x = G;
+    const largeur = L - G;
+    for (const e of b) {
+      const w = Math.max(1, (e.duree_s / total) * largeur), h = haut(e.niveau);
+      const rect = mk("rect", { x: x + 0.4, y: B - h, width: Math.max(0.8, w - 0.8), height: h, rx: Math.min(2, w / 3), fill: e.effort ? "url(#hachures)" : e.muscu ? COULEUR_MUSCU : COULEURS[Math.min(5, e.niveau)] });
+      const titre = document.createElementNS(ns, "title"); titre.textContent = `${e.texte || "Étape"} · ${duree(e.duree_s)}${e.zone && !sansZones ? ` · ${zoneTexte(e.zone)}` : ""}`; rect.append(titre);
+      svg.append(rect); x += w;
+    }
+    svg.append(mk("line", { x1: G, x2: L, y1: B, y2: B, stroke: "#B9B2A6", "stroke-width": 1 }));
+    const t0 = mk("text", { x: G, y: H - 3, "font-size": 9, fill: "#6B6458" }); t0.textContent = "0";
+    const t1 = mk("text", { x: L, y: H - 3, "font-size": 9, fill: "#6B6458", "text-anchor": "end" }); t1.textContent = duree(finAxe);
+    svg.append(t0, t1);
+    return svg;
+  }
+  function ligneEtape(e, voisines, sansZones = false) {
+    const li = el("li"), n = niveauDe(e, voisines);
+    const carre = el("span", "carre" + (n.effort ? " hach" : "")); carre.style.background = n.muscu ? COULEUR_MUSCU : COULEURS[Math.min(5, n.niveau)];
+    const combien = el("span", "combien"); combien.append(el("b", null, duree(e.duree_s)));
+    if (e.zone && !sansZones) combien.append(document.createTextNode(` · ${zoneTexte(e.zone)}`));
+    li.append(carre, el("span", "quoi", e.texte || "Étape"), combien);
+    return li;
+  }
+  // Le graphique et la liste des étapes : séance de la montre, ou étapes du plan (« etapes » du dossier, 2026-12-08 : Tony,
+  // « les séances doivent avoir un graphique », pour tous les athlètes).
+  function dessinerGraphe(c, etapes, total, sansZones, finAxe = total) {
+    const b = barres(etapes), g = el("div", "graphe");
+    g.append(graphique(b, total, sansZones, finAxe));
+    const leg = el("div", "legende-g"), cle = (couleur, texte, hach = false) => { const sp = el("span"), i = el("i", hach ? "hach" : null); if (!hach) i.style.background = couleur; sp.append(i, document.createTextNode(texte)); return sp; };
+    const niveaux = new Set(b.filter((x) => !x.effort && !x.muscu).map((x) => x.niveau));
+    if ([1, 2].some((n) => niveaux.has(n))) leg.append(cle(COULEURS[2], sansZones ? "Facile" : "Facile (Z1–Z2)"));
+    if ([3, 4, 5].some((n) => niveaux.has(n))) leg.append(cle(COULEURS[3], sansZones ? "Effort" : "Zone cible"));
+    if (b.some((x) => x.effort)) leg.append(cle(null, "À l'effort", true));
+    if (niveaux.has(0)) leg.append(cle(COULEURS[0], "Récupération"));
+    if (b.some((x) => x.muscu)) leg.append(cle(COULEUR_MUSCU, "Musculation"));
+    g.append(leg); c.append(g);
+    const ul = el("ul", "etapes-montre");
+    for (const e of etapes) {
+      if ("reps" in e) {
+        const li = el("li", "groupe"), sous = el("ul");
+        li.append(el("span", "fois", `${e.reps} ×`));
+        for (const x of e.etapes) if (!("reps" in x)) sous.append(ligneEtape(x, e.etapes, sansZones));
+        li.append(sous); ul.append(li);
+      } else ul.append(ligneEtape(e, etapes, sansZones));
+    }
+    c.append(ul);
+  }
+  function dureeEtapes(l) { return l.reduce((t, e) => t + ("reps" in e ? e.reps * dureeEtapes(e.etapes) : e.duree_s), 0); }
+  function dessinerMontre(c, m) {
+    c.append(el("p", "seance-titre", m.nom));
+    c.append(el("p", "seance-sous", [duree(m.duree_s), SPORTS[m.type] ?? null].filter(Boolean).join(" · ")));
+    dessinerGraphe(c, m.etapes, m.duree_s, false);
+    // Les consignes de la séance (texte revu par le réviseur), découpées sans changer un mot ; le titre répète le nom, il est laissé.
+    if (m.description) {
+      const corps = el("div");
+      dessinerTexte(corps, m.description.replace(/\s*\n+\s*/g, " "));
+      corps.querySelector(".seance-titre")?.remove();
+      c.append(...corps.childNodes);
+    }
+  }
+
+  // Jaune ou rouge (Tony, 2026-12-05) : la version conseillée d'abord, puis la séance prévue, toujours lisible, et le choix de
+  // la faire quand même (rangé pour son coach). Pas de reproche : c'est son corps, c'est son choix.
+  async function choisirPrevue(r) {
+    const b = $("je-la-fais"); if (b) b.disabled = true;
+    try {
+      const rep = await fetch("/api/choix", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: AUJ }) });
+      const j = await rep.json().catch(() => ({}));
+      if (!rep.ok) throw new Error(j.erreur || `Erreur ${rep.status}.`);
+      rendreSeance({ ...r, choix: j.choix });
+    } catch (e) { if (b) { b.disabled = false; b.after(el("p", "choix-fait", `Ton choix n'a pas pu être enregistré. ${e.message}`)); } }
+  }
+  function rendreSeance(r) {
+    const c = $("seance-corps"); c.replaceChildren();
+    const bloc = r.bloc ?? blocDu(r.date);
+    $("seance-quand").textContent = [dateLongue(r.date), bloc?.nom].filter(Boolean).join(" · ");
+    const s = r.seance;
+    const conseil = r.seance_conseillee;
+    if (conseil && !r.choix) {
+      const box = el("div", "ajustement");
+      box.append(el("strong", null, `Conseillé aujourd'hui : ${conseil.titre}`), el("p", null, conseil.detail));
+      c.append(box, el("p", "etiquette prevue-libelle", "Ta séance prévue"));
+    } else if (conseil && r.choix) {
+      c.append(el("p", "choix-fait", "Tu fais la séance prévue. Écoute ton corps : si ça ne va pas en route, tu passes au plan B."));
+    }
+    // La séance envoyée à sa montre, quand il y en a une : l'entraînement complet et son graphique.
+    if (r.seance_montre) dessinerMontre(c, r.seance_montre);
+    else if (!s || s.duree_min <= 0) {
+      c.append(...titreSeance(s ? s.seance : "Repos"), el("p", "seance-detail", "Récupère : c'est là que la forme se construit."));
+      return;
+    } else {
+      c.append(...titreSeance(s.seance));
+      const ch = el("div", "chiffres");
+      ch.append(chiffre(`${s.duree_min} min`, "Durée"));
+      if (texteUtile(s.zone)) ch.append(chiffre(s.zone, "Intensité"));
+      c.append(ch);
+      // Pas de séance sur sa montre : le graphique vient des étapes de son plan (Tony, 2026-12-08).
+      if (Array.isArray(s.etapes) && s.etapes.length) dessinerGraphe(c, s.etapes, dureeEtapes(s.etapes), true, s.duree_min * 60);
+    }
+    if (s && s.pourquoi) { const n = el("div", "note-seance"); n.append(el("strong", null, "Pourquoi cette séance"), avec(el("p"), s.pourquoi)); c.append(n); }
+    if (s && texteUtile(s.si_ca_ne_va_pas)) {
+      const box = el("div", "condition"), p = el("p", "sinon");
+      p.append(el("b", null, "Si ça ne va pas : ")); box.append(avec(p, s.si_ca_ne_va_pas)); c.append(box);
+    }
+    // Le bouton (réviseur, 2026-12-06) : au jaune, et au rouge qui ne vient pas de la douleur (r.feu.quand_meme, calculé par le
+    // serveur). Avec une douleur rouge, la séance prévue reste lisible, sans bouton.
+    if (conseil && !r.choix && r.feu && r.feu.quand_meme) {
+      for (const t of c.querySelectorAll(".prevue-libelle ~ .seance-titre, .prevue-libelle ~ .seance-suite")) t.classList.add("barre-texte");
+      const texte = r.feu.niveau === "rouge" ? "Je m'entraîne quand même ; mon coach le verra" : "Je fais la séance prévue quand même";
+      const b = el("button", "je-la-fais", texte); b.type = "button"; b.id = "je-la-fais";
+      b.addEventListener("click", () => choisirPrevue(r));
+      c.append(b);
+    }
+  }
+
+  // ---------- Dates clés à venir (Tony, 2026-12-05 : « cette page vide, peut-être mettre les dates clés à venir ») ----------
+  function rendreDatesCles(liste) {
+    const ul = $("liste-dates-cles");
+    ul.replaceChildren(...(liste || []).map((x) => {
+      const j = joursEntre(AUJ, x.date);
+      const li = el("li"), bloc = el("span");
+      const quand = x.fin && x.fin !== x.date ? `Du ${court(x.date)} au ${court(x.fin)}` : dateLongue(x.date);
+      bloc.append(el("span", "nom", x.nom), el("span", "quand", quand));
+      li.append(el("span", "dans", j <= 0 ? (x.fin && AUJ <= x.fin ? "En cours" : "Aujourd'hui") : j === 1 ? "Demain" : `Dans ${j} jours`), bloc);
+      return li;
+    }));
+    $("dates-cles").classList.toggle("cache", !ul.children.length);
+  }
+
+  async function charger() {
+    try {
+      const r = await fetch(`/api/aujourdhui${jour === AUJ ? "" : `?date=${jour}`}`, { credentials: "same-origin", cache: "no-store" });
+      const v = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(v.erreur || `Erreur ${r.status}.`);
+      connecte = v.connecte;
+      reponses = { ...(v.reponses || {}) };
+      $("notes").value = reponses.notes ?? "";
+      statut("");
+      peindre();
+      rendreVerdict(v.feu || v.verdict, false);
+      if (v.date === AUJ) { rendreSeance(v); rendreDatesCles(v.dates_cles); }
+    } catch (e) { peindre(); statut(e.message, true); if (jour === AUJ) $("seance-corps").replaceChildren(el("p", "en-attente", "Ta séance n'a pas pu être chargée.")); }
+  }
+
+  // ---------- Citation du jour (communes à tous) ----------
+  if (CITATIONS.length) {
+    const c = CITATIONS[((joursEntre("2026-01-01", AUJ) % CITATIONS.length) + CITATIONS.length) % CITATIONS.length];
+    $("bloc-citation").querySelector("p").textContent = c.texte;
+    $("bloc-citation").querySelector("footer").textContent = c.source ? `${c.auteur}, ${c.source}` : c.auteur;
+  } else $("citation").hidden = true;
+  $("voir-citation").addEventListener("click", () => {
+    $("bloc-citation").classList.remove("cache"); $("bloc-citation").classList.add("eclot");
+    $("voir-citation").setAttribute("aria-expanded", "true"); $("voir-citation").classList.add("cache");
+  });
+
+  // ---------- Le message du haut (2026-12-02, Tony) ----------
+  // Le mot du coach (annonce ou réponse à une question) reste jusqu'à « J'ai lu », puis ne revient plus : il est archivé
+  // dans l'onglet Questions. Ensuite, seulement des rappels d'une ligne : une question du coach sans réponse, l'avis sur
+  // l'app à donner, la semaine ajustée. Tout le texte passe par textContent : rien n'est interprété comme du HTML.
+  // « Claude » devient « ton coach » dans tout texte montré à l'athlète (Tony, 2026-12-02), même dans les vieux messages.
+  const coach = (t) => String(t ?? "").replace(/(^|[.!?]\s+|\n\s*)?\bClaude\b/g, (_, debut) => (debut !== undefined ? `${debut}Ton coach` : "ton coach"));
+  const HAUT = { aLire: [], rappels: {} };
+  function lienHaut(texte, href, auClic) {
+    const p = el("p", "vers-demandes"), a = el("a", null, texte); a.href = href;
+    if (auClic) a.addEventListener("click", (e) => { e.preventDefault(); auClic(); });
+    p.append(a); return p;
+  }
+  function rendreHaut() {
+    $("rappels").replaceChildren(...["question", "avis", "semaine"].map((k) => HAUT.rappels[k]).filter(Boolean));
+    const mot = HAUT.aLire.length > 0;
+    for (const id of ["titre-message", "liste-messages", "lu"]) $(id).classList.toggle("cache", !mot);
+    $("message").classList.toggle("cache", !mot && !$("rappels").children.length);
+  }
+  function rendreQuestions(v) {
+    const liste = $("liste-messages"); liste.replaceChildren();
+    for (const a of v.annonces || []) { const b = el("div", "reponse-message"); b.append(el("p", "texte-reponse", coach(a.texte))); liste.append(b); }
+    for (const m of v.messages || []) { const b = el("div", "reponse-message"); b.append(el("p", "rappel-question", `Ta question : ${m.texte}`), el("p", "texte-reponse", coach(m.reponse.texte))); liste.append(b); }
+    HAUT.aLire = [...(v.annonces || []).map((a) => a.id), ...(v.messages || []).map((m) => m.id)];
+    const attente = (v.demandes || []).filter((d) => !d.reponse);
+    HAUT.rappels.question = attente.length
+      ? lienHaut(attente.length === 1 ? "Ton coach a une question pour toi" : `Ton coach a ${attente.length} questions pour toi`, `/tableau/questions#d-${attente[0].id}`)
+      : null;
+    rendreHaut();
+  }
+  async function chargerQuestions() {
+    try {
+      const r = await fetch("/api/questions", { credentials: "same-origin", cache: "no-store" });
+      if (r.ok) rendreQuestions(await r.json());
+    } catch { /* le message reste caché ; les questions restent dans l'onglet Questions */ }
+  }
+  // Rappel du questionnaire sur l'app (2026-12-06) : aux dates communes à tous, une ligne qui reste jusqu'à l'envoi.
+  async function chargerAvisApp() {
+    try {
+      const r = await fetch("/api/avis-app", { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) return;
+      HAUT.rappels.avis = (await r.json()).rappel ? lienHaut("Questionnaire sur l'app : une minute", "/tableau/questions#questionnaire-app") : null;
+      rendreHaut();
+    } catch { /* facultatif */ }
+  }
+  // Semaine ajustée (2026-12-02) : une ligne si la semaine a bougé, ou si une semaine ajustée change la séance d'aujourd'hui.
+  async function chargerSemaine() {
+    try {
+      const r = await fetch("/api/semaine", { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) return;
+      const g = await r.json();
+      const j = g.aujourdhui_ajuste;
+      // Vue une fois, partie pour de bon (Tony, 2026-12-04 : « je l'ai vu, c'est correct ») : la ligne ne revient
+      // que pour une nouvelle semaine ajustée. Seul l'identifiant de la semaine est gardé sur l'appareil.
+      const cleVue = g.plan_ajuste?.id ? `semaine-vue:${g.plan_ajuste.id}` : null;
+      let dejaVue = false;
+      try { dejaVue = cleVue !== null && localStorage.getItem(cleVue) === "1"; if (cleVue) localStorage.setItem(cleVue, "1"); } catch { /* sans stockage : affichée */ }
+      HAUT.rappels.semaine = j && !dejaVue ? lienHaut(`Ta semaine ajustée : aujourd'hui, ${j.libelle ? j.libelle.toLowerCase() : "pas de séance"}`, "/tableau/planification")
+        : j ? null
+        : g.proposition || (g.cas.length && !g.deja_decide) ? lienHaut("Ta semaine a bougé : vois comment l'ajuster", "/tableau/planification#ajuster") : null;
+      rendreHaut();
+    } catch { /* facultatif */ }
+  }
+  // « J'ai lu » : le message part tout de suite, et pour de bon (rangé « lu » sous le code de l'athlète).
+  $("lu").addEventListener("click", async () => {
+    const ids = HAUT.aLire; HAUT.aLire = []; rendreHaut();
+    try {
+      const r = await fetch("/api/questions/lu", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+      if (r.ok) rendreQuestions(await r.json());
+    } catch { /* il reviendra à la prochaine ouverture */ }
+  });
+
+  // ---------- La story, verticale ----------
+  const PAGES = ["d-matin", "d-seance", "d-citation"].map((id) => $(id));
+  const SEGMENTS = [...$("progression").children];
+  let suiviPrevu = false;
+  function suivre() {
+    suiviPrevu = false;
+    const milieu = innerHeight * 0.5;
+    let active = -1;
+    PAGES.forEach((p, i) => { if (p.getBoundingClientRect().top <= milieu) active = i; });
+    $("progression").classList.toggle("visible", active >= 0 && PAGES[PAGES.length - 1].getBoundingClientRect().bottom > milieu * 0.4);
+    SEGMENTS.forEach((b, i) => { b.firstChild.firstChild.style.setProperty("--rempli", i <= active ? "1" : "0"); b.setAttribute("aria-current", String(i === active)); });
+  }
+  addEventListener("scroll", () => { if (!suiviPrevu) { suiviPrevu = true; requestAnimationFrame(suivre); } }, { passive: true });
+  addEventListener("resize", suivre);
+  // Les arrêts de lecture d'un écran plus haut que l'iPhone (séance longue, objectif et dates clés) : un tous les 70 % d'écran
+  // (le haut de l'écran suivant reprend la fin du précédent), et le dernier montre le bas. Sans eux, la page se pose sur le
+  // haut de l'écran et remonte quand on descend (Tony, 2026-12-06). Refaits quand un de ces écrans change de hauteur.
+  const ECRANS_LONGS = ".page.longue, #objectif";
+  function arretsLecture() {
+    for (const p of document.querySelectorAll(ECRANS_LONGS)) {
+      p.querySelectorAll(".arret-lecture").forEach((a) => a.remove());
+      const vh = innerHeight, H = p.offsetHeight, fin = H - vh;
+      if (fin <= 8) continue;
+      const pas = Math.round(vh * 0.7), positions = [];
+      for (let y = pas; y < fin - vh * 0.2; y += pas) positions.push(y);
+      positions.push(fin);
+      for (const y of positions) { const a = el("div", "arret-lecture"); a.setAttribute("aria-hidden", "true"); a.style.top = `${y}px`; p.append(a); }
+    }
+  }
+  let arretsPrevus = 0;
+  const arretsBientot = () => { clearTimeout(arretsPrevus); arretsPrevus = setTimeout(arretsLecture, 150); };
+  addEventListener("resize", arretsBientot);
+  document.fonts?.ready.then(arretsLecture);
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(arretsBientot); document.querySelectorAll(ECRANS_LONGS).forEach((e) => ro.observe(e)); }
+  SEGMENTS.forEach((b, i) => b.addEventListener("click", () => PAGES[i].scrollIntoView({ behavior: calme ? "auto" : "smooth" })));
+
+  // ---------- Mise en route ----------
+  $("date-jour").textContent = dateLongue(AUJ);
+  if (!calme && observe) {
+    document.body.classList.add("anime");
+    new IntersectionObserver((entrees) => {
+      for (const e of entrees) {
+        const s = e.target;
+        if (e.intersectionRatio >= 0.45 && !s.classList.contains("vu")) {
+          s.classList.add("vu");
+          for (const f of chiffresObjectif) f();
+          remplirBarres($("objectif"), true);
+        } else if (!e.isIntersecting && s.classList.contains("vu")) { s.classList.remove("vu"); remplirBarres($("objectif"), false); }
+      }
+    }, { threshold: [0, 0.45] }).observe($("objectif"));
+    const io = new IntersectionObserver((entrees) => { for (const e of entrees) e.target.classList.toggle("vu", e.isIntersecting && e.intersectionRatio >= 0.3); }, { threshold: [0, 0.3] });
+    for (const p of PAGES) io.observe(p);
+    const frere = $("frere");
+    frere.classList.add("anime");
+    new IntersectionObserver((entrees) => { for (const e of entrees) { if (e.intersectionRatio >= 0.5) frere.classList.add("vu"); else if (!e.isIntersecting) frere.classList.remove("vu"); } }, { threshold: [0, 0.5] }).observe(frere);
+  }
+  rouleaux.observer($("grand"));
+  suivre();
+
+  // ---------- Son bonhomme descend la montagne au rythme du défilement ----------
+  // Coureur (course, trail, triathlon), cycliste (vélo), skieur (ski de fond, ski-alpinisme). Sans sport : la piste seule.
+  const FIGURE_DU_SPORT = { course: "course", trail: "course", triathlon: "course", velo: "velo", "ski-de-fond": "ski", "ski-alpinisme": "ski" };
+  const figure = FIGURE_DU_SPORT[D.sport] ?? null;
+  for (const g of document.querySelectorAll("[data-figure]")) if (g.dataset.figure !== figure) g.remove();
+  (() => {
+    const piste = $("piste"), trace = $("trace"), accueil = $("accueil"), indice = document.querySelector(".defile");
+    const fig = figure ? document.querySelector(`[data-figure="${figure}"]`) : null;
+    if (!piste || !piste.getTotalLength) return;
+    const long = piste.getTotalLength();
+    trace.style.strokeDasharray = `${long}`;
+    let dernier = 0, vitesse = 0, prevu = false;
+    function placer(p) {
+      const l = (0.06 + 0.6 * Math.max(0, Math.min(1, p))) * long;
+      if (indice) indice.style.opacity = String(Math.max(0, 1 - p * 2));
+      trace.style.strokeDashoffset = `${long - l}`;
+      if (!fig) return;
+      const a = piste.getPointAtLength(Math.max(0, l - 0.5)), b = piste.getPointAtLength(Math.min(long, l + 0.5));
+      const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      fig.setAttribute("transform", `translate(${((a.x + b.x) / 2).toFixed(2)} ${((a.y + b.y) / 2).toFixed(2)})`);
+      if (figure === "ski") {
+        fig.querySelector(".skis").setAttribute("transform", `rotate(${angle.toFixed(1)})`);
+        fig.querySelector(".corps").setAttribute("transform", `rotate(${(angle * 0.3).toFixed(1)})`);
+      } else if (figure === "velo") {
+        fig.querySelector(".velo").setAttribute("transform", `rotate(${angle.toFixed(1)})`);
+        for (const r of fig.querySelectorAll(".rayons")) r.setAttribute("transform", `rotate(${(l * 14).toFixed(0)})`);
+      } else {
+        fig.querySelector(".coureur").setAttribute("transform", `rotate(${(angle * 0.25).toFixed(1)})`);
+        const pas = Math.floor(l / 5) % 2;
+        fig.querySelector(".pas-a").style.display = pas ? "none" : "";
+        fig.querySelector(".pas-b").style.display = pas ? "" : "none";
+      }
+    }
+    function avancement() { const r = accueil.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))); }
+    if (calme) { placer(0.4); return; }
+    function image() {
+      prevu = false;
+      const p = avancement();
+      vitesse = Math.max(vitesse * 0.86, Math.abs(p - dernier) * 25);
+      dernier = p;
+      placer(p);
+      if (vitesse > 0.02) { prevu = true; requestAnimationFrame(image); }
+    }
+    const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(image); } };
+    addEventListener("scroll", demander, { passive: true });
+    addEventListener("resize", demander);
+    placer(avancement());
+  })();
+
+  charger();
+  chargerQuestions();
+  chargerAvisApp();
+  chargerSemaine();
+  chargerProgression();
+})();
+</script>
+<script>
+// Mise en scène de la démo : la page de la citation dit ce qu'elle apporte (Tony, 2026-12-12 : « une phrase qui vous marque »),
+// les cartes sans données sont retirées, et la citation du jour se dévoile d'elle-même quand on arrive au bas.
+(() => {
+  const frere = document.getElementById("frere");
+  frere.querySelector(".maxime").innerHTML = '<li style="--i: 0">Une phrase qui <em>vous marque</em></li>';
+  frere.querySelector(".signature")?.remove();
+  document.getElementById("changer-phrase")?.remove();
+  const nettoyer = () => document.querySelectorAll("a, .carte, div, button").forEach((e) => {
+    if (/Compte pas encore relié|Indisponible|Changer ta phrase/.test(e.innerText || "") && e.innerText.length < 80) e.classList.add("indispo-demo");
+  });
+  nettoyer(); setTimeout(nettoyer, 400); setTimeout(nettoyer, 1500);
+  const bouton = document.getElementById("voir-citation");
+  let fait = false;
+  new IntersectionObserver((e) => {
+    if (!fait && e[0].intersectionRatio >= 0.9) { fait = true; setTimeout(() => bouton.click(), 350); }
+  }, { threshold: [0, 0.9] }).observe(bouton);
+})();
+</script>
+</body>
+</html>

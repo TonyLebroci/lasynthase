@@ -77,6 +77,9 @@
 .m-ecran-app img { border-radius: 0; }
 .m-bande { display: block; width: 100%; height: auto; will-change: transform; }
 .m-onglets { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; }
+/* La vraie page de l'app (methode.js) : 390 × 844, mise à l'échelle de l'écran, sans clic ; elle apparaît sur la bande. */
+.m-app-vivante { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: #F4EFE6; }
+.m-vivant .m-app-vivante { opacity: 1; }
 
 /* Le défilement de la page fait défiler l'app (classe posée par js/methode.js) : la section est haute,
    son contenu reste collé sous l'en-tête pendant que le film avance. */
