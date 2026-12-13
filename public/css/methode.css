@@ -225,7 +225,27 @@ html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: trans
 /* ----- Le plan dans le téléphone : la frise se touche, comme dans l'app (Tony, 2026-12-12) -----
    Mesures de l'app (tableau/open/planification.html) reprises à l'échelle : 1em = 16 px de l'app sur un écran de 390 px. */
 .m-plan { margin: 0; justify-self: center; width: 100%; max-width: 300px; }
-.m-plan figcaption { text-align: center; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); margin-top: 18px; }
+/* Flèche au crayon qui invite à toucher la frise (Tony, 2026-12-13) : texte et trait gris graphite, grain par un filtre SVG ;
+   le trait se dessine quand le téléphone apparaît. Les coordonnées du SVG sont celles de la figure (300 px de large). */
+.m-plan { position: relative; padding-top: 56px; }
+.m-crayon { position: absolute; top: 0; left: 0; width: 100%; height: 240px; pointer-events: none; z-index: 2; }
+.m-crayon span {
+  position: absolute; top: 4px; left: 16px; white-space: nowrap;
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 600; font-size: 1.75rem; line-height: 1;
+  color: #46423B; transform: rotate(-4deg); transform-origin: left center;
+}
+.m-crayon svg { position: absolute; top: 0; left: -60px; width: 360px; height: 240px; overflow: visible; }
+.m-trait, .m-pointe { fill: none; stroke: #46423B; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.m-trait-double { stroke-width: 1; opacity: 0.45; }
+html.anim .page-methode .m-plan .m-trait, html.anim .page-methode .m-plan .m-pointe { stroke-dasharray: 1; stroke-dashoffset: 1; }
+html.anim .page-methode .m-plan .m-crayon span { clip-path: inset(-20% 100% -20% 0); }
+html.anim .page-methode .m-plan.m-vu .m-crayon span { clip-path: inset(-20% 0 -20% 0); transition: clip-path 0.7s ease-out 0.5s; }
+html.anim .page-methode .m-plan.m-vu .m-trait { stroke-dashoffset: 0; transition: stroke-dashoffset 0.8s cubic-bezier(0.5, 0, 0.3, 1) 1.15s; }
+html.anim .page-methode .m-plan.m-vu .m-pointe { stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s ease-out 1.9s; }
+@media (prefers-reduced-motion: reduce) {
+  html.anim .page-methode .m-plan .m-trait, html.anim .page-methode .m-plan .m-pointe { stroke-dashoffset: 0; }
+  html.anim .page-methode .m-plan .m-crayon span { clip-path: none; }
+}
 .m-app {
   container-type: inline-size;
   position: relative;

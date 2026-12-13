@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://tony.lasynthase.ca/methode" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/methode.css" />
 </head>
@@ -61,6 +61,22 @@
     <section class="m-section m-teinte" id="recevez">
       <div class="container m-recevez">
         <figure class="m-plan" data-rv>
+          <figcaption class="m-crayon">
+            <span>Cliquez sur un bloc</span>
+            <svg viewBox="-60 0 360 240" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="m-mine" x="-10%" y="-10%" width="120%" height="120%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="grain" />
+                  <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" />
+                </filter>
+              </defs>
+              <g filter="url(#m-mine)">
+                <path class="m-trait" pathLength="1" d="M 4 38 C -52 74, -50 192, 23 197" />
+                <path class="m-trait m-trait-double" pathLength="1" d="M 5 40 C -49 78, -47 190, 22 199" />
+                <path class="m-pointe" pathLength="1" d="M 12 189 L 25 197.5 L 12 206" />
+              </g>
+            </svg>
+          </figcaption>
           <div class="m-telephone">
             <div class="m-app" role="group" aria-label="Application, onglet Plan : la saison en cinq blocs jusqu'à la course ; touchez un bloc pour le voir">
               <p class="m-app-titre">Mon plan</p>
@@ -87,7 +103,6 @@
               <img class="m-app-onglets" src="images/methode-app-onglets.webp" alt="" width="620" height="119" loading="lazy" decoding="async" />
             </div>
           </div>
-          <figcaption>Touchez un bloc.</figcaption>
         </figure>
         <div>
           <p class="m-sur" data-rv>Ce que vous recevez</p>
