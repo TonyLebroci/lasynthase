@@ -19,7 +19,7 @@
     section.classList.add("m-pilote");
     var entete = document.querySelector(".site-header");
     var course = 0;
-    var app = null, fenetreApp = null, finApp = 0;
+    var app = null, fenetreApp = null, finApp = 0, citationOuverte = false;
     var mesurer = function () {
       section.style.setProperty("--m-entete", (entete ? entete.offsetHeight : 0) + "px");
       course = Math.max(0, bande.offsetHeight - ecran.clientHeight);
@@ -38,7 +38,15 @@
       enCours = false;
       actuel += (cible - actuel) * 0.3;
       if (Math.abs(cible - actuel) < 0.0002) actuel = cible;
-      if (fenetreApp) fenetreApp.scrollTo(0, actuel * finApp);
+      if (fenetreApp) {
+        // L'app atteint la citation avant la fin ; le dernier bout du défilement appuie sur « Dévoiler la citation du jour »,
+        // et remonter le remet (Tony, 2026-12-13 : « il manque le bouton dévoiler la citation »).
+        fenetreApp.scrollTo(0, Math.min(1, actuel / 0.8) * finApp);
+        if (fenetreApp.demoCitation && (actuel >= 0.93) !== citationOuverte && (actuel >= 0.93 || actuel < 0.87)) {
+          citationOuverte = actuel >= 0.93;
+          fenetreApp.demoCitation(citationOuverte);
+        }
+      }
       else bande.style.transform = "translate3d(0," + (-actuel * course).toFixed(2) + "px,0)";
       if (actuel !== cible) demander();
     };

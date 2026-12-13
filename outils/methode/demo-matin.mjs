@@ -48,12 +48,15 @@ const avant = `<meta name="robots" content="noindex, nofollow">
 <style>
 html, body { scroll-snap-type: none !important; }
 .indispo-demo { display: none !important; }
+#voir-citation { transition: transform .2s ease, box-shadow .2s ease; }
+#voir-citation.appuye { transform: scale(.9); box-shadow: 0 0 0 .3rem rgba(217,190,134,.25), 0 0 4rem rgba(217,190,134,.6); }
 </style>`;
 html = html.replace("<head>", `<head>\n${avant}`);
 
 const apres = `<script>
 // Mise en scène de la démo : la page de la citation dit ce qu'elle apporte (Tony, 2026-12-12 : « une phrase qui vous marque »),
-// les cartes sans données sont retirées, et la citation du jour se dévoile d'elle-même quand on arrive au bas.
+// les cartes sans données sont retirées. Le bouton « Dévoiler la citation du jour » reste (Tony, 2026-12-13 : « il manque le
+// bouton ») : le site l'appuie au bas du défilement et le remet quand on remonte (window.demoCitation).
 (() => {
   const frere = document.getElementById("frere");
   frere.querySelector(".maxime").innerHTML = '<li style="--i: 0">Une phrase qui <em>vous marque</em></li>';
@@ -64,10 +67,19 @@ const apres = `<script>
   });
   nettoyer(); setTimeout(nettoyer, 400); setTimeout(nettoyer, 1500);
   const bouton = document.getElementById("voir-citation");
-  let fait = false;
-  new IntersectionObserver((e) => {
-    if (!fait && e[0].intersectionRatio >= 0.9) { fait = true; setTimeout(() => bouton.click(), 350); }
-  }, { threshold: [0, 0.9] }).observe(bouton);
+  const bloc = document.getElementById("bloc-citation");
+  let minuterie = 0;
+  window.demoCitation = (ouvrir) => {
+    clearTimeout(minuterie);
+    if (ouvrir) {
+      bouton.classList.add("appuye");
+      minuterie = setTimeout(() => { bouton.classList.remove("appuye"); bouton.click(); }, 260);
+    } else {
+      bouton.classList.remove("appuye", "cache");
+      bouton.setAttribute("aria-expanded", "false");
+      bloc.classList.remove("eclot"); bloc.classList.add("cache");
+    }
+  };
 })();
 </script>`;
 html = html.replace(/<\/body>\s*<\/html>\s*$/, `${apres}\n</body>\n</html>\n`);
