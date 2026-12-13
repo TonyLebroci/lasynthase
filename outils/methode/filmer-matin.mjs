@@ -1,4 +1,5 @@
-// Usage : node outils/methode/filmer-matin.mjs public/videos/methode-matin.mp4
+// Usage : node outils/methode/filmer-matin.mjs medias-sources/methode/methode-matin.mp4
+// puis : python3 outils/methode/images-film.py medias-sources/methode/methode-matin.mp4 (suite d'images servie par la page)
 // Film lu par le défilement de la page (js/methode.js), pas en lecture automatique (Tony, 2026-12-12).
 // Préalable : l'app olympiatoppen-app en local (wrangler dev, port 8812, registre réduit à a03 = Bob, athlète fictif)
 // avec une copie de démo de son dossier où la séance du jour est « Seuil : 10 min facile, puis 4 × 6 min… » (47 min).

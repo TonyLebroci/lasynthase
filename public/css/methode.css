@@ -71,7 +71,9 @@
   padding-bottom: 6px;
 }
 .m-defiler span { display: inline-block; margin-left: 6px; }
-.m-telephone video { width: 100%; height: auto; aspect-ratio: 600 / 1298; border-radius: 36px; display: block; background: #f1ece3; }
+.m-telephone canvas { width: 100%; height: auto; aspect-ratio: 520 / 1124; border-radius: 36px; display: none; background: #f1ece3; }
+.m-ouverture.m-pilote .m-film-affiche { display: none; }
+.m-ouverture.m-pilote canvas.m-film { display: block; }
 
 /* Le défilement de la page fait défiler l'app (classe posée par js/methode.js) : la section est haute,
    son contenu reste collé sous l'en-tête pendant que le film avance. */
