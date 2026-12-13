@@ -56,6 +56,10 @@ const evaluer = async (expression) => (await cmd("Runtime.evaluate", { expressio
 await evaluer(`(() => {
   document.documentElement.style.scrollSnapType = "none"; document.body.style.scrollSnapType = "none";
   document.querySelectorAll("a, .carte, div, button").forEach((e) => { if (/Compte pas encore relié/.test(e.innerText || "") && e.innerText.length < 80) e.style.display = "none"; });
+  // Page de la citation : pas la maxime de Tony (10 000 h), mais ce que l'écran apporte (Tony, 2026-12-12 : « une phrase qui vous marque »).
+  const frere = document.getElementById("frere");
+  frere.querySelector(".maxime").innerHTML = '<li style="--i: 0">Une phrase qui <em>vous marque</em></li>';
+  frere.querySelector(".signature")?.remove();
   window.scrollTo(0, 0); return true; })()`);
 await dormir(800);
 
