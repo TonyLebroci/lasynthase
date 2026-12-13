@@ -35,8 +35,9 @@
 .m-ouverture {
   background: radial-gradient(120% 90% at 85% 20%, #3a3428 0%, var(--charcoal) 55%);
   color: var(--cream);
-  padding: clamp(70px, 9vw, 120px) 0 clamp(60px, 8vw, 110px);
+  padding: 0;
 }
+.m-ouverture-colle { padding: clamp(60px, 8vw, 110px) 0; }
 .m-ouverture-grille {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
@@ -70,8 +71,23 @@
   padding-bottom: 6px;
 }
 .m-defiler span { display: inline-block; margin-left: 6px; }
+.m-telephone video { width: 100%; height: auto; aspect-ratio: 600 / 1298; border-radius: 36px; display: block; background: #f1ece3; }
 
-/* ----- Cadres : téléphone et fenêtre ----- */
+/* Le défilement de la page fait défiler l'app (classe posée par js/methode.js) : la section est haute,
+   son contenu reste collé sous l'en-tête pendant que le film avance. */
+.m-ouverture.m-pilote { height: 320vh; }
+.m-ouverture.m-pilote .m-ouverture-colle {
+  position: sticky;
+  top: var(--m-entete, 0px);
+  height: calc(100vh - var(--m-entete, 0px));
+  height: calc(100svh - var(--m-entete, 0px));
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.m-ouverture.m-pilote .m-ouverture-grille { width: 100%; }
+.m-ouverture.m-pilote .m-telephone { width: min(300px, calc((100svh - var(--m-entete, 0px) - 80px) * 0.45)); }
+/* ----- Cadre : téléphone ----- */
 .m-telephone {
   margin: 0;
   width: 100%;
@@ -91,53 +107,15 @@
   line-height: 1.6;
 }
 
-/* ----- Piliers ----- */
-.m-piliers {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-}
-.m-piliers li { padding: 40px 36px 10px 0; }
-.m-piliers li + li { padding-left: 36px; border-left: 1px solid var(--line); }
-.m-num { font-family: var(--font-serif); font-size: 3.2rem; color: var(--gold); line-height: 1; }
-.m-piliers h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; margin: 18px 0 10px; }
-.m-piliers p { color: var(--charcoal-soft); line-height: 1.7; margin: 0; }
-
-/* ----- Bande sombre : la séance étalon ----- */
+/* ----- Bande sombre : l'analyse ----- */
 .m-sombre {
   background: var(--charcoal);
   color: var(--cream);
   padding: clamp(80px, 11vw, 150px) 0;
 }
-.m-sombre-grille { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 70px; align-items: center; }
+.m-sombre .m-sur { color: var(--gold); }
 .m-sombre .m-titre { color: var(--cream); }
 .m-sombre .m-texte { color: rgba(247, 244, 238, 0.72); }
-.m-sombre .m-sur { color: var(--gold); }
-.m-phrase {
-  font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
-  line-height: 1.3;
-  margin: 0 0 30px;
-}
-.m-phrase span { color: var(--gold); font-style: italic; }
-
-/* ----- Structure ----- */
-.m-structure { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 70px; align-items: center; }
-.m-etapes { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 18px; }
-.m-etapes li { display: flex; gap: 18px; align-items: baseline; }
-.m-etapes span {
-  flex: none;
-  width: 34px; height: 34px;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: var(--charcoal); color: var(--cream);
-  font-size: 0.85rem;
-}
-.m-etapes p { margin: 0; line-height: 1.65; color: var(--charcoal-soft); }
-.m-etapes strong { color: var(--charcoal); font-weight: 500; }
 
 /* ----- Quotidien : rangée de téléphones ----- */
 .m-quotidien { background: var(--cream-dark); }
@@ -169,18 +147,6 @@
 }
 .m-note { text-align: center; font-size: 0.8rem; color: var(--charcoal-soft); opacity: 0.8; margin-top: 50px; }
 
-/* ----- Suivi ----- */
-.m-suivi-grille {
-  list-style: none; padding: 0; margin: 10px 0 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  border-top: 1px solid var(--line);
-}
-.m-suivi-grille li { padding: 34px 28px 0 0; }
-.m-suivi-grille li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-.m-suivi-grille h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 10px; }
-.m-suivi-grille p { margin: 0; color: var(--charcoal-soft); line-height: 1.7; }
-.m-suivi-grille a { color: var(--gold-dark); }
-
 /* ----- Origine ----- */
 .m-origine { padding-top: 0; }
 .m-origine-grille { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 70px; align-items: center; }
@@ -211,35 +177,81 @@ html.anim .page-methode .m-ouverture h1 span:nth-child(2) { animation-delay: 0.1
 html.anim .page-methode .m-ouverture h1 span:nth-child(3) { animation-delay: 0.36s; }
 @keyframes m-monte { to { opacity: 1; transform: none; } }
 
-html.anim .page-methode .m-telephone-flotte { animation: m-flotte 7s ease-in-out infinite; }
-@keyframes m-flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html.anim .page-methode [data-rv], html.anim .page-methode .m-ouverture h1 span { opacity: 1; transform: none; animation: none; }
-  html.anim .page-methode .m-telephone-flotte { animation: none; }
 }
+
+/* ----- Ce que vous recevez ----- */
+.m-recevez { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 70px; align-items: center; }
+.m-recoit { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
+.m-recoit li { display: flex; gap: 26px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.m-recoit span { flex: none; font-family: var(--font-serif); font-size: 2.2rem; line-height: 1; color: var(--gold); width: 2.2em; }
+.m-recoit h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; margin: 0 0 6px; color: var(--charcoal); }
+.m-recoit p { margin: 0; color: var(--charcoal-soft); line-height: 1.65; }
+
+/* ----- L'analyse, en vedette ----- */
+.m-analyse .container { text-align: center; }
+.m-analyse .m-titre { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 18px; }
+.m-trio {
+  list-style: none;
+  margin: 60px auto 0;
+  padding: 0 32px;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+}
+.m-trio li { text-align: center; }
+.m-trio .m-telephone { max-width: 280px; margin: 0 auto; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(171, 138, 75, 0.45); }
+.m-trio li:nth-child(2) { transform: translateY(40px); }
+.m-trio p {
+  margin: 26px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--cream);
+}
+.m-trio li:nth-child(2) p { margin-top: 26px; }
+.m-trio p span {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; margin-right: 10px;
+  border-radius: 50%; border: 1px solid var(--gold);
+  font-family: var(--font-sans); font-size: 0.8rem; color: var(--gold);
+  vertical-align: 4px;
+}
+html.anim .page-methode .m-trio li[data-rv]:nth-child(2) { transform: translateY(68px); }
+html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: translateY(40px); }
 
 /* ----- Tablette et cellulaire ----- */
 @media (max-width: 900px) {
-  .m-ouverture-grille, .m-sombre-grille, .m-structure, .m-origine-grille { grid-template-columns: 1fr; gap: 44px; }
+  .m-ouverture-grille, .m-recevez, .m-origine-grille { grid-template-columns: 1fr; gap: 44px; }
   .m-ouverture .m-telephone { max-width: 240px; }
-  .m-structure > .m-telephone { order: 2; }
-  .m-piliers, .m-suivi-grille { grid-template-columns: 1fr; }
-  .m-piliers li, .m-piliers li + li, .m-suivi-grille li, .m-suivi-grille li + li {
-    padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--line);
-  }
+  .m-recevez > .m-telephone { order: 2; }
   .m-rangee { justify-content: start; grid-auto-columns: 230px; gap: 22px; padding-left: 24px; padding-right: 24px; }
   .m-ecran:nth-child(even),
   html.anim .page-methode .m-ecran[data-rv].m-vu:nth-child(even),
   html.anim .page-methode .m-ecran[data-rv]:nth-child(even) { transform: none; }
+  .m-trio {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 240px;
+    gap: 22px; padding: 0 24px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .m-trio::-webkit-scrollbar { display: none; }
+  .m-trio li { scroll-snap-align: center; }
+  .m-trio li:nth-child(2),
+  html.anim .page-methode .m-trio li[data-rv]:nth-child(2),
+  html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: none; }
+  .m-trio p { font-size: 1.2rem; }
+  .m-recoit li { gap: 16px; }
+  .m-recoit span { font-size: 1.6rem; width: 1.6em; }
+  .m-recoit h3 { font-size: 1.4rem; }
+  /* Ouverture pilotée : texte resserré en haut, téléphone dessous, le tout dans l'écran. */
+  .m-ouverture.m-pilote { height: 300vh; }
+  .m-ouverture.m-pilote .m-ouverture-colle { align-items: flex-start; padding-top: 22px; }
+  .m-ouverture.m-pilote .m-ouverture-grille { gap: 18px; }
+  .m-ouverture.m-pilote h1 { font-size: clamp(2.3rem, 10vw, 3rem); margin-bottom: 10px; }
+  .m-ouverture.m-pilote h1 span { display: inline; }
+  .m-ouverture.m-pilote .m-sur { margin-bottom: 8px; }
+  .m-ouverture.m-pilote .m-chapeau { font-size: 0.98rem; margin-bottom: 0; }
+  .m-ouverture.m-pilote .m-defiler { display: none; }
+  .m-ouverture.m-pilote .m-telephone { width: min(240px, calc((100svh - var(--m-entete, 0px) - 250px) * 0.45)); max-width: none; }
 }
-
-
-/* Titre de l'appel dans la police des titres de la page */
-.m-appel h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
-
-/* Fond légèrement teinté : sépare la saison en blocs des piliers */
-.m-teinte { background: var(--cream-dark); }
-
-/* Film du matin dans le téléphone de l'ouverture */
-.m-telephone video { width: 100%; height: auto; aspect-ratio: 600 / 1298; border-radius: 36px; display: block; background: #f1ece3; }

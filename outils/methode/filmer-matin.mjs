@@ -1,4 +1,5 @@
 // Usage : node outils/methode/filmer-matin.mjs public/videos/methode-matin.mp4
+// Film lu par le défilement de la page (js/methode.js), pas en lecture automatique (Tony, 2026-12-12).
 // Préalable : l'app olympiatoppen-app en local (wrangler dev, port 8812, registre réduit à a03 = Bob, athlète fictif)
 // avec une copie de démo de son dossier où la séance du jour est « Seuil : 10 min facile, puis 4 × 6 min… » (47 min).
 // Rien n'est écrit dans intervals.icu : /api/saisie est bloqué, /api/aujourdhui est complété (réponses 1, 2, 1 → vert).
@@ -79,13 +80,15 @@ const infos = await evaluer(`(async () => {
   const aller = (y, ms) => new Promise((r) => { const y0 = scrollY, t0 = performance.now();
     const pas = (t) => { const k = Math.min(1, (t - t0) / ms); scrollTo(0, y0 + (y - y0) * doux(k)); k < 1 ? requestAnimationFrame(pas) : r(); };
     requestAnimationFrame(pas); });
-  await attendre(1800);
-  await aller(arrets.objectif, 1500); await attendre(2200);
-  await aller(arrets.matin, 1100); await attendre(2600);
-  await aller(arrets.seance, 1100); await attendre(2200);
-  await aller(arrets.seanceBas, 1000); await attendre(2600);
-  await aller(arrets.citation, 1100); await attendre(1100);
-  document.getElementById("voir-citation").click(); await attendre(3600);
+  // Défilement continu, à vitesse constante (la page du site fait défiler ce film : un arrêt = de la molette pour rien).
+  const filer = (y) => aller(y, Math.max(500, Math.abs(y - scrollY) * 1.1));
+  await attendre(300);
+  await filer(arrets.objectif); await attendre(350);
+  await filer(arrets.matin); await attendre(350);
+  await filer(arrets.seance); await attendre(350);
+  await filer(arrets.seanceBas); await attendre(350);
+  await filer(arrets.citation); await attendre(300);
+  document.getElementById("voir-citation").click(); await attendre(1600);
   return arrets; })()`);
 const fin = Date.now() / 1000;
 await cmd("Page.stopScreencast");
@@ -103,7 +106,9 @@ garder.forEach((f, i) => {
 liste += `file 'i${String(garder.length - 1).padStart(5, "0")}.jpg'\n`;
 writeFileSync(`${DOSSIER}/liste.txt`, liste);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", `${DOSSIER}/liste.txt`,
-  "-vf", "fps=30,scale=600:-2:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+  "-vf", "fps=30,scale=600:-2:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "28",
+  // Une image clé toutes les 4 : la page déplace la tête de lecture au défilement, elle doit trouver vite.
+  "-g", "4", "-keyint_min", "4", "-sc_threshold", "0", "-bf", "0",
   "-movflags", "+faststart", "-an", SORTIE]);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", `${DOSSIER}/i00000.jpg`, "-vf", "scale=600:-2", "-q:v", "3", "/tmp/demo-methode/affiche.jpg"]);
 console.log(JSON.stringify({ images: garder.length, duree_s: +(fin - debut).toFixed(1), arrets: infos }));

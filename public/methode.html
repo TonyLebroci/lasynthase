@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>La méthode — Entraînement en endurance — La Synthase</title>
-  <meta name="description" content="Ma méthode d'entraînement en endurance : un plan en blocs bâti sur votre objectif, une séance étalon qui prouve votre progrès et une application pour chaque jour." />
+  <meta name="description" content="Ma méthode d'entraînement en endurance : un plan en blocs bâti sur votre objectif, chaque séance analysée et la suite ajustée, dans une application à vous." />
   <link rel="canonical" href="https://tony.lasynthase.ca/methode" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,124 +37,92 @@
 
   <main>
 
-    <!-- 1. Ouverture -->
+    <!-- 1. Ouverture : le visiteur fait défiler la page, la page fait défiler l'app (js/methode.js) -->
     <section class="m-ouverture">
-      <div class="container m-ouverture-grille">
-        <div class="m-ouverture-texte">
-          <p class="m-sur">Entraînement en endurance · La méthode</p>
-          <h1><span>Mesurer.</span> <span>Analyser.</span> <span>Optimiser.</span></h1>
-          <p class="m-chapeau">Un plan bâti sur votre objectif, la preuve chiffrée que vous progressez, et la raison de chaque séance.</p>
-          <a href="#piliers" class="m-defiler">Découvrir la méthode <span aria-hidden="true">↓</span></a>
+      <div class="m-ouverture-colle">
+        <div class="container m-ouverture-grille">
+          <div class="m-ouverture-texte">
+            <p class="m-sur">Entraînement en endurance · La méthode</p>
+            <h1><span>Mesurer.</span> <span>Analyser.</span> <span>Optimiser.</span></h1>
+            <p class="m-chapeau">Un plan bâti sur votre objectif. Chaque séance analysée. La suite, ajustée.</p>
+            <a href="#recevez" class="m-defiler">Découvrir <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="m-telephone">
+            <video class="m-film" src="videos/methode-matin.mp4" poster="images/methode-app-accueil.webp" width="600" height="1298" muted playsinline preload="auto" aria-label="Un matin dans l'application : le compte à rebours jusqu'à l'objectif, trois questions et le feu vert, la séance du jour (4 × 6 minutes au seuil, son graphique et son « Pourquoi »), puis la citation du jour"></video>
+          </figure>
         </div>
-        <figure class="m-telephone m-telephone-flotte">
-          <video class="m-film" src="videos/methode-matin.mp4" poster="images/methode-app-accueil.webp" width="600" height="1298" autoplay muted loop playsinline preload="auto" aria-label="Un matin dans l'application : le compte à rebours jusqu'à l'objectif, trois questions et le feu vert, la séance du jour (4 × 6 minutes au seuil, son graphique et son « Pourquoi »), puis la citation du jour"></video>
-        </figure>
       </div>
     </section>
 
-    <!-- 2. Les trois piliers -->
-    <section class="m-section" id="piliers">
-      <div class="container">
-        <p class="m-sur" data-rv>Les fondements</p>
-        <h2 class="m-titre" data-rv>Trois piliers</h2>
-        <ol class="m-piliers">
-          <li data-rv>
-            <span class="m-num">01</span>
-            <h3>La rigueur scientifique</h3>
-            <p>Une approche rationnelle, méthodique et structurée de l'entraînement.</p>
-          </li>
-          <li data-rv>
-            <span class="m-num">02</span>
-            <h3>La quantification</h3>
-            <p>Transformer les paramètres physiologiques et les charges d'entraînement en données mesurables.</p>
-          </li>
-          <li data-rv>
-            <span class="m-num">03</span>
-            <h3>L'optimisation</h3>
-            <p>Analyser les données, suivre les adaptations et ajuster l'entraînement pour maximiser les résultats.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 3. La structure -->
-    <section class="m-section m-teinte">
-      <div class="container m-structure">
+    <!-- 2. Ce que vous recevez -->
+    <section class="m-section m-teinte" id="recevez">
+      <div class="container m-recevez">
         <figure class="m-telephone" data-rv>
-          <img src="images/methode-app-plan.webp" alt="Application, onglet Plan : la saison bloc par bloc, le bloc en cours et son but, puis la semaine séance par séance" width="620" height="1342" loading="lazy" decoding="async" />
+          <img src="images/methode-app-plan.webp" alt="Application, onglet Plan : la saison en cinq blocs, de la base au jour J, le bloc en cours et son but, puis la semaine séance par séance" width="620" height="1342" loading="lazy" decoding="async" />
         </figure>
         <div>
-          <p class="m-sur" data-rv>La structure</p>
-          <h2 class="m-titre" data-rv>Une saison en blocs</h2>
-          <p class="m-texte" data-rv>Une périodisation en blocs de quelques semaines, bâtie sur votre objectif et vos contraintes. Chaque bloc a un seul but, écrit en tête.</p>
-          <ol class="m-etapes">
-            <li data-rv><span>1</span><p><strong>Le bloc</strong>, séance par séance.</p></li>
-            <li data-rv><span>2</span><p><strong>Le bilan de fin de bloc</strong> : êtes-vous plus en forme qu'à la fin du bloc précédent, et pourquoi ?</p></li>
-            <li data-rv><span>3</span><p><strong>Le bloc suivant</strong> en découle.</p></li>
+          <p class="m-sur" data-rv>Ce que vous recevez</p>
+          <h2 class="m-titre" data-rv>Votre saison, jusqu'à la ligne d'arrivée</h2>
+          <ol class="m-recoit">
+            <li data-rv><span>01</span><div><h3>Un plan monté sur votre objectif</h3><p>Des blocs, du premier jour au jour de la course.</p></div></li>
+            <li data-rv><span>02</span><div><h3>Une application pour tout voir</h3><p>Votre saison, votre semaine, votre séance du jour.</p></div></li>
+            <li data-rv><span>03</span><div><h3>La séance sur votre montre</h3><p>Elle y arrive d'elle-même, étape par étape. Vous n'avez qu'à la suivre.</p></div></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- 4. La preuve du progrès -->
-    <section class="m-sombre">
-      <div class="container m-sombre-grille">
-        <div>
-          <p class="m-sur" data-rv>La séance étalon</p>
-          <h2 class="m-titre" data-rv>La preuve que vous progressez</h2>
-          <p class="m-phrase" data-rv>Même parcours.<br />Même fréquence cardiaque.<br /><span>La vitesse devient le résultat.</span></p>
-          <p class="m-texte" data-rv>Vous savez, chiffre à l'appui, si votre forme monte. En fixant la fréquence cardiaque, on retire la motivation et la tolérance à la douleur de l'équation : le chiffre reflète la machine, pas la volonté. L'application lit la séance d'elle-même.</p>
-          <p class="m-texte" data-rv>Une mesure isolée ne dit rien. On parle de tendance à partir de deux mesures prises dans les mêmes conditions.</p>
-        </div>
-        <figure class="m-telephone" data-rv>
-          <img src="images/methode-app-objectif.webp" alt="Application : le compte à rebours jusqu'à l'objectif, puis les dates clés, dont la séance étalon et la fin de chaque bloc avec son bilan" width="620" height="1342" loading="lazy" decoding="async" />
-        </figure>
+    <!-- 3. L'analyse (en vedette) -->
+    <section class="m-sombre m-analyse">
+      <div class="container">
+        <p class="m-sur" data-rv>L'analyse</p>
+        <h2 class="m-titre" data-rv>Chaque séance, analysée</h2>
+        <p class="m-texte m-centre" data-rv>Ce que vous avez fait, face à ce qui était prévu. Ce qu'on améliore. Puis la suite.</p>
       </div>
+      <ol class="m-trio">
+        <li data-rv>
+          <div class="m-telephone"><img src="images/methode-app-analyse-cle.webp" alt="Analyse d'une séance de seuil, 4 × 6 minutes : le point clé « La dernière répétition était trop intense », puis le prévu face au fait (structure, intensité, récupérations)" width="620" height="1342" loading="lazy" decoding="async" /></div>
+          <p><span>1</span> Le point clé</p>
+        </li>
+        <li data-rv>
+          <div class="m-telephone"><img src="images/methode-app-analyse-points.webp" alt="Suite de l'analyse : ce qui est bien, ce qui est à surveiller (répétition 4 trop forte, récupération 3 écourtée) et bon à savoir" width="620" height="1342" loading="lazy" decoding="async" /></div>
+          <p><span>2</span> Ce qu'on améliore</p>
+        </li>
+        <li data-rv>
+          <div class="m-telephone"><img src="images/methode-app-semaine.webp" alt="Ta semaine ajustée : ce qui change, les sept prochains jours, et les boutons « Non merci » et « J'accepte »" width="620" height="1342" loading="lazy" decoding="async" /></div>
+          <p><span>3</span> Vos prochaines séances, ajustées</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- 5. Chaque jour -->
+    <!-- 4. Chaque jour -->
     <section class="m-section m-quotidien">
       <div class="container">
         <p class="m-sur" data-rv>Chaque jour</p>
         <h2 class="m-titre" data-rv>Votre entraînement, dans votre poche</h2>
-        <p class="m-texte m-centre" data-rv>Une application à vous : votre plan, votre forme, et la raison de chaque séance.</p>
       </div>
       <div class="m-rangee" tabindex="0" aria-label="Écrans de l'application">
         <figure class="m-ecran" data-rv>
           <div class="m-telephone"><img src="images/methode-app-matin.webp" alt="Ce matin : trois questions, sommeil, fatigue et douleur, notées de 1 à 4" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>Le matin</strong> Trois questions : sommeil, fatigue, douleur. Elles donnent le feu du jour : on garde la séance, on la passe en facile ou on se repose.</figcaption>
+          <figcaption><strong>Le matin</strong> Trois questions. Elles donnent le feu du jour.</figcaption>
         </figure>
         <figure class="m-ecran" data-rv>
           <div class="m-telephone"><img src="images/methode-app-seance.webp" alt="La séance du jour : durée, intensité, « Pourquoi cette séance » et quoi faire si ça ne va pas" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>La séance</strong> Sa durée, son intensité, pourquoi elle est là, et quoi faire si ça ne va pas.</figcaption>
+          <figcaption><strong>La séance</strong> Et pourquoi elle est là.</figcaption>
         </figure>
         <figure class="m-ecran" data-rv>
           <div class="m-telephone"><img src="images/methode-app-modules.webp" alt="Mes modules : le module 1, la zone 2, l'endurance de base" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>Les modules</strong> Pour comprendre pourquoi chaque séance est dans votre plan.</figcaption>
+          <figcaption><strong>Les modules</strong> Pour comprendre votre plan.</figcaption>
         </figure>
         <figure class="m-ecran" data-rv>
           <div class="m-telephone"><img src="images/methode-app-questions.webp" alt="Mes questions : poser une question à son coach et commenter l'application" width="620" height="1342" loading="lazy" decoding="async" /></div>
-          <figcaption><strong>Les questions</strong> Une question sur votre séance, votre plan, une course : réponse le soir même.</figcaption>
+          <figcaption><strong>Les questions</strong> Réponse le soir même.</figcaption>
         </figure>
       </div>
-      <p class="m-note container">Captures d'un athlète fictif.</p>
+      <p class="m-note container">Captures d'un athlète fictif. Séances sur la montre : montre reliée à intervals.icu.</p>
     </section>
 
-    <!-- 6. Le suivi -->
-    <section class="m-section m-suivi">
-      <div class="container">
-        <p class="m-sur" data-rv>Le suivi</p>
-        <h2 class="m-titre" data-rv>Savoir où vous en êtes</h2>
-        <ul class="m-suivi-grille">
-          <li data-rv><h3>Vos données</h3><p>Votre historique et chaque séance, tirés d'intervals.icu. Des mesures précises : vitesse ascensionnelle, allure, puissance.</p></li>
-          <li data-rv><h3>Un appel</h3><p>Aux deux semaines, ou chaque mois au besoin.</p></li>
-          <li data-rv><h3>Un bilan</h3><p>À la fin de chaque bloc.</p></li>
-          <li data-rv><h3>Comprendre</h3><p>Une plateforme d'apprentissage. <a href="/gratuit/zone-2">Essayez le module sur la zone 2</a>, ouvert à tous.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 7. D'où ça vient -->
+    <!-- 5. L'équipe -->
     <section class="m-section m-origine">
       <div class="container m-origine-grille">
         <figure class="m-photo" data-rv>
@@ -169,7 +137,7 @@
       </div>
     </section>
 
-    <!-- 8. Appel -->
+    <!-- 6. Appel -->
     <section class="cta-band m-appel">
       <div class="container">
         <h2>Vous visez une course&nbsp;?</h2>
