@@ -23,7 +23,16 @@
       if (p && p.then) p.then(function () { film.pause(); pret = true; }).catch(function () { pret = true; });
       else { film.pause(); pret = true; }
     };
-    if (film.readyState >= 1) amorcer(); else film.addEventListener("loadedmetadata", amorcer, { once: true });
+    // Le film est chargé en entier en mémoire (Blob) : on peut alors y sauter n'importe où, même si le serveur ne sert pas
+    // les fichiers par morceaux (sans ça, Chrome et Safari refusent de déplacer la tête de lecture).
+    var brancher = function () {
+      if (film.readyState >= 1) amorcer(); else film.addEventListener("loadedmetadata", amorcer, { once: true });
+    };
+    if (window.fetch && window.URL && URL.createObjectURL) {
+      fetch(film.getAttribute("src")).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+        .then(function (b) { film.src = URL.createObjectURL(b); brancher(); })
+        .catch(brancher);
+    } else brancher();
 
     // La cible suit le défilement ; la tête de lecture la rejoint en douceur (pas de saccade à la molette).
     var cible = 0, actuel = 0, enCours = false;
