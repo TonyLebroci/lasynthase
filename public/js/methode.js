@@ -7,6 +7,9 @@
       image, sautaient (« saccadé ») : l'app avançait d'environ 56 px d'une image à l'autre.
       En attendant la copie, ou sans JavaScript, ou avec moins de mouvement demandé : la bande d'images de l'app
       (outils/methode/capturer-bande.mjs, assembler-bande.py), qui glisse au défilement ou reste immobile.
+      Sur cellulaire (Tony, 2026-12-14 : « l'écran du cellulaire plus gros ») : en défilant, le texte s'efface et le téléphone
+      grandit jusqu'à environ 90 % de la place sous l'en-tête ; l'app ne défile qu'ensuite. Le téléphone est disposé à sa
+      grande taille et réduit au départ (scale), pour être net une fois grand.
    2. Apparitions au défilement, seulement avec html.anim (posé par main.js si le mouvement est permis). */
 (function () {
   var racine = document.documentElement;
@@ -18,10 +21,39 @@
   if (mouvement && section && bande && ecran) {
     section.classList.add("m-pilote");
     var entete = document.querySelector(".site-header");
+    var colle = section.querySelector(".m-ouverture-colle");
+    var texte = section.querySelector(".m-ouverture-texte");
+    var telephone = ecran.closest(".m-telephone");
+    var cellulaire = window.matchMedia("(max-width: 900px)");
     var course = 0;
     var app = null, fenetreApp = null, finApp = 0, citationOuverte = false;
+    // Croissance du téléphone sur cellulaire : part du défilement qui y sert, échelle et décalage de départ.
+    var CROISSANCE = 0.16, grandit = false, echelle0 = 1, decalage0 = 0;
     var mesurer = function () {
       section.style.setProperty("--m-entete", (entete ? entete.offsetHeight : 0) + "px");
+      grandit = cellulaire.matches && !!colle && !!texte && !!telephone;
+      section.classList.toggle("m-grandit", grandit);
+      if (grandit) {
+        telephone.style.transform = "none";
+        texte.style.opacity = ""; texte.style.transform = "none";
+        var dispo = colle.clientHeight, cadre = 20, marge = 16;
+        // Grand : 90 % de la hauteur sous l'en-tête, sans dépasser la largeur de l'écran.
+        var haut = dispo * 0.9;
+        var large = (haut - cadre) * 390 / 844 + cadre;
+        if (large > window.innerWidth - 2 * marge) { large = window.innerWidth - 2 * marge; haut = (large - cadre) * 844 / 390 + cadre; }
+        var dessus = (dispo - haut) / 2;
+        telephone.style.width = large.toFixed(1) + "px";
+        telephone.style.top = dessus.toFixed(1) + "px";
+        telephone.style.marginLeft = (-large / 2).toFixed(1) + "px";
+        // Petit : sous le texte, dans la place qui reste.
+        var basTexte = texte.getBoundingClientRect().bottom - colle.getBoundingClientRect().top + 18;
+        var hautPetit = Math.max(120, dispo - basTexte - marge);
+        echelle0 = Math.min(1, hautPetit / haut);
+        decalage0 = basTexte - dessus;
+      } else if (telephone) {
+        telephone.style.width = telephone.style.top = telephone.style.marginLeft = telephone.style.transform = "";
+        if (texte) { texte.style.opacity = ""; texte.style.transform = ""; }
+      }
       course = Math.max(0, bande.offsetHeight - ecran.clientHeight);
       if (app) app.style.transform = "scale(" + (ecran.clientWidth / 390).toFixed(5) + ")";
       demander();
@@ -38,22 +70,32 @@
       enCours = false;
       actuel += (cible - actuel) * 0.3;
       if (Math.abs(cible - actuel) < 0.0002) actuel = cible;
+      var defile = actuel;
+      if (grandit) {
+        var q = Math.min(1, actuel / CROISSANCE), lisse = q * q * (3 - 2 * q);
+        var echelle = echelle0 + (1 - echelle0) * lisse;
+        telephone.style.transform = "translate3d(0," + (decalage0 * (1 - lisse)).toFixed(2) + "px,0) scale(" + echelle.toFixed(4) + ")";
+        texte.style.opacity = Math.max(0, 1 - q / 0.6).toFixed(3);
+        texte.style.transform = "translate3d(0," + (-30 * lisse).toFixed(2) + "px,0)";
+        defile = Math.max(0, (actuel - CROISSANCE) / (1 - CROISSANCE));
+      }
       if (fenetreApp) {
         // L'app atteint la citation avant la fin ; le dernier bout du défilement appuie sur « Dévoiler la citation du jour »,
         // et remonter le remet (Tony, 2026-12-13 : « il manque le bouton dévoiler la citation »).
-        fenetreApp.scrollTo(0, Math.min(1, actuel / 0.8) * finApp);
-        if (fenetreApp.demoCitation && (actuel >= 0.93) !== citationOuverte && (actuel >= 0.93 || actuel < 0.87)) {
-          citationOuverte = actuel >= 0.93;
+        fenetreApp.scrollTo(0, Math.min(1, defile / 0.8) * finApp);
+        if (fenetreApp.demoCitation && (defile >= 0.93) !== citationOuverte && (defile >= 0.93 || defile < 0.87)) {
+          citationOuverte = defile >= 0.93;
           fenetreApp.demoCitation(citationOuverte);
         }
       }
-      else bande.style.transform = "translate3d(0," + (-actuel * course).toFixed(2) + "px,0)";
+      else bande.style.transform = "translate3d(0," + (-defile * course).toFixed(2) + "px,0)";
       if (actuel !== cible) demander();
     };
     var demander = function () { if (!enCours) { enCours = true; window.requestAnimationFrame(boucle); } };
     var suivre = function () { cible = progression(); demander(); };
     window.addEventListener("scroll", suivre, { passive: true });
     window.addEventListener("resize", mesurer);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurer);
     if (bande.complete) mesurer(); else bande.addEventListener("load", mesurer);
     mesurer(); suivre();
 

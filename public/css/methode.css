@@ -211,7 +211,6 @@ html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: trans
   .m-recoit span { font-size: 1.6rem; width: 1.6em; }
   .m-recoit h3 { font-size: 1.4rem; }
   /* Ouverture pilotée : texte resserré en haut, téléphone dessous, le tout dans l'écran. */
-  .m-ouverture.m-pilote { height: 300vh; }
   .m-ouverture.m-pilote .m-ouverture-colle { align-items: flex-start; padding-top: 22px; }
   .m-ouverture.m-pilote .m-ouverture-grille { gap: 18px; }
   .m-ouverture.m-pilote h1 { font-size: clamp(2.3rem, 10vw, 3rem); margin-bottom: 10px; }
@@ -220,6 +219,10 @@ html.anim .page-methode .m-trio li[data-rv].m-vu:nth-child(2) { transform: trans
   .m-ouverture.m-pilote .m-chapeau { font-size: 0.98rem; margin-bottom: 0; }
   .m-ouverture.m-pilote .m-defiler { display: none; }
   .m-ouverture.m-pilote .m-telephone { width: min(240px, calc((100svh - var(--m-entete, 0px) - 250px) * 0.45)); max-width: none; }
+  /* Le téléphone grandit en défilant (js/methode.js pose la taille, la place et l'échelle). */
+  .m-ouverture.m-grandit .m-ouverture-colle { overflow: hidden; }
+  .m-ouverture.m-grandit .m-telephone { position: absolute; left: 50%; transform-origin: 50% 0; z-index: 1; }
+  .m-ouverture.m-pilote { height: 340vh; }
 }
 
 /* ----- Le plan dans le téléphone : la frise se touche, comme dans l'app (Tony, 2026-12-12) -----

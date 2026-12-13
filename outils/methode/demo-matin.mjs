@@ -46,7 +46,7 @@ const avant = `<meta name="robots" content="noindex, nofollow">
 })();
 </script>
 <style>
-html, body { scroll-snap-type: none !important; }
+html, body { scroll-snap-type: none !important; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 .indispo-demo { display: none !important; }
 #voir-citation { transition: transform .2s ease, box-shadow .2s ease; }
 #voir-citation.appuye { transform: scale(.9); box-shadow: 0 0 0 .3rem rgba(217,190,134,.25), 0 0 4rem rgba(217,190,134,.6); }
