@@ -2,7 +2,7 @@
 module: zone-2
 page: public/modules/zone-2.html
 en_ligne: https://tony.lasynthase.ca/modules/zone-2
-miroir_du: 2026-12-11
+miroir_du: 2026-12-21
 tags: [module, lasynthase]
 ---
 
@@ -16,7 +16,7 @@ tags: [module, lasynthase]
 
 *Module 1 · Entraînement*
 
-Ce qu'elle est vraiment, comment la reconnaître chez vous, ce qui se passe dans vos muscles, ce qu'elle développe et comment la pratiquer. Huit étapes, des outils à essayer et treize questions pour vérifier ce que vous avez retenu.
+Ce qu'elle est vraiment, comment la reconnaître chez vous, ce qui se passe dans vos muscles, ce qu'elle développe et comment la pratiquer. Mon but est de vous emmener à comprendre l'importance d'en faire, et de bien la faire.
 
 ## Étape 1 · Ce qu'est la zone 2
 
